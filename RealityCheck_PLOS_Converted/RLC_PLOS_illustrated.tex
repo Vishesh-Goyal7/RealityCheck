@@ -1,0 +1,434 @@
+% Template for PLoS
+% Version 3.8 Apr 2026
+%
+% % % % % % % % % % % % % % % % % % % % % %
+%
+% -- IMPORTANT NOTE
+%
+% This template contains comments intended 
+% to minimize problems and delays during our production 
+% process. Please follow the template instructions
+% whenever possible.
+%
+% % % % % % % % % % % % % % % % % % % % % % % 
+%
+% Once your paper is accepted for publication, 
+% PLEASE REMOVE ALL TRACKED CHANGES in this file 
+% and leave only the final text of your manuscript. 
+% PLOS recommends the use of latexdiff to track changes during review, as this will help to maintain a clean tex file.
+% Visit https://www.ctan.org/pkg/latexdiff?lang=en for info.
+%
+%
+% IMPORTANT
+% Below are a few tips to help format manuscript according to our specifications. For more tips to help reduce the possibility of formatting errors during conversion, please see our LaTeX guidelines at http://journals.plos.org/plosone/s/latex
+%
+% There are no restrictions on package use within the LaTeX files except that no packages listed in the template may be deleted.
+%
+% Please do not include colors or graphics in the text.
+%
+% The manuscript LaTeX source should be contained within a single file (do not use \input, \externaldocument, or similar commands).
+%
+% % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- FIGURES AND TABLES
+%
+% Please include tables/figure captions directly after the paragraph where they are first cited in the text.
+%
+% DO NOT INCLUDE GRAPHICS IN YOUR MANUSCRIPT
+% - Figures should be uploaded separately from your manuscript file. 
+% - Figures generated using LaTeX should be extracted and removed from the PDF before submission. 
+% - Figures containing multiple panels/subfigures must be combined into one image file before submission.
+% For figure citations, please use "Fig" instead of "Figure".
+% See http://journals.plos.org/plosone/s/figures for PLOS figure guidelines.
+%
+% Tables should be cell-based and may not contain:
+% - spacing/line breaks within cells to alter layout or alignment
+% - do not nest tabular environments (no tabular environments within tabular environments)
+% - no graphics or colored text (cell background color/shading OK)
+% See http://journals.plos.org/plosone/s/tables for table guidelines.
+%
+% For tables that exceed the width of the text column, use the adjustwidth environment as illustrated in the example table in text below.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- EQUATIONS, MATH SYMBOLS, OTHER SPECIAL FORMATTING
+%
+% - For bold symbols, use the \boldsymbol command and not \mathbf. 
+% - For inline equations, please be sure to include all portions of an equation in the math environment.  For example, x$^2$ is incorrect; this should be formatted as $x^2$ (or $\mathrm{x}^2$ if the romanized font is desired).
+% - Do not include text that is not math in the math environment. For example, CO2 should be written as CO\textsubscript{2} instead of CO$_2$.
+% - Avoid capturing simple text as equations, for example $<$.
+% - For inline equations, please do not include punctuation (commas, etc) within the math environment unless this is part of the equation.
+% - When adding superscript or subscripts outside of brackets/braces, please group using {}.  For example, change "[U(D,E,\gamma)]^2" to "{[U(D,E,\gamma)]}^2". 
+% - Do not use \cal for caligraphic font.  Instead, use \mathcal{}.
+% - Avoid splitting for fragmenting a single equation into multiple objects/environments, for example $f(x)$ = $g(x)$ + $h(x)$.
+% - Use math environment for all equations, do not mimic using text.
+% - Avoid using single letters in math mode where possible.
+% - Always use matching parentheses and delimiters, avoid mixing math and text brackets.
+% - Insert spaces around inline equations to ensure proper display after conversion.
+% - Do not use forced numbers for display equation labeling or suppress numbering with \nonumber. 
+%
+% % % % % % % % % % % % % % % % % % % % % % % % 
+%
+% Please contact customercare@plos.org with any questions.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
+
+% amsmath and amssymb packages, useful for mathematical formulas and symbols
+\usepackage{amsmath,amssymb}
+
+% Use adjustwidth environment to exceed column width (see example table in text)
+\usepackage{changepage}
+
+% textcomp package and marvosym package for additional characters
+\usepackage{textcomp,marvosym}
+
+% cite package, to clean up citations in the main text. Do not remove.
+\usepackage{cite}
+
+% Use nameref to cite supporting information files (see Supporting Information section for more info)
+\usepackage{nameref,hyperref}
+
+% line numbers
+\usepackage[right]{lineno}
+
+% ligatures disabled
+\usepackage[nopatch=eqnum]{microtype}
+\ifdefined\XeTeXversion\else\DisableLigatures[f]{encoding = *, family = * }\fi
+
+% color can be used to apply background shading to table cells only
+\usepackage[table]{xcolor}
+
+% array package and thick rules for tables
+\usepackage{array}
+
+% create "+" rule type for thick vertical lines
+\newcolumntype{+}{!{\vrule width 2pt}}
+
+% create \thickcline for thick horizontal lines of variable length
+\newlength\savedwidth
+\newcommand\thickcline[1]{%
+  \noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+  \cline{#1}%
+  \noalign{\vskip\arrayrulewidth}%
+  \noalign{\global\arrayrulewidth\savedwidth}%
+}
+
+% \thickhline command for thick horizontal lines that span the table
+\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+\hline
+\noalign{\global\arrayrulewidth\savedwidth}}
+
+
+% Remove comment for double spacing
+%\usepackage{setspace} 
+%\doublespacing
+
+% Text layout
+\raggedright
+\setlength{\parindent}{0.5cm}
+\textwidth 5.25in
+\textheight 8.75in
+
+% Bold the 'Figure #' in the caption and separate it from the title/caption with a period
+% Captions will be left justified
+\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+\renewcommand{\figurename}{Fig}
+
+% Please use the included `plos2025.bst` as your BibTeX style
+\bibliographystyle{plos2025}
+
+% Remove brackets from numbering in List of References
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+
+
+
+% Header and Footer with logo
+\usepackage{lastpage,fancyhdr,graphicx}
+\usepackage{epstopdf}
+%\pagestyle{myheadings}
+\pagestyle{fancy}
+\fancyhf{}
+%\setlength{\headheight}{27.023pt}
+%\lhead{\includegraphics[width=2.0in]{PLOS-submission.eps}}
+\rfoot{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\hrule height 2pt \vspace{2mm}}
+\fancyheadoffset[L]{2.25in}
+\fancyfootoffset[L]{2.25in}
+\lfoot{\today}
+
+% Resubmission build: figures are separate upload files by default.
+\usepackage{booktabs,url}
+\hypersetup{hidelinks}
+\newif\ifplosshowfigures
+\plosshowfigurestrue
+
+\begin{document}
+\begin{flushleft}
+{\Large\textbf{RealityCheck: An Evidence-Grounded Framework for Factual Verification of Language-Model Responses}}\\[12pt]
+Vishesh Goyal\textsuperscript{1}, Jayita Saha\textsuperscript{1*},
+Snigdha Sen\textsuperscript{1}, Sanket Mishra\textsuperscript{1}\\[8pt]
+\textbf{1} Manipal Institute of Technology Bengaluru, Manipal Academy of Higher Education, Bengaluru, Karnataka, India\\[8pt]
+* Corresponding author: jayita.saha@manipal.edu\\[6pt]
+\textbf{Short title:} RealityCheck factual verification
+\end{flushleft}
+
+\section*{Abstract}
+Evidence-based verification can identify unsupported language-model outputs, but a verification decision does not itself provide a correct replacement answer. We present RealityCheck, a modular framework that separates response generation, sentence-level claim extraction, evidence retrieval, verification and conservative answer synthesis. We evaluate verification backends on two disjoint HaluEval development samples, each containing 40 questions and 80 paired answers with supplied knowledge. A grounded Llama 3.3-70B verifier achieved binary label agreement of 81.25\% and 80.00\%, compared with 52.50\% and 57.50\% for the legacy multi-signal verifier. Paired improvements were 28.75 percentage points (95\% question-bootstrap interval, 17.50--40.00) and 22.50 points (11.25--32.50). When abstentions instead counted as errors, grounded-verifier agreement was 70.00\% and 71.25\%. A separate matched comparison on 100 questions did not show an improvement from replacing a base natural language inference model with its larger counterpart. End-to-end evidence was more limited: after safeguards against ambiguous dates, overbroad support and unvalidated evidence extraction, nine local configurations abstained on all 18 answer occurrences from two shared questions. Small FEVER and HaluEval transfer pilots and a locally deployed Qwen model provided additional implementation checks. These experiments support the use of a grounded verifier for supplied-context consistency detection under the tested conditions. They do not establish improved corrected-answer accuracy, reliable long-form correction or suitability for high-stakes deployment. The implementation preserves intermediate evidence, decisions and run identities so that detection performance, answer coverage and the validity of proposed corrections can be examined separately.
+
+\clearpage
+\linenumbers
+\section*{Introduction}
+A language model can produce a fluent answer whose factual claims are wrong, unsupported or inconsistent with the evidence available to the user. These are related problems, but they require different evaluations. A statement can agree with a supplied passage and still be outdated; a response can avoid making a false assertion by refusing to answer and still fail the user's request. Surveys of hallucination and studies of factuality have emphasized that the task, source and unit of assessment matter\cite{ji,maynez,frank}.
+
+We focus on factual verification of short question-answering responses. Throughout this paper, \emph{factual correctness} refers to agreement with independently justified facts at a specified time. \emph{Faithfulness} refers to consistency with supplied evidence. \emph{Unsupported} means that the available evidence does not establish the assertion; it does not necessarily mean that the assertion is false. We use a benchmark's published hallucination labels when evaluating detection, while retaining these distinctions when interpreting the results.
+
+RealityCheck places an external verification stage between response generation and delivery. It extracts sentence-level units, retrieves evidence, assigns verification decisions and constructs an answer from the material it can retain or repair under explicit rules. The framework does not alter the generator's parameters. Its practical question is whether the verification and synthesis stages provide enough evidence to justify changing an answer, rather than whether every suspicious statement can be rewritten.
+
+This distinction became important during evaluation. The original multi-signal natural language inference (NLI) verifier and deterministic synthesis path did not provide reliable evidence for the broad correction claims that motivated the system. A separately evaluated grounded language-model verifier performed better on supplied-context detection, but it required additional hosted calls and did not generate corrected answers in that experiment. The revised synthesis path was more conservative and frequently withheld an answer. We therefore report detection performance and answer coverage separately.
+
+The contribution is an implemented framework with traceable evidence and decisions, together with a development evaluation of its verification backends and a documented account of synthesis limitations. The comparisons examine rule-based overrides, gated NLI, question contextualization, a grounded verifier and a matched NLI-capacity control. Small pipeline and baseline pilots establish which paths were exercised; they are not presented as conclusive correction benchmarks.
+
+\section*{Related work}
+\subsection*{Retrieval, verification and revision}
+Retrieval-augmented generation conditions a model on retrieved passages rather than relying only on parametric knowledge\cite{rag}. Dense passage retrieval and sentence representations provide practical ways to rank potentially useful evidence\cite{dpr,sbert}. Retrieval quality and use of retrieved material remain separate issues: a relevant passage does not guarantee that every generated assertion is supported.
+
+Several methods adapt retrieval or revision more directly. FLARE uses predictions about upcoming text to guide retrieval\cite{flare}. Self-RAG combines retrieval with learned reflection signals\cite{selfrag}, while Corrective Retrieval Augmented Generation evaluates retrieved material and applies corrective retrieval steps\cite{crag}. WikiChat combines Wikipedia grounding with dialogue generation\cite{wikichat}. RARR researches and revises existing language-model output to improve attribution\cite{rarr}. Knowledge Graph-based Retrofitting uses structured factual knowledge to verify and revise draft responses\cite{kgr}. These systems establish that externally supported revision is an existing research direction. RealityCheck is not claimed to be the first mechanism for correcting a response before delivery.
+
+Chain-of-Verification separates the generation of checking questions from their answers before revising a draft\cite{cove}. Our short-answer adaptation uses two checking questions and retains this separation. It differs from evidence retrieval because the checks can rely on the model's parametric knowledge. Conversely, an external evidence source can be incomplete or wrong. Neither approach removes the need to evaluate the final answer.
+
+\subsection*{Factual-consistency and uncertainty assessment}
+NLI models classify a hypothesis relative to a premise. MultiNLI provides a broad inference benchmark\cite{mnli}, and DeBERTa supplies the model family underlying the cross-encoders used here\cite{deberta}. FactCC, SummaC and AlignScore illustrate different ways to assess consistency or alignment between generated text and source material\cite{factcc,summac,alignscore}. Question-based assessment, such as QAGS, evaluates whether questions about a generated summary can be answered consistently from its source\cite{qags}. TRUE compares factual-consistency metrics across tasks and cautions against assuming that one evaluation setting represents all uses\cite{true}.
+
+SelfCheckGPT uses agreement between sampled responses as a black-box signal\cite{selfcheck}. Semantic uncertainty and semantic entropy instead account for equivalence between differently worded answers when estimating uncertainty\cite{semanticuncertainty,entropy}. These methods concern detection or uncertainty; they do not make a proposed replacement correct by construction. We do not evaluate them empirically here and make no superiority claim over them.
+
+\subsection*{Benchmarks and the unit of evaluation}
+TruthfulQA probes common misconceptions in question answering\cite{truthfulqa}. It is useful for examining responses to misleading questions, but its answer references do not provide labels for arbitrary claims extracted from generated text. FEVER supplies supported, refuted and not-enough-information claim labels with evidence requirements\cite{fever}. HaluEval provides generated and annotated examples for hallucination recognition\cite{halueval}. Our main detection experiments use its QA answers with their supplied knowledge.
+
+FActScore assesses fine-grained factual precision in long-form generation\cite{factscore}; ALCE evaluates generated text with citations\cite{alce}. SciFact examines evidence-based verification of scientific claims\cite{scifact}. These tasks differ in evidence access, granularity and domain. Our sentence-level QA evaluation is not an atomic-fact recall study, a citation-quality evaluation or a clinical/scientific deployment validation.
+
+\section*{Materials and methods}
+\subsection*{Framework and phase boundaries}
+RealityCheck has six processing phases: dataset preprocessing, response generation, claim extraction, evidence retrieval, claim verification and answer synthesis (Fig~\ref{fig:architecture}). Preprocessing is part of the experimental workflow rather than an inference-time reasoning stage. Verification may use one of several backends; the backend is recorded with each run. An implementation that accepts a generator through the same interface is portable in that limited engineering sense. Performance across arbitrary generators or hosting services is a separate empirical claim.
+
+\begin{figure}[!ht]
+\centering
+\ifplosshowfigures\includegraphics[width=\linewidth]{figures/Fig1.pdf}\fi
+\caption{RealityCheck processing stages. Preprocessing defines records and identifiers; generated answers then pass through sentence-level extraction, retrieval, a selected verification backend and conservative synthesis. Supplied-context detection enters the verification stage with benchmark knowledge and does not evaluate open retrieval or answer synthesis. Hosted checking and proposal verification require additional model calls. The diagram was prepared with Codex-assisted Matplotlib code and checked against the implemented phase boundaries.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection*{Preprocessing and response generation}
+The preprocessing code normalizes question and answer fields and preserves stable identifiers. Generation and multiple-choice records with the same question must not be treated as independent questions. Development selections and exclusion rules are recorded in split manifests. The revised small TruthfulQA runs used a fixed random seed and uniform sampling without replacement, rather than category-stratified sampling. The full corpus contains 817 questions; that number is not the size of these pipeline pilots.
+
+Hosted generation used Llama 3.3-70B Instruct and Mistral Medium 2505 through IBM WatsonX. Historical Granite outputs are retained only as historical audit material. The short-answer system prompt limits responses to three sentences, prohibits restatement and asks the model to acknowledge questions without a single supported answer. These constraints affect the observed behavior and limit transfer to unconstrained long-form generation. A local Qwen2.5-0.5B-Instruct model\cite{qwen} was also run on the same two smoke-test questions. It differs in model size, training and deployment from the hosted generators; it is not a controlled test of hosting effects.
+
+The source-validation rerun uses 23 November 2026 as its reference date and reuses saved generations and evidence. Date propagation was subsequently added to the generation, checking and baseline interfaces. The proposed fresh date-conditioned hosted trials are excluded from the reported comparisons. Historical prompts without that date are not retroactively described as date-conditioned.
+
+\subsection*{Claim extraction and evidence retrieval}
+Extraction uses punctuation-aware sentence splitting and rule-based checkability assessment. Units can contain several factual assertions. Context-dependent fragments may receive the question and preceding sentence as retrieval context; the original unit is retained for audit. Importance labels are heuristics and are not factuality labels. The extractor does not establish atomic completeness or resolve every pronoun.
+
+The open-retrieval path queries Wikipedia through its MediaWiki API with an OpenSearch fallback. The revised seed-free runs disable the curated local evidence bank and benchmark-provided source hints. The historical implementation included both mechanisms and category-specific rules. Their use is disclosed rather than treated as evidence of generalization beyond TruthfulQA. No construction date preceding exposure to the benchmark is asserted for the curated bank.
+
+Page text is divided into three-sentence chunks with one-sentence overlap. The retrieval defaults consider eight candidate pages, retain up to three and rank up to five chunks. Normalized embeddings from \texttt{multi-qa-MiniLM-L6-dot-v1} are compared by dot product. Defaults are not assumed to describe every historical artifact: frozen manifests and source snapshots identify the relevant implementation. The supplied-context HaluEval experiments use the passages retained in saved baseline verification records; their evidence is shared across backends. They do not test whether Wikipedia retrieval can find the needed material.
+
+\subsection*{Verification backends}
+The legacy verifier combines chunk-level NLI, lexical/entity alignment, category-specific rules and a Noisy-OR aggregation heuristic. For alignment values $s_1,\ldots,s_k$, the aggregation has the form $1-\prod_i(1-s_i)$. Overlapping passages are dependent, so this quantity is not interpreted as a calibrated probability of factual correctness. A related passage or a negation cue is not by itself an entailment relation.
+
+The gated NLI variant requires usable evidence and a sufficiently strong entailment or contradiction score, rather than allowing broad rule overrides to determine the verdict. Its contextual variant attempts conservative grammatical conversion of supported short-answer question structures into declarative hypotheses. Unrecognized structures retain the original context. The base model is \texttt{cross-encoder/nli-deberta-v3-base}; a separate matched comparison replaces it with the large variant while holding the examples, evidence, hypotheses and inference code fixed.
+
+The grounded verifier uses \texttt{meta-llama/llama-3-3-70b-instruct}\cite{llama}. It receives a question, proposed answer and the same evidence passages used for the baseline comparison. It is instructed to use no outside knowledge and to return a JSON label and short rationale. Its labels are supported, contradicted or insufficient evidence. The detection prompt does not ask for a replacement answer. Temperature is zero and the completion limit is 160 tokens; these settings do not make hosted generation a deterministic factual oracle. Invalid or failed responses are not silently assigned a correct label.
+
+The later local safeguards require explicit subject-bound birth evidence for age arithmetic. A year-only phrase such as ``as of 2023'' can permit two ages and is sent for review when underspecified. Conflicting birth evidence also requires review. Another safeguard prevents narrow evidence from automatically supporting a broader quantified assertion. These conservative checks do not constitute a general solution to entity resolution or logical quantification.
+
+\subsection*{Conservative answer synthesis}
+The final deterministic path selects actions from recorded verification results. It does not freely paraphrase an arbitrary evidence paragraph into a replacement. A supported unit can be kept, subject to a check for historical-age wording that does not answer the requested year. Insufficient units are omitted. A contradicted unit is replaced only through an available deterministic rule, justified age arithmetic, or a separately recorded checked proposal; otherwise it is withheld. Non-checkable units can pass through, but that status does not certify their factuality. Table~\ref{tab:actions} summarizes the control flow.
+
+\begin{table}[!ht]
+\caption{Synthesis actions. Verification labels and synthesis actions are distinct from independent answer-quality judgments.}
+\label{tab:actions}
+\small
+\begin{tabular}{p{1.15in}p{3.65in}}
+\hline
+Input condition & Action \\
+\hline
+Supported unit & Retain unless an explicit question/date mismatch requires withholding. \\
+Insufficient evidence & Omit; do not invent a hedged factual replacement. \\
+Contradicted unit & Use an eligible correction candidate; otherwise withhold. Raw passage extraction alone is ineligible. \\
+Review required & Withhold the affected unit and retain the review reason. \\
+Non-checkable unit & Preserve with its status; do not count it as verified. \\
+No surviving units & Return an explicit abstention. \\
+\hline
+\end{tabular}
+\end{table}
+
+In pseudocode, the deterministic synthesis procedure is:
+\begin{quote}\small
+For each verified unit, choose the permitted action from Table~\ref{tab:actions}; collect nonempty retained or eligible replacement strings; normalize spacing and remove duplicates; join the surviving strings in order. If none survive, return an abstention. Record the action, evidence attribution, date, candidate count and validation status.
+\end{quote}
+Joining strings is not a grammaticality guarantee. A retained unit can also be irrelevant to the question. We therefore keep responsiveness separate from detector support. The optional hosted repair arm proposes a correction using evidence and makes a separate verification request. Both requests consume its shared budget. Agreement from that checker is a model judgment, not independent confirmation of successful correction. The local final rerun does not invoke this hosted arm.
+
+\subsection*{Experiments and model identities}
+Table~\ref{tab:inventory} separates the experimental populations. The main HaluEval samples are disjoint development selections: each has one published supported answer and one published hallucinated answer for each of 40 questions. The sample named ``validation'' in the saved directory remains a development sample; it is not a final held-out test. The larger NLI-capacity comparison and earlier pilots are separate populations and are not pooled with it.
+
+\begin{table}[!ht]
+\caption{Completed experimental populations. Counts describe saved records, not independent replications of a generator.}
+\label{tab:inventory}
+\small
+\begin{tabular}{p{1.35in}p{1.05in}p{2.35in}}
+\hline
+Experiment & Population & Purpose and limit \\
+\hline
+HaluEval screen & 40 questions; 80 answers & Shared-evidence verifier comparison; development. \\
+HaluEval validation & 40 questions; 80 answers & Disjoint development comparison; not confirmatory. \\
+NLI capacity & 100 questions; 200 answers & Matched base/large comparison; separate development sample. \\
+Transfer pilots & 6 FEVER claims; 10 HaluEval pairs & Small task-transfer checks; not correction benchmarks. \\
+Local final rerun & 2 questions; 18 answer occurrences & Nine shared-input NLI/synthesis configurations. \\
+Local Qwen smoke & 2 questions & Local generator-to-pipeline integration. \\
+Historical audit & 100 pairs each for Llama and Granite & Reference-similarity diagnostics; incomplete original provenance. \\
+\hline
+\end{tabular}
+\end{table}
+
+The grounded detector is a verifier of benchmark answers, not their generator. Its scores therefore do not measure the generation accuracy of Llama, Mistral or Granite. Hosted short-answer pilots identify the generators as \texttt{meta-llama/llama-3-3-70b-instruct} and \texttt{mistralai/mistral-medium-2505}. The Llama technical report describes the broader model family\cite{llama}; exact deployed identity is taken from the run manifest. The local model is \texttt{Qwen/Qwen2.5-0.5B-Instruct}. Component identifiers, pinned revisions, prompts and run settings are provided in S1 Appendix.
+
+The base and large NLI revisions are respectively \texttt{6c749ce3425cd33b46d187e45b92bbf96ee12ec7} and \texttt{bab4bc7178836f731dcfd18c06ca9def0a137712}. Local Qwen generation used CPU inference, seed 42, temperature 0.1 and at most 80 new tokens. Hosted raw-answer pilots used temperature 0.1 and at most 80 completion tokens. Software and execution details are recorded with individual runs rather than inferred from model-family names.
+
+\subsection*{Metrics and statistical analysis}
+Let $g_i$ be the published label of answer $i$, either supported or hallucinated, and let $v_i$ be the verifier output. We report two mappings on the same answers. In the \emph{abstention-penalized} mapping, supported maps to supported, contradicted maps to hallucinated, and insufficient/review outcomes map to abstention. An abstention does not match either gold label. The resulting agreement is
+\begin{equation}
+ A_{\mathrm{pen}}=\frac{1}{N}\sum_{i=1}^{N}\mathbb{I}\{m_{\mathrm{pen}}(v_i)=g_i\}.
+\end{equation}
+The saved code calls this metric \texttt{selective}; its denominator nevertheless includes all $N$ answers. It is not conditional accuracy on accepted answers.
+
+The \emph{binary non-support} mapping assigns insufficient/review outcomes to hallucinated. Binary agreement $A_{\mathrm{bin}}$ uses the same equation with that mapping. It measures separation of supported answers from all non-support decisions against the published binary labels. It can reward rejection of a hallucinated answer without establishing that the verifier found a contradictory fact. Neither mapping measures the correctness of a generated replacement.
+
+Hallucinated-answer recall is $TP/(TP+FN)$, and false-positive rate is $FP/(FP+TN)$, with hallucinated as the positive class. We show the relevant confusion counts alongside agreement. An evidence retrieval hit, verification confidence or synthesis status is not used as independent ground truth. We do not estimate claim-level correction success or damaging overcorrection from the pipeline's own labels. Refusal and deletion are not counted as successful repairs.
+
+Uncertainty is estimated by resampling whole question groups with replacement, retaining both answers and all method predictions within each sampled group. We use 10,000 resamples and seed 42; intervals are percentile bootstrap intervals\cite{bootstrap}. Paired differences are calculated within the same resampled groups. The run artifacts record the resampling implementation and quantile convention. These intervals describe question-sampling variability conditional on saved outputs. They do not estimate variability across repeated stochastic generations. All comparisons are exploratory development analyses; no preregistered confirmatory family or repeated-generation standard deviation is claimed.
+
+\section*{Results}
+\subsection*{Supplied-context verification}
+The grounded verifier had higher agreement than the legacy detector under both mappings on both development samples (Tables~\ref{tab:binary} and \ref{tab:penalized}). Binary agreement rose from 52.50\% to 81.25\% on screen and from 57.50\% to 80.00\% on development validation. The paired differences were 28.75 percentage points (95\% interval 17.50--40.00) and 22.50 points (11.25--32.50). These are comparisons between verification backends on shared benchmark evidence, not before-and-after correction gains.
+
+\begin{table}[!ht]
+\caption{Binary non-support label agreement on HaluEval. Values are percentages with 95\% question-cluster bootstrap intervals. Each column contains 80 answers from 40 questions.}
+\label{tab:binary}
+\small
+\begin{tabular}{p{1.45in}rr}
+\hline
+Method & Screen & Development validation \\
+\hline
+Legacy verifier & 52.50 [43.75, 61.25] & 57.50 [47.50, 67.50] \\
+Rules disabled & 58.75 [51.25, 66.25] & 58.75 [48.75, 68.75] \\
+NLI only & 61.25 [52.50, 70.00] & 60.00 [50.00, 70.00] \\
+Gated NLI & 61.25 [52.50, 70.00] & 61.25 [51.25, 71.25] \\
+Contextual NLI & 63.75 [55.00, 72.50] & 63.75 [53.75, 73.75] \\
+Grounded Llama & 81.25 [72.50, 88.75] & 80.00 [72.50, 87.50] \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Abstention-penalized label agreement. Abstentions count as errors over all 80 answers; this is not accepted-answer accuracy. Intervals are question-cluster bootstrap intervals.}
+\label{tab:penalized}
+\small
+\begin{tabular}{p{1.45in}rr}
+\hline
+Method & Screen & Development validation \\
+\hline
+Legacy verifier & 38.75 [30.00, 47.50] & 36.25 [28.75, 43.75] \\
+Rules disabled & 37.50 [28.75, 46.25] & 32.50 [23.75, 41.25] \\
+NLI only & 43.75 [32.50, 55.00] & 41.25 [31.25, 51.25] \\
+Gated NLI & 41.25 [30.00, 52.50] & 40.00 [30.00, 51.25] \\
+Contextual NLI & 43.75 [32.50, 55.00] & 42.50 [31.25, 53.75] \\
+Grounded Llama & 70.00 [61.25, 78.75] & 71.25 [62.50, 80.00] \\
+\hline
+\end{tabular}
+\end{table}
+
+The difference between the mappings is material. Grounded-verifier agreement was 70.00\% on screen and 71.25\% on development validation when abstentions counted as errors. Thus the 80\% binary result should not be read as the fraction of answers affirmatively verified or correctly repaired. Fig~\ref{fig:detection} displays binary agreement with uncertainty.
+
+\begin{figure}[!ht]
+\centering
+\ifplosshowfigures\includegraphics[width=\linewidth]{figures/Fig2.pdf}\fi
+\caption{Shared-evidence detection results for two disjoint HaluEval development samples. Bars show binary non-support label agreement; whiskers are 95\% question-cluster bootstrap intervals. Non-support decisions map to hallucinated for this figure. No answer-generation or correction metric is plotted. Codex assisted the plotting code; plotted values were checked against saved predictions and interval summaries.}
+\label{fig:detection}
+\end{figure}
+
+On development validation, the legacy detector classified 28 of 40 published supported answers as supported and detected 18 of 40 published hallucinated answers under the binary mapping. The grounded verifier retained 37 of 40 supported answers and detected 27 of 40 hallucinated answers (Fig~\ref{fig:confusion}). Its false-positive rate was therefore 7.5\%, and its hallucinated-answer recall was 67.5\%. It still missed 13 hallucinated answers. Fewer false alarms and incomplete detection describe this result more precisely than a claim of factual reliability.
+
+\begin{figure}[!ht]
+\centering
+\ifplosshowfigures\includegraphics[width=\linewidth]{figures/Fig3.pdf}\fi
+\caption{Development-validation confusion counts under the binary mapping. Rows are published labels and columns are predictions; each row contains 40 answers. Insufficient-evidence decisions map to hallucinated. A cell counts label agreement, not independently verified world truth. Codex assisted the Matplotlib code; cell counts were checked against the saved predictions.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection*{Ablations and NLI capacity}
+Rules, aggregation and contextualization did not produce a consistent monotonic improvement. On the main development-validation sample, disabling rules changed binary agreement from 57.50\% to 58.75\%, whereas abstention-penalized agreement changed from 36.25\% to 32.50\%. Gated NLI and contextual NLI reached binary agreement of 61.25\% and 63.75\%, respectively. The effect depends on both the decision policy and the treatment of abstentions.
+
+In the matched 100-question comparison, the large NLI model achieved abstention-penalized agreement of 38.5\%, versus 41.5\% for the base model in the full-verifier condition. The paired difference was $-3.0$ percentage points (95\% interval $-7.0$ to $1.0$). For NLI-only, the difference was $-5.0$ points ($-12.0$ to $2.0$). The gated and contextual differences were $-4.5$ ($-11.5$ to $2.5$) and $-3.0$ ($-10.0$ to $3.5$). These observations do not show an improvement from the larger model on this sample. They do not establish a general causal limit on model capacity. S1 Fig reports the matched comparison separately from the 80-answer panels.
+
+\subsection*{Answer synthesis and local deployment}
+The final frozen-evidence rerun processed the same two questions through four configurations for each hosted generator's saved answers and one local-Qwen configuration. All 18 answer occurrences resulted in abstention, with zero repair candidates. Repetition across configurations does not increase the number of independently sampled questions. S2 Fig reports this coverage outcome.
+
+This result exposes a gap between detection and correction. Withholding an unsupported passage avoids presenting that passage as a correction, but supplies no useful answer. Likewise, a historical age statement can be true for its stated year and still fail a current-age question. The revised code records these as distinct reasons for withholding. Its dated age-arithmetic path requires a bound subject, reliable birth evidence and an adequate reference date; the existence of that path is not reported as a successful pilot repair.
+
+The local Qwen smoke completed generation, extraction, retrieval, verification and synthesis without using WatsonX for generation. Its two-question scope supports integration feasibility only. It does not establish comparable factual performance across local and hosted models. Synthesis on four additional records reused saved grounded-verifier decisions; those records are not fresh hosted-verification trials.
+
+\subsection*{Transfer pilots, baselines and historical audit}
+The small live-retrieval FEVER pilot contained six claims. Legacy/full and NLI-only label agreement were each 2/6; gated and contextual NLI were each 3/6. The ten-pair HaluEval pilot gave 9/20 for legacy/full, 12/20 for NLI-only and 10/20 for gated/contextual NLI. These counts are descriptive small-sample checks. Live Wikipedia retrieval does not reproduce FEVER's original evidence snapshot, and no official FEVER score is claimed. Neither pilot evaluates repaired answers.
+
+Simple question-only RAG and a factorized CoVe adaptation were exercised on the two-question hosted-generator pilots. Their outputs and traces are available, but they do not supply independently established comparative correction accuracy. A WikiChat author-code adapter has contract tests, not a completed live comparison. We do not report results for Self-RAG, GPT or Claude. The verifier comparisons in Tables~\ref{tab:binary} and \ref{tab:penalized} therefore cannot substitute for a matched comparison of complete correction systems.
+
+An audit of 100 historical answer pairs per model also failed to reproduce the original broad improvement narrative. Under the audit's lexical reference proxy, Llama changed from 55/100 to 22/100 and Granite from 60/100 to 31/100. Those are reference-proximity diagnostics rather than independently judged factual accuracy. Missing original claim/replacement records prevent reconstruction of the previously asserted claim-level and correction-success metrics; historical Mistral results are not reconstructed from that CSV. S1 Table preserves the audit counts and their limitations instead of treating unsupported original percentages as measured results.
+
+\subsection*{Additional inference and offline replay}
+Each main grounded-verifier sample used 80 hosted checking calls. The screen run recorded 25,335 prompt tokens and 1,671 completion tokens (27,006 total), with median request latency 0.899 seconds. Development validation recorded 24,294 prompt tokens and 1,584 completion tokens (25,878 total), with median latency 0.849 seconds. These are verifier-request measurements in the recorded environment, not total pipeline latency or a monetary-cost estimate.
+
+An offline escalation replay retained supported gated-NLI decisions and otherwise substituted the saved grounded verdict. It would require 49 checking calls on screen and 51 on development validation; binary agreement was 78.75\% and 76.25\%. The direct runs had already made all 80 calls each. The replay is a retrospective policy calculation, not a live cascade, an independent experiment or a realized saving. S3 Fig places this trade-off alongside the detection results.
+
+\section*{Discussion}
+The completed evidence supports a limited but useful conclusion: an evidence-conditioned language-model verifier can outperform the tested legacy NLI decision policy on these supplied-context development samples. It does not show that RealityCheck can routinely turn an erroneous response into a correct, responsive answer. The grounded detector was instructed not to repair the answer, while the final local synthesis rerun produced no substantive output on its two questions.
+
+The ablations also change the interpretation of the architecture. Category rules and aggregation are not uniformly beneficial, and a larger NLI model did not remove the observed limitations. A modular implementation makes such comparisons possible, but modularity is not evidence that all components are necessary or that their effects are additive. We retain the negative and inconclusive findings because they identify where further claims would outrun the data.
+
+\subsection*{Limitations and generalization}
+Both main HaluEval samples were used during development. Their disjoint questions reduce direct overlap but do not create a confirmatory test after development choices have been made. Bootstrap intervals condition on saved outputs and do not capture variance across repeated hosted generations. Benchmark answer pairs are correlated, and published labels can be sensitive to entity spelling, time, aliases and question interpretation. We preserve them rather than silently relabeling examples to improve a score.
+
+Supplied-context verification does not test evidence discovery. Wikipedia retrieval has a coverage ceiling, may return obsolete or biased content, and can miss a decisive qualification. A general statement about all school subjects, for example, cannot be justified merely by evidence about mathematics. Current guards make some such failures explicit but do not establish complete logical or temporal reasoning. Sentence units can contain multiple assertions, and retrieval-context enrichment is not a proof that each assertion has been verified.
+
+The six-claim FEVER pilot and local-model smoke are too small to support broad dataset or deployment generalization. No long-form correction benchmark, domain-specific risk study or user study was completed. The outstanding live WikiChat comparison and missing independent replacement-quality estimates remain limitations of this study, rather than being inferred from successful software tests. The framework accepts multiple model interfaces, but performance is demonstrated only for the reported conditions.
+
+\subsection*{Ethical and deployment considerations}
+An incorrect replacement can introduce an error into an originally useful answer. Omitting correct material or refusing every question can also cause harm by making a system unhelpful or concealing uncertainty behind a safe-looking status. We therefore distinguish wrong rewrites, omission, abstention and evidence support. No acceptable clinical, legal or other high-stakes error threshold was estimated, and we do not recommend autonomous deployment in those settings from these results.
+
+A user-facing implementation should expose that text was modified, identify the evidence used, preserve the original response where appropriate and distinguish a model judgment from independent verification. Evidence passages are treated as data rather than instructions to the checker. These measures support auditability but do not eliminate prompt-injection, source manipulation or automation-bias risks. Broad access to Wikipedia also does not remove differences in coverage across languages, communities and topics. The same verification interfaces could be misused to give selected evidence an unwarranted appearance of authority; provenance should remain visible.
+
+\section*{Conclusion}
+RealityCheck separates evidence retrieval, verification decisions and conservative synthesis into auditable stages. On two supplied-context HaluEval development samples, the grounded Llama verifier had higher label agreement than the tested legacy verifier, at the cost of additional hosted inference. The local synthesis rerun exposed a different outcome: complete abstention on two shared questions across nine configurations. Reliable correction therefore remains an unresolved step between identifying unsupported content and delivering a useful revised answer. The released records support study of that boundary without treating detector agreement or withheld output as successful correction.
+
+\section*{Data and code availability}
+Code, saved development outputs, plotting data and run manifests are available in the public repository \url{https://github.com/Vishesh-Goyal7/RealityCheck}. The completed-only figure data are in \path{Docs/revision_results_20261213_completed_only/plot_data.json}; the local rerun is \path{codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/}. Per-run manifests and source snapshots identify the executed versions, which can differ from later safeguards. S1 Appendix maps the reported results to these artifacts. TruthfulQA, FEVER and HaluEval are obtained from their original distributions\cite{truthfulqa,fever,halueval}; dataset acquisition and split hashes are recorded with the experiments. Hosted model access requires the user's own provider credentials. No unrestricted model service or archival DOI is claimed.
+
+\section*{Acknowledgments}
+OpenAI ChatGPT/Codex assisted with code revision, exploratory source checking, literature organization, supporting-file preparation and manuscript editing. AI-assisted source checks were not treated as independent human ground-truth annotations or used to replace published benchmark labels. Code changes were exercised with regression tests, numerical summaries were reconciled with saved predictions and source hashes, and bibliographic metadata were checked against primary publication records. The lead author reviewed the evaluation outputs and development plots before this manuscript revision. Responsibility for the submitted text, references, analysis and conclusions remains with the authors.
+
+\bibliography{sn-bibliography}
+
+\clearpage
+\section*{Supporting information}
+\paragraph*{S1 Appendix. Reproduction details and result provenance.} Component identifiers, prompts, synthesis specification, experiment paths and limitations of the reported analyses.
+\paragraph*{S1 Table. Historical reference-proxy audit.} Saved Llama and Granite counts, answer losses and abstentions; these are automatic reference-proximity diagnostics, not independent factual-accuracy measurements.
+\paragraph*{S1 Fig. Matched NLI-capacity comparison.} Base-versus-large paired differences on a separate 100-question development sample, with question-bootstrap intervals. Prepared using Codex-assisted Matplotlib code; values were checked against saved analysis records.
+\paragraph*{S2 Fig. Local synthesis coverage.} Eighteen answer occurrences across nine configurations of two shared questions; all abstained. Prepared using Codex-assisted Matplotlib code; counts were checked against saved synthesis records.
+\paragraph*{S3 Fig. Detection and request-count trade-offs.} Completed supplied-context detection experiments and an explicitly offline escalation replay; request savings are hypothetical. Prepared using Codex-assisted Matplotlib code; values were checked against saved analysis records.
+\paragraph*{S1 Data. Underlying prediction labels and analysis summaries.} Question and answer identifiers, published labels, detector predictions, resource counts and local coverage used in the reported comparisons.
+\nolinenumbers
+\end{document}

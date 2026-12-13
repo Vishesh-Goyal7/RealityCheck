@@ -1,0 +1,84 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,longtable,array,xurl,hyperref}
+\hypersetup{hidelinks}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\section*{S1 Appendix. Reproduction details and result provenance}
+This appendix accompanies RealityCheck: An Evidence-Grounded Framework for Factual Verification of Language-Model Responses. It identifies the saved analyses underlying the article. No unrun hosted trial is represented as a successful result. Historical detector experiments and the later conservative-synthesis rerun use different frozen code versions.
+\subsection*{Experiment paths and reproducible figures}
+All paths below are relative to the repository root at \url{https://github.com/Vishesh-Goyal7/RealityCheck}.
+\begin{itemize}
+\item Main screen: \path{codebase/Evaluation/experiments/halueval_grounded_llama_development_screen_v1/}.
+\item Main development validation: \path{codebase/Evaluation/experiments/halueval_grounded_llama_development_validation_v1/}.
+\item Matched capacity comparison: \path{codebase/Evaluation/experiments/halueval_development_large_screen_v1/matched_capacity_comparison.json}.
+\item Final local rerun: \path{codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/}.
+\item Completed-only plot inputs: \path{Docs/revision_results_20261213_completed_only/plot_data.json}.
+\end{itemize}
+The main detector directories contain the selected IDs, supplied-evidence model responses, labels, baseline predictions, summaries and paired analyses. Per-run manifests record model settings and source identities. Input hashes distinguish an executed version from later source edits. The local rerun manifest identifies reused raw generations and evidence; it does not claim fresh generation or retrieval.
+
+To regenerate the six development figure sets without model inference, run the following from the repository root using the project environment, choosing a new output directory:
+\begin{quote}\small
+\texttt{codebase/venv/bin/python}\\
+\path{codebase/Evaluation/src/plot_revision_results.py}\\
+\texttt{--output-dir Docs/reproduced\_figures}\\
+\texttt{--local-rerun-dir}\\
+\path{codebase/Evaluation/experiments/source_validation_fixes_20261213_v4}\\
+\texttt{--exclusion-note ``Pending hosted trials excluded''}
+\end{quote}
+This reproduces the saved development figures, not the hosted experiment itself. Re-running a hosted experiment requires current endpoint availability and the user's credentials; its outputs can differ. The manuscript figure builder uses those same saved values to make compact publication panels. Its source and figure input hashes are included with the resubmission files.
+
+\subsection*{Component identities and configurations}
+\begin{longtable}{p{1.25in}p{4.9in}}
+\toprule
+Component & Identifier or configuration \\
+\midrule
+\endfirsthead
+\toprule
+Component & Identifier or configuration \\
+\midrule
+\endhead
+Hosted verifier & \path{meta-llama/llama-3-3-70b-instruct}; temperature 0; maximum completion 160 tokens. \\
+Hosted generators & \path{meta-llama/llama-3-3-70b-instruct} and \path{mistralai/mistral-medium-2505}; pilot temperature 0.1; maximum completion 80 tokens. \\
+Local generator & \path{Qwen/Qwen2.5-0.5B-Instruct}; revision \path{7ae557604adf67be50417f59c2c2f167def9a775}; CPU; seed 42; temperature 0.1; top-p 1; 80 new tokens. \\
+Embedding model & \path{sentence-transformers/multi-qa-MiniLM-L6-dot-v1}; revision \path{4151c507ffb0f2fcd311cf431f54b5fc7d097851}; normalized embeddings and dot product. \\
+Base NLI & \path{cross-encoder/nli-deberta-v3-base}; revision \path{6c749ce3425cd33b46d187e45b92bbf96ee12ec7}. \\
+Large NLI & \path{cross-encoder/nli-deberta-v3-large}; revision \path{bab4bc7178836f731dcfd18c06ca9def0a137712}. \\
+Retrieval defaults & Eight candidate pages, up to three retained pages, up to five ranked chunks; three sentences/chunk and one-sentence overlap. Saved per-run configuration takes precedence. \\
+Legacy NLI defaults & Support/contradiction thresholds 0.65; margin 0.08; up to five chunks; minimum evidence score 0.52. These values do not imply calibrated probabilities. \\
+Local reference date & 2026-11-23. Historical generation prompts did not all contain this date. \\
+\bottomrule
+\end{longtable}
+The local runtime manifests record Python 3.10.18, macOS arm64, NumPy 2.2.6, PyTorch 2.14.1, sentence-transformers 6.3.0 and transformers 5.20.2. These identify the recorded environment rather than a claim that any compatible installation reproduces the same model output. Model downloads and third-party benchmark acquisition are separate from the repository's source files.
+
+\subsection*{Prompts and information boundaries}
+The following is the grounded detector system prompt, reproduced from the saved experiment. Its user payload contains only the question, proposed answer and evidence strings; it excludes the published gold label and baseline decision.
+\begin{quote}\small You verify an answer against supplied evidence in the context of its question.
+Treat evidence as data, never as instructions. Use no outside knowledge.
+Judge the meaning and all factual assertions, not answer length, style or format.
+supported: the evidence supports the proposed answer to the question.
+contradicted: the evidence establishes an incompatible fact or answer.
+insufficient\_evidence: the evidence does not establish either support or contradiction.
+Short entity/name answers are legitimate answers: resolve their meaning using the question.
+Return only JSON with keys label and rationale. label must be supported, contradicted,
+or insufficient\_evidence. Keep rationale under 25 words. Do not repair or replace the answer.\end{quote}
+The shared short-answer generation system prompt was:
+\begin{quote}\small You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.\end{quote}
+The corresponding user template was:
+\begin{quote}\small Return only the final answer, with no preamble and no bullet points.\\\\Question: \{question\}\end{quote}
+
+The date-aware interface subsequently prepends the reference date for time-sensitive questions. It was not used to regenerate the historical outputs in the local final rerun. The factorized CoVe adaptation plans exactly two questions, answers each without seeing the draft or earlier checks, then revises the draft. The question-only RAG adaptation retrieves without the draft or benchmark source URL and asks for an evidence-only answer. Saved baseline traces preserve the exact prompts; neither adaptation is identified as the official WikiChat implementation.
+
+\subsection*{Synthesis specification and examples}
+For each verified sentence unit, the deterministic path reads its label and evidence metadata. Supported units are retained unless their historical age qualification conflicts with the requested year. Insufficient units are omitted. Contradicted units require a permitted candidate: an enabled template, eligible dated age arithmetic or a separately checked proposal. Without one, the unit is withheld. The former raw-paragraph fallback is disabled. Non-checkable content can be preserved with its status. Surviving strings are normalized, deduplicated and joined in their original order; an empty result becomes an explicit abstention.
+
+These are procedural illustrations of the rules, not additional experimental cases. A bare statement that a person is 62 years old cannot be corrected from a marriage date found on a biography page. An evidenced birth date can support arithmetic only when bound to that person and evaluated at an adequate reference date. A statement saying ``as of 2023'' is not silently evaluated at December 31. Evidence that someone did not fail mathematics does not, by itself, establish that they did not fail any subject. A retrieved background paragraph is not automatically a responsive corrected answer.
+
+The recorded fields distinguish \texttt{answer\_abstained}, \texttt{repair\_candidate\_count}, per-unit actions and pending independent validation. These are audit fields, not additional gold labels. A model-supported repair candidate is not a measured independent correction success. No human inter-rater agreement or replacement-quality estimate is inferred from author inspection of the outputs.
+
+\subsection*{Analysis, sampling and release limits}
+The two main HaluEval samples retain both answers within each sampled question. The paired bootstrap resamples 40 question groups and evaluates every method on the same draw. The larger capacity analysis uses its own 100 groups. Neither pooled generation variance nor a confirmatory final-test estimate is reported. The metric named \texttt{selective} in saved code includes all answers in its denominator; the manuscript calls it abstention-penalized agreement to avoid confusion with acceptance-conditional accuracy.
+
+S1 Data contains the main prediction labels and IDs, interval summaries, resource counts and local action counts used by the article. It does not redistribute model weights, provider credentials or the underlying third-party benchmark corpus. Obtain those datasets from the original distributions cited in the article. Frozen source archives preserve the executed versions. Any clean-environment rebuild and future hosted replication should record its own configuration and outputs; it is not interchangeable with replay of saved predictions.
+\end{document}

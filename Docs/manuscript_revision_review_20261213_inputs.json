@@ -1,0 +1,58 @@
+{
+  "review_date": "2026-12-13",
+  "scope": "Manuscript review only; evaluation remains closed; no manuscript edits or new experiments.",
+  "inputs": [
+    {
+      "path": "RealityCheck Comments.pdf",
+      "sha256": "fd54962e17419ed0dadeb2b9fc792d3f509b94986cdc93be2308de7ac00a385b"
+    },
+    {
+      "path": "RealityCheck_PLOS_Converted/RLC_PLOS.tex",
+      "sha256": "9ca01daaa8bfee03b2941c26b2259b5c661bf1f35f67a90353480cf2767e1b31"
+    },
+    {
+      "path": "RealityCheck_PLOS_Converted/sn-bibliography.bib",
+      "sha256": "ea3a4b0dc425dc2fc5b22dc35115cbd91fc15c9f6f0fa2c346c1aeb30c7e3908"
+    },
+    {
+      "path": "Docs/revision_results_20261213_completed_only/plot_data.json",
+      "sha256": "65230c961b5503291de0abfac4cef071e4d942859b56d5f1cb409612f5597b85"
+    },
+    {
+      "path": "codebase/Evaluation/revision_audit/source_validation_fixes_20261213/results_summary.json",
+      "sha256": "99f30954119af33cae8e5e3647b89c63fa69c1518e4de7e2a94feafea4c8ad61"
+    },
+    {
+      "path": "codebase/Evaluation/revision_audit/audit_report.md",
+      "sha256": "077a7221fcc74040333ae3a15694a1cd83c4b324c088bed94530ed5dcc8698e5"
+    }
+  ],
+  "report": {
+    "path": "Docs/manuscript_revision_review_20261213.md",
+    "sha256": "abcf8a5593f952fbc50b9915e8b807f1b6de8c497776831613e82676e78e85a7"
+  },
+  "checks": {
+    "all_11_R1_major_points_mapped": true,
+    "all_9_R2_points_mapped": true,
+    "plot_input_hashes_verified": true,
+    "reviewer_pdf_pages_rendered_and_inspected": 11,
+    "manuscript_figures_inspected": 5,
+    "manuscript_compiled": false
+  },
+  "static_findings": {
+    "approximate_abstract_words": 317,
+    "bibliography_records": 11,
+    "duplicate_labels": [
+      "fig:verification"
+    ],
+    "undefined_references": [
+      "fig:verification_distribution"
+    ]
+  },
+  "policy_sources": [
+    "https://journals.plos.org/plosone/s/latex",
+    "https://journals.plos.org/plosone/s/submission-guidelines",
+    "https://journals.plos.org/plosone/s/materials-and-software-sharing"
+  ],
+  "github_main_observed": "9557057166877dbb1e4b777b1cba11791b8b3732"
+}

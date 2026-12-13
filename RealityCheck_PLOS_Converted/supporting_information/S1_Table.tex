@@ -1,0 +1,16 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}\usepackage{booktabs}
+\begin{document}
+\section*{S1 Table. Historical reference-proxy audit}
+These are automatic lexical reference-proximity outcomes for saved historical answers. They are not independent factual-accuracy or claim-level judgments. The original claim and repair records are unavailable for reconstructing the manuscript's former correction-success claims.
+\begin{center}\begin{tabular}{lrr}\toprule
+Outcome & Llama & Granite \\\midrule
+Saved answer pairs & 100 & 100 \\
+Raw proxy-positive answers & 55 & 60 \\
+Post-pipeline proxy-positive answers & 22 & 31 \\
+Abstentions & 56 & 45 \\
+Previously proxy-positive answers lost & 35 & 31 \\
+Lost to abstention & 26 & 24 \\
+\bottomrule\end{tabular}\end{center}
+The saved audit is \texttt{codebase/Evaluation/revision\_audit/audit.json}; its report is \texttt{audit\_report.md}. These figures refer to that lexical audit version, not a later embedding-based rescore. Paired questions are preserved within each model. The model names reflect saved historical labels; no fresh Granite experiment or historical Mistral reconstruction is implied.
+\end{document}

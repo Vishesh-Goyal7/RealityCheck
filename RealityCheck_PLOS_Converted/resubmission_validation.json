@@ -1,0 +1,77 @@
+{
+  "status": "compiled_numerically_verified_and_visually_inspected",
+  "abstract_words": 235,
+  "verified_references": 32,
+  "citations_resolved": true,
+  "labels_resolved": true,
+  "plot_input_hashes_unchanged": true,
+  "all_24_main_agreement_values_recomputed": true,
+  "figures": [
+    {
+      "path": "figures/Fig1.tif",
+      "pixels": [
+        2040,
+        2010
+      ],
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "mode": "RGB",
+      "compression": "tiff_lzw"
+    },
+    {
+      "path": "figures/Fig2.tif",
+      "pixels": [
+        2040,
+        1290
+      ],
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "mode": "RGB",
+      "compression": "tiff_lzw"
+    },
+    {
+      "path": "figures/Fig3.tif",
+      "pixels": [
+        2040,
+        900
+      ],
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "mode": "RGB",
+      "compression": "tiff_lzw"
+    }
+  ],
+  "pdfs": [
+    {
+      "path": "RLC_PLOS.pdf",
+      "pages": 17,
+      "sha256": "6b58956b4f2c78a00baccc637d4d0bb0e80c68c08f1b5d4a9191c0ce61137d30"
+    },
+    {
+      "path": "RLC_PLOS_illustrated.pdf",
+      "pages": 18,
+      "sha256": "f54a6a5468b49a9ed6af85b196f8861c4ffa4ee07008c9bb87da9fa231797d4d"
+    },
+    {
+      "path": "supporting_information/S1_Appendix.pdf",
+      "pages": 3,
+      "sha256": "aabf87108eb95af7c43e1f401036f5fe9b8563c313f02a450b4535fe4e64af4f"
+    },
+    {
+      "path": "supporting_information/S1_Table.pdf",
+      "pages": 1,
+      "sha256": "7601f5cb26356cd9818acdf188521f88d4712c7363ee14e5e8ea623950a53016"
+    }
+  ],
+  "source_sha256": "32928a3d1b8764360a7920a0ad7c058422b667d006b9f0db9d385d1b0a93b531",
+  "bibliography_sha256": "db5c0ebbfbbd5d5f97e7693fd82fd633248c3f7f93b4082a322a33009dbcec1f",
+  "no_inference_run": true,
+  "all_pdf_pages_visually_inspected": true,
+  "inspected_pdf_pages": 39
+}

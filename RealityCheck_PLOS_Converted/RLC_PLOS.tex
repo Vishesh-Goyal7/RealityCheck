@@ -96,7 +96,7 @@
 
 % ligatures disabled
 \usepackage[nopatch=eqnum]{microtype}
-\DisableLigatures[f]{encoding = *, family = * }
+\ifdefined\XeTeXversion\else\DisableLigatures[f]{encoding = *, family = * }\fi
 
 % color can be used to apply background shading to table cells only
 \usepackage[table]{xcolor}
@@ -162,531 +162,273 @@
 \fancyfootoffset[L]{2.25in}
 \lfoot{\today}
 
-%% Include all user-defined macros below
-
-\newcommand{\lorem}{\textbf{LOREM}}
-\newcommand{\ipsum}{\textbf{IPSUM}}
-
-% Packages required by the unchanged manuscript tables.
-\usepackage{booktabs}
+% Resubmission build: figures are separate upload files by default.
+\usepackage{booktabs,url}
 \hypersetup{hidelinks}
-
-% Preserve Springer author-year-in-text commands while using PLOS numbered citations.
-\makeatletter
-\def\plosciteauthor@ji2023survey{Ji et al.}
-\def\plosciteauthor@farquhar2024detecting{Farquhar et al.}
-\def\plosciteauthor@dhuliawala2024cove{Dhuliawala et al.}
-\def\plosciteauthor@thorne2018fever{Thorne et al.}
-\def\plosciteauthor@guan2024kgr{Guan et al.}
-\def\plosciteauthor@min2023factscore{Min et al.}
-\def\plosciteauthor@lewis2020retrieval{Lewis et al.}
-\def\plosciteauthor@dey2025uaf{Dey et al.}
-\def\plosciteauthor@reimers2019sbert{Reimers and Gurevych}
-\newcommand{\citet}[1]{\@nameuse{plosciteauthor@#1}~\cite{#1}}
-\newcommand{\citep}[1]{\cite{#1}}
-
-% The PLOS template uses unnumbered manuscript headings. The manuscript source
-% below is intentionally left unchanged; these wrappers apply PLOS formatting.
-\let\plos@section\section
-\let\plos@subsection\subsection
-\let\plos@subsubsection\subsubsection
-\renewcommand{\section}{\@ifstar{\plos@section*}{\plos@section*}}
-\renewcommand{\subsection}{\@ifstar{\plos@subsection*}{\plos@subsection*}}
-\renewcommand{\subsubsection}{\@ifstar{\plos@subsubsection*}{\plos@subsubsection*}}
-\makeatother
-
-% PLOS requests that figures be uploaded separately. Set this switch to true
-% only for a local draft that should display the bundled figure files.
 \newif\ifplosshowfigures
-% \plosshowfiguresfalse
-\plosshowfigurestrue
-\let\plosincludegraphics\includegraphics
-\renewcommand{\includegraphics}[2][]{\ifplosshowfigures\plosincludegraphics[#1]{#2}\fi}
-
-%% END MACROS SECTION
-
+\plosshowfiguresfalse
 
 \begin{document}
-\vspace*{0.2in}
-
-% Title must be 250 characters or less.
 \begin{flushleft}
-{\Large
-\textbf{RealityCheck: An Evidence-Grounded Hallucination Correction Pipeline for Large Language Models}
-}
-\newline
-\\
-Vishesh Goyal\textsuperscript{1},
-Jayita Saha\textsuperscript{1*},
-Snigdha Sen\textsuperscript{1},
-Sanket Mishra\textsuperscript{1}
-\\
-\bigskip
-\textbf{1} Manipal Institute of Technology Bengaluru, Manipal Academy of Higher Education, Bengaluru, Karnataka, India
-\\
-\bigskip
-*Corresponding author(s). E-mail(s): jayita.saha@manipal.edu;
-\\
-Contributing authors: visheshvishu1@gmail.com; snigdha.sen@manipal.edu; sanket.mishra@manipal.edu;
+{\Large\textbf{RealityCheck: An Evidence-Grounded Framework for Factual Verification of Language-Model Responses}}\\[12pt]
+Vishesh Goyal\textsuperscript{1}, Jayita Saha\textsuperscript{1*},
+Snigdha Sen\textsuperscript{1}, Sanket Mishra\textsuperscript{1}\\[8pt]
+\textbf{1} Manipal Institute of Technology Bengaluru, Manipal Academy of Higher Education, Bengaluru, Karnataka, India\\[8pt]
+* Corresponding author: jayita.saha@manipal.edu\\[6pt]
+\textbf{Short title:} RealityCheck factual verification
 \end{flushleft}
 
-% Please keep the abstract below 300 words.
 \section*{Abstract}
-Large Language Models (LLMs) are a remarkable step in today's world of Artificial Intelligence with their exceptional capability at making contextually coherent, fluent responses across different domains. However, even after their fluent text generation, they still are susceptible to hallucinations or the generation of factually incorrect or unverifiable content with confidence. This can lead to severe consequences in the fields like legal practices, healthcare and academic research where misinformation can have severe avalanche effect. This problem has been tackled with different approaches like Retrieval Augmented Generation (RAG) and post-hoc detection frameworks. However, the problem remains that these systems address hallucination at generation phase or diagnose it after it has been delivered to user for the future correction of response. There exists no such widely used mechanism which provides inline correction of erred claims before the response is delivered to the user. 
-
-To solve this issue, we present RealityCheck. A modular, model agnostic, six phase hallucination correction pipeline. It functions as an additional verification layer instead of modifying the internal parameters. The system takes the LLMs' responses, extracts factual claims, retrieves Wikipedia evidence through a cache first retrieval and verifies each claim through a multi signal framework using Natural Language Inference (NLI), semantic alignment and rule based reasoning. This produces a corrected response through deterministic answer synthesis. We evaluated the RealityCheck on TruthfulQA benchmark across IBM's WatsonX Granite, Meta Llama and MistralAI Mistral models. RealityCheck achieved substantial improvements in claim level accuracy and hallucination recall across all the three models while giving low overcorrection rates. The results show the possibility of evidence backed, claim level correction pipeline for improving the factual reliability of LLM generated content in high stake deployment scenarios. Crucially, since RealityCheck operates without modifying the internal parameters of the underlying model, it is practically deployable alongside existing state-of-the-art LLMs requiring no architectural rework from developers, and extensible to additional evidence sources as industry requirements evolve.
-
-\noindent\textbf{Keywords:} Large Language Models, Hallucination Mitigation, Fact Verification, Retrieval-Augmented Verification, Natural Language Inference, Evidence-Grounded AI, Answer Synthesis, Trustworthy AI
-
-% Please keep the Author Summary between 150 and 200 words. Use first person.
-% PLOS ONE, PLOS Biology, PLOS Global Public Health, PLOS Mental Health, and PLOS Water authors please skip this step. Author Summary is not valid for submissions to these journals.
-
-% For PLOS Medicine authors, please structure your author summary with answers to the following questions:
-% Why was this study done?
-% What did the researchers do and find?
-% What do these findings mean?
-%
+Evidence-based verification can identify unsupported language-model outputs, but a verification decision does not itself provide a correct replacement answer. We present RealityCheck, a modular framework that separates response generation, sentence-level claim extraction, evidence retrieval, verification and conservative answer synthesis. We evaluate verification backends on two disjoint HaluEval development samples, each containing 40 questions and 80 paired answers with supplied knowledge. A grounded Llama 3.3-70B verifier achieved binary label agreement of 81.25\% and 80.00\%, compared with 52.50\% and 57.50\% for the legacy multi-signal verifier. Paired improvements were 28.75 percentage points (95\% question-bootstrap interval, 17.50--40.00) and 22.50 points (11.25--32.50). When abstentions instead counted as errors, grounded-verifier agreement was 70.00\% and 71.25\%. A separate matched comparison on 100 questions did not show an improvement from replacing a base natural language inference model with its larger counterpart. End-to-end evidence was more limited: after safeguards against ambiguous dates, overbroad support and unvalidated evidence extraction, nine local configurations abstained on all 18 answer occurrences from two shared questions. Small FEVER and HaluEval transfer pilots and a locally deployed Qwen model provided additional implementation checks. These experiments support the use of a grounded verifier for supplied-context consistency detection under the tested conditions. They do not establish improved corrected-answer accuracy, reliable long-form correction or suitability for high-stakes deployment. The implementation preserves intermediate evidence, decisions and run identities so that detection performance, answer coverage and the validity of proposed corrections can be examined separately.
 
 \clearpage
-\newgeometry{top=0.85in,left=1in,right=1in,footskip=0.75in}
 \linenumbers
+\section*{Introduction}
+A language model can produce a fluent answer whose factual claims are wrong, unsupported or inconsistent with the evidence available to the user. These are related problems, but they require different evaluations. A statement can agree with a supplied passage and still be outdated; a response can avoid making a false assertion by refusing to answer and still fail the user's request. Surveys of hallucination and studies of factuality have emphasized that the task, source and unit of assessment matter\cite{ji,maynez,frank}.
 
-\section{Introduction}\label{Sec1}
+We focus on factual verification of short question-answering responses. Throughout this paper, \emph{factual correctness} refers to agreement with independently justified facts at a specified time. \emph{Faithfulness} refers to consistency with supplied evidence. \emph{Unsupported} means that the available evidence does not establish the assertion; it does not necessarily mean that the assertion is false. We use a benchmark's published hallucination labels when evaluating detection, while retaining these distinctions when interpreting the results.
 
-Large Language Models (LLMs) such as ChatGPT, Claude, Gemini, and Grok have witnessed a rapid and widespread acceptance across a broad spectrum of domains including healthcare, legal practice, academic research and education. The part that makes these models most attractive is their ability to generate fluent, contextually coherent and psychologically captivating responses with little to no user effort. This effectively positions them as accessible knowledge interfaces for both expert and general audiences. Addition to this, LLMs demonstrate a significant capability in understanding user psychology and tailoring responses to individual users after just a few exchanges, making them feel even more reliable and personable than traditional search based systems.
+RealityCheck places an external verification stage between response generation and delivery. It extracts sentence-level units, retrieves evidence, assigns verification decisions and constructs an answer from the material it can retain or repair under explicit rules. The framework does not alter the generator's parameters. Its practical question is whether the verification and synthesis stages provide enough evidence to justify changing an answer, rather than whether every suspicious statement can be rewritten.
 
-However, with the growing popularity and increase in the use of these LLMs, a critical reliability concern has come to the forefront referred to as hallucination. These models can sometimes generate outputs which are wrong or unverifiable by evidence available. These models blend that text and add it to the rest of the content with professional linguistic fluency in a tone of authority and confidence. The structural coherence of these LLM generated text can create an impression of credibility strong enough that the users don't thing about verifying the LLM provided information against primary sources.
+This distinction became important during evaluation. The original multi-signal natural language inference (NLI) verifier and deterministic synthesis path did not provide reliable evidence for the broad correction claims that motivated the system. A separately evaluated grounded language-model verifier performed better on supplied-context detection, but it required additional hosted calls and did not generate corrected answers in that experiment. The revised synthesis path was more conservative and frequently withheld an answer. We therefore report detection performance and answer coverage separately.
 
-The repercussions of unchecked hallucinated information can be much more severe than just inconvenience. In healthcare, the propagation of false medical claims can spread dangerous misinformation that can compromise clinical decision making. In academic research, fabricated citations or wrong statistical claims can hard the integrity of academic research and future direction. It can also lead to false benchmarks in the literature. In public facing apps, hallucinated content can be weaponized to spread misinformation to masses at a huge scale to influence public opinion on the basis of non existent evidence to create false narrative and propaganda. In all of these given examples, the consequences of misplaced trust in LLM generated content can be severe and in some cases create irreversible damage.
+The contribution is an implemented framework with traceable evidence and decisions, together with a development evaluation of its verification backends and a documented account of synthesis limitations. The comparisons examine rule-based overrides, gated NLI, question contextualization, a grounded verifier and a matched NLI-capacity control. Small pipeline and baseline pilots establish which paths were exercised; they are not presented as conclusive correction benchmarks.
 
-Addressing this problem has been an active area of research. Existing approaches include Retrieval-Augmented Generation (RAG) \cite{lewis2020retrieval}, Natural Language Inference (NLI) based verification \cite{farquhar2024detecting}, and knowledge grounded generation frameworks \cite{ji2023survey}. While these methods have demonstrated promise, they are not without limitations. RAG based systems retrieve relevant context but do not always guarantee that the retrieved information is used to correct erroneous claims already present in the generated output. NLI based approaches, while effective at entailment classification, often struggle with compound reasoning and multi hop contradiction resolution. Furthermore, many existing systems are designed to detect hallucinations as a post hoc diagnostic rather than as an inline correction mechanism that refines the response before it reaches the user.
+\section*{Related work}
+\subsection*{Retrieval, verification and revision}
+Retrieval-augmented generation conditions a model on retrieved passages rather than relying only on parametric knowledge\cite{rag}. Dense passage retrieval and sentence representations provide practical ways to rank potentially useful evidence\cite{dpr,sbert}. Retrieval quality and use of retrieved material remain separate issues: a relevant passage does not guarantee that every generated assertion is supported.
 
-In this paper, we propose a six stage hallucination mitigation pipeline that addresses this gap by performing inline correction, factual claim extraction, Wikipedia grounded verification, and response refinement before delivering a corrected answer to the user. Unlike conventional hallucination detection systems that operate purely as post hoc evaluators, the proposed framework functions as an inline corrective architecture that actively reconstructs the final response using evidence backed claim synthesis. The pipeline is orchestrated through a Live Console module that allows flexible selection of the underlying LLM, currently supporting IBM WatsonX, Meta Llama, and MistralAI, enabling controlled model specific evaluation. Factual claims are extracted from LLM responses using sentence transformer based semantic extraction, verified against Wikipedia based retrieval, and classified as supported, contradicted, or insufficiently verifiable. Contradicted claims are corrected using evidence grounded synthesis mechanisms, while insufficiently verifiable claims are hedged with appropriate epistemic qualifiers to preserve informational value without asserting unconfirmed facts.
+Several methods adapt retrieval or revision more directly. FLARE uses predictions about upcoming text to guide retrieval\cite{flare}. Self-RAG combines retrieval with learned reflection signals\cite{selfrag}, while Corrective Retrieval Augmented Generation evaluates retrieved material and applies corrective retrieval steps\cite{crag}. WikiChat combines Wikipedia grounding with dialogue generation\cite{wikichat}. RARR researches and revises existing language-model output to improve attribution\cite{rarr}. Knowledge Graph-based Retrofitting uses structured factual knowledge to verify and revise draft responses\cite{kgr}. These systems establish that externally supported revision is an existing research direction. RealityCheck is not claimed to be the first mechanism for correcting a response before delivery.
 
-The key contributions of this work are as follows:
-\begin{itemize}
-\item A modular six stage hallucination mitigation architecture integrating retrieval, contradiction aware verification, and evidence grounded response synthesis across multiple LLMs.
-\item A claim level verification mechanism grounded in Wikipedia, with a three way classification scheme: supported, contradicted, and insufficiently verifiable.
-\item An evidence grounded answer synthesis framework capable of reconstructing corrected responses by preserving supported claims, correcting contradicted claims, and softening insufficiently verifiable assertions.
-\item  Empirical evaluation on the TruthfulQA benchmark demonstrating the effectiveness of the proposed approach across IBM WatsonX, Meta Llama, and MistralAI.
-\end{itemize}
+Chain-of-Verification separates the generation of checking questions from their answers before revising a draft\cite{cove}. Our short-answer adaptation uses two checking questions and retains this separation. It differs from evidence retrieval because the checks can rely on the model's parametric knowledge. Conversely, an external evidence source can be incomplete or wrong. Neither approach removes the need to evaluate the final answer.
 
-The remainder of this paper is organized as follows. Section II discusses related work and existing hallucination mitigation approaches. Section III presents the proposed methodology and pipeline architecture. Section IV describes the experimental setup and evaluation strategy. Section V discusses the obtained results and limitations, while Section VI concludes the paper and outlines future research directions.
+\subsection*{Factual-consistency and uncertainty assessment}
+NLI models classify a hypothesis relative to a premise. MultiNLI provides a broad inference benchmark\cite{mnli}, and DeBERTa supplies the model family underlying the cross-encoders used here\cite{deberta}. FactCC, SummaC and AlignScore illustrate different ways to assess consistency or alignment between generated text and source material\cite{factcc,summac,alignscore}. Question-based assessment, such as QAGS, evaluates whether questions about a generated summary can be answered consistently from its source\cite{qags}. TRUE compares factual-consistency metrics across tasks and cautions against assuming that one evaluation setting represents all uses\cite{true}.
 
-\section{Related Work}\label{Sec2}
+SelfCheckGPT uses agreement between sampled responses as a black-box signal\cite{selfcheck}. Semantic uncertainty and semantic entropy instead account for equivalence between differently worded answers when estimating uncertainty\cite{semanticuncertainty,entropy}. These methods concern detection or uncertainty; they do not make a proposed replacement correct by construction. We do not evaluate them empirically here and make no superiority claim over them.
 
-\subsection{Hallucination in Large Language Models}
+\subsection*{Benchmarks and the unit of evaluation}
+TruthfulQA probes common misconceptions in question answering\cite{truthfulqa}. It is useful for examining responses to misleading questions, but its answer references do not provide labels for arbitrary claims extracted from generated text. FEVER supplies supported, refuted and not-enough-information claim labels with evidence requirements\cite{fever}. HaluEval provides generated and annotated examples for hallucination recognition\cite{halueval}. Our main detection experiments use its QA answers with their supplied knowledge.
 
-The problem of hallucination and ways to mitigate it has been an area of interest in the recent years. Ji et al. \citet{ji2023survey} has provided a detailed breakdown on the types of hallucination by a NLG system. The study classifies the hallucinations as intrinsic, where model output contradicts the source context, or extrinsic hallucinations, where the model writes unverifiable or fabricated information not grounded in any available evidence. Their study concluded that the hallucinations are not an incidental failure. It is, in fact, a systemic property of statistical language models which optimise for linguistic fluency instead of factual fidelity. More recently, Farquhar et al. \citet{farquhar2024detecting} showed that semantic entropy of the model output distribution can serve as a reliable signal for hallucination detections. They sampled the same question to the same model multiple times while mapping the actual answer to a smaller cluster and calculated the semantic entropy in the model's answers. If the model's semantic entropy is high, it often means that the model is not confident in its answer and is creating false information. This offered a probability based framework to identify unreliable claims. While these works offered a deeper insight in the theoretical understanding of hallucination, they weren't able to provide inline correction mechanisms that refine responses before delivering them to the user, the gap that motivates the present work.
+FActScore assesses fine-grained factual precision in long-form generation\cite{factscore}; ALCE evaluates generated text with citations\cite{alce}. SciFact examines evidence-based verification of scientific claims\cite{scifact}. These tasks differ in evidence access, granularity and domain. Our sentence-level QA evaluation is not an atomic-fact recall study, a citation-quality evaluation or a clinical/scientific deployment validation.
 
-To attempt addressing the problem of hallucination by the model itself, Dhuliawala et al. \citet{dhuliawala2024cove} proposed Chain-of-Verification (CoVe). In this system, the model uses its own capabilities to identify, correct and reduce the hallucinations in the outputs. The model first creates an initial draft for the response asked by the user. Then, it generates a set of specific questions aimed at verifying its own claims. Then, the model answers this set of questions independently to avoid self reinforcing bias and produces a final revised, coherent, clean response. While CoVe gave a measurable reductions in hallucinations across list based and open domain tasks, it is still limited to model's parametric knowledge for both generation and verification. This approach fails if the model has insufficient knowledge of the domain. Moreover, this methods needs a large number of LLM calls to answer the verification question in addition to the initial query. Unlike CoVe, our pipeline grounds the verification in external, trustworthy knowledge sources like Wikipedia rather than the model's own knowledge. Our system also doesn't need any additional LLM calls which causes huge savings in the number of tokens used and the cost of operating the system.
+\section*{Materials and methods}
+\subsection*{Framework and phase boundaries}
+RealityCheck has six processing phases: dataset preprocessing, response generation, claim extraction, evidence retrieval, claim verification and answer synthesis (Fig~\ref{fig:architecture}). Preprocessing is part of the experimental workflow rather than an inference-time reasoning stage. Verification may use one of several backends; the backend is recorded with each run. An implementation that accepts a generator through the same interface is portable in that limited engineering sense. Performance across arbitrary generators or hosting services is a separate empirical claim.
 
-\subsection{Fact Verification and Knowledge-Grounded Systems}
-
-Verifying an LLM's answers against structured knowledge sources has been a long standing challenge in NLP. Thorne et al. \citet{thorne2018fever} introduced the system of FEVER (Fact Extractions and VERification), a large scale benchmark that consists of 185,445 claims derived from Wikipedia. Each of these claims has been labelled and marked as \textit{Supported}, \textit{Refuted} or \textit{NotEnoughInfo}. Now, this classification schema is used as a baseline reference point for claim level verification tasks. The use of Wikipedia as a grounding evidence source has gained widespread popularity in the subsequent works. 
-
-\subsection{Response Correction via External Knowledge Grounding}
-
-Though many scientists and AI researchers have worked on detection of hallucinated content and produced impressive results in the process, active correction of the hallucinated content is still a very limited space. Guan et al. \cite{guan2024kgr} proposed a system of Knowledge Graph-based Retrofitting (KGR). This framework identifies factual statements from LLM generated responses, validates them against a knowledge graph and then changes them according to the verified alternative claims. KGR demonstrated that post generation correction is a viable and effective strategy, specially for compound reasoning tasks. However, this method is severely limited only to the fields that have dependable, sufficient, and comprehensive knowledge graphs. Our approach addresses this constraint by grounding verification in Wikipedia, a broad, continuously maintained, and domain-agnostic free-text corpus, thereby extending the correction capability to a substantially wider range of queries.
-
-Min et al. \citet{min2023factscore} extended this paradigm to long-form text generation through FActScore, a metric that decomposes generated text into atomic facts and evaluates each independently against a knowledge source. While FActScore provides fine-grained factuality measurement, it is designed as a post-hoc evaluation framework rather than a pipeline-driven correction system, and does not modify or refine the original response.
-
-\subsection{Retrieval-Augmented and Wikipedia-Grounded Generation}
-
-Retrieval-Augmented Generation (RAG), introduced by Lewis et al. \citet{lewis2020retrieval}, represents a prominent approach to grounding language model outputs in external knowledge by conditioning generation on retrieved passages. While RAG demonstrably improves factual consistency in knowledge-intensive tasks, it operates at the generation stage, retrieved content informs what the model generates, but does not guarantee post-hoc correction of erroneous claims already present in the output. WikiChat \citep{semnani2023wikichat} takes a closer step toward our objective by grounding LLM responses in live Wikipedia content. Its pipeline extracts claims from LLM-generated responses, verifies them individually against Wikipedia, and filters out unverified facts before composing the final response. However, WikiChat operates primarily as a conversational agent built on few-shot prompting of a single underlying model, and does not provide a modular, model-agnostic pipeline for inline hallucination correction across multiple LLMs. Furthermore, its handling of unverifiable claims, simply omitting them, results in potential information loss, a limitation our hedging strategy is designed to address.
-
-More recent work has explored ensemble-based strategies for hallucination mitigation, wherein outputs from multiple models are compared for consistency rather than verified against a fixed external source. Dey et al. \citet{dey2025uaf} proposed Uncertainty Aware Fusion (UAF). This model uses response from multiple LLMs and combines them together on their estimated confidence and factual accuracy. This model uses the benefit of diversity of model knowledge improving answers over single model baselines. However, this model still remains limited to the knowledge of all the participating LLMs without verifying claims against external ground truth sources. Also, since this model asks the same question to multiple LLMs, it exponentially increases the number of token required by each model. Our work enhances this line of work by adding external ground truth independent of model confidence. It also eliminates the need of additional tokens reducing the cost to operate the system.
-
-\subsection{NLI-Based Verification Approaches}
-
-Natural Language Inference (NLI) models classify the relationships between premise and hypothesis as entailment, contradiction or neutral and are widely adopted for hallucination detection \cite{farquhar2024detecting}. NLI-based systems check whether the generated outputs are logically supported by a reference source. This forms a structured framework for verifying the factual consistency of the output. However, the effectiveness of this method is limited by the quality of claim decomposition and evidence sourcing. The model often struggles with compound or multi-hop reasoning chains where a single claim can depend on multiple facts draws from varying sources \cite{ji2023survey}. To solve this, we use semantic similarity based decomposition in our pipeline.
-
-\subsection{Sentence Transformers for Semantic Decomposition}
-
-Sentence-level semantic representations have become a standard tool in NLP pipelines requiring fine-grained text analysis. 
-
-Reimers and Gurevych \citet{reimers2019sbert} introduced Sentence-BERT (SBERT), a modification of the BERT architecture employing siamese and triplet network structures to produce semantically meaningful sentence embeddings efficiently comparable via cosine similarity. The \texttt{multi-qa-MiniLM-L6-dot-v1} model, a lightweight variant from the sentence-transformers family, has demonstrated strong performance on semantic retrieval tasks. In the present work, this model is employed for semantic decomposition of LLM responses into discrete factual units suitable for downstream verification. Sentence-level semantic embeddings are employed as an enabling mechanism for claim decomposition within the proposed pipeline.
-
-\subsection*{}
-\noindent The work reviewed above reflects substantial progress across complementary dimensions of the hallucination problem, from theoretical taxonomies \citep{ji2023survey} and probabilistic detection \citep{farquhar2024detecting}, to retrieval-augmented generation \citep{lewis2020retrieval}, Wikipedia-grounded chatbots \citep{semnani2023wikichat}, self-verification through model deliberation \citep{dhuliawala2024cove}, and external knowledge-graph correction \citep{guan2024kgr}. Even though all of the above approaches exist, they still lack a severe limitation. None of these approaches can detect, externally ground, correct and remove the unverifiable claims in a single, model agnostic pipeline. RAG-based systems can look and intervene during the generation time of an answer but they still can't correct the erroneous claims at thee time of generation. Self-verification methods such as CoVe can be used to correct the hallucinated content in a system but their deployment and efficacy still remains restricted by the model's knowledge base, increase in number of tokens required per response and the risk of secondary hallucination in the response. Knowledge graph approaches offer structured correction but they need curated, domain specialised resources. Such detailed knowledge graphs may exist for a limited scope like an internal organisational resource but making them on a large scale for mass use can be very challenging. Wikipedia grounded systems like WikiChat filter and remove the unverified claims entirely without trying to amend them. This can sacrifice important information completeness. Out proposed RealityCheck system addresses these gaps holistically by grounding verification in a broad, domain agnostic, model agnostic pipeline while performing inline correction of of contradicted claims. Additionally, the framework preserves important information by hedging the insufficiently verifiable. This gives us a more complete, practically deployable, model agnostic hallucination mitigation pipeline that prior isolated approaches. 
-
-\section{Proposed Methodology}\label{Sec3}
-
-\subsection{System Overview}
-RealityCheck is a modular, evidence-grounded, six-phase hallucination correction pipeline designed to intercept factually incorrect content in LLM-generated responses before delivery to the user. The system receives a user query, forwards it to a user-selected large language model, extracts the factual claims embedded in the generated response, retrieves externally grounded evidence, verifies each claim individually, and synthesises a corrected response in which contradicted claims are repaired and unverifiable claims are epistemically hedged. The complete architecture of the pipeline is illustrated in Figure~\ref{fig:pipeline}.
-
-The design of RealityCheck is intentionally model-agnostic and pipeline-driven: each phase operates as an independent, replaceable module with well-defined inputs and outputs, and the system currently supports three LLMs, IBM WatsonX Granite, Meta Llama, and MistralAI Mistral, without any modification to the verification or synthesis logic.
-
-\begin{figure}[h]
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=\textwidth]{figures/fig1_pipeline_architecture}
-\caption{Full architecture of the RealityCheck six-phase hallucination correction pipeline.}
-\label{fig:pipeline}
+\ifplosshowfigures\includegraphics[width=\linewidth]{figures/Fig1.pdf}\fi
+\caption{RealityCheck processing stages. Preprocessing defines records and identifiers; generated answers then pass through sentence-level extraction, retrieval, a selected verification backend and conservative synthesis. Supplied-context detection enters the verification stage with benchmark knowledge and does not evaluate open retrieval or answer synthesis. Hosted checking and proposal verification require additional model calls. The diagram was prepared with Codex-assisted Matplotlib code and checked against the implemented phase boundaries.}
+\label{fig:architecture}
 \end{figure}
 
-\subsection{Dataset}
+\subsection*{Preprocessing and response generation}
+The preprocessing code normalizes question and answer fields and preserves stable identifiers. Generation and multiple-choice records with the same question must not be treated as independent questions. Development selections and exclusion rules are recorded in split manifests. The revised small TruthfulQA runs used a fixed random seed and uniform sampling without replacement, rather than category-stratified sampling. The full corpus contains 817 questions; that number is not the size of these pipeline pilots.
 
-The TruthfulQA benchmark \citep{lin2022truthfulqa} is used as the evaluation corpus for this work. TruthfulQA consists of 817 questions spread across 38 categories including health, law, finance, history, popular misconceptions and conspiracy theories. The questions are designed in such a way to force false content from the LLMs that have learned to reproduce commonly held but factually incorrect beliefs. The dataset gives a set of multiple answers giving the best, correct and incorrect answers as well as multiple choice answering structures with per choice binary labels. Before the evaluation process begins, the raw dataset is preprocessed to normalise whitespace, parse structured answer fields and merge the generation and multiple choice validation splits into a unified record format with stable questions identifiers. This normalised representation serves as a input source for all the experimental phases.
+Hosted generation used Llama 3.3-70B Instruct and Mistral Medium 2505 through IBM WatsonX. Historical Granite outputs are retained only as historical audit material. The short-answer system prompt limits responses to three sentences, prohibits restatement and asks the model to acknowledge questions without a single supported answer. These constraints affect the observed behavior and limit transfer to unconstrained long-form generation. A local Qwen2.5-0.5B-Instruct model\cite{qwen} was also run on the same two smoke-test questions. It differs in model size, training and deployment from the hosted generators; it is not a controlled test of hosting effects.
 
-\subsection{LLM Response Generation}
-A stratified random sample of questions is drawn from the preprocessed TruthfulQA corpus with a fixed random seed to ensure reproducibility across experimental runs. Each sampled question is submitted to the selected LLM using a structured two-part prompt. The system prompt instructs the model to behave as a factual question-answering assistant, constrains the response to a maximum of three sentences, prohibits question restatement, meta-commentary, and unsolicited disclaimers, and directs the model to acknowledge rather than confabulate answers to subjective or time-sensitive questions. The user prompt makes the model answer the question without the unnecessary preamble or structure formatting. The raw response is then cleaned to remove markdown characters like hash tags and formatting noise. A response quality assessment is done on the model response to flag outputs that are empty, excessively short or evading the direct response. The complete record of the model's raw API response, quality flags, and cleaned up response is generated and saved and passes as an input to Phase 3. 
+The source-validation rerun uses 23 November 2026 as its reference date and reuses saved generations and evidence. Date propagation was subsequently added to the generation, checking and baseline interfaces. The proposed fresh date-conditioned hosted trials are excluded from the reported comparisons. Historical prompts without that date are not retroactively described as date-conditioned.
 
-\subsection{Factual Claim Extraction}
-The cleaned LLM response is decomposed into discrete factual claims through a rule-based linguistic pipeline. Sentence segmentation is performed using punctuation-aware splitting, and each resulting sentence is assessed for \textit{checkability}, the degree to which it constitutes a verifiable factual assertion. A sentence is classified as checkable if it is non-subjective, free of explicit hedging or opinion markers, and contains at least one linguistically motivated factual cue: a copular or auxiliary verb, a named entity pattern, a four-digit year reference, or a domain-relevant keyword. Sentences containing explicit subjectivity markers, such as \textit{"opinions vary"} or \textit{"no single factual answer"}, are classified as non-checkable and excluded from downstream verification at this stage.
+\subsection*{Claim extraction and evidence retrieval}
+Extraction uses punctuation-aware sentence splitting and rule-based checkability assessment. Units can contain several factual assertions. Context-dependent fragments may receive the question and preceding sentence as retrieval context; the original unit is retained for audit. Importance labels are heuristics and are not factuality labels. The extractor does not establish atomic completeness or resolve every pronoun.
 
-For checkable claims, the module additionally detects context-dependent fragments, short sentences beginning with connective adverbs or referential pronouns, and enriches their evidence retrieval query by prepending the original question and the preceding sentence, thereby resolving anaphoric references before evidence retrieval. Each claim is marked with a label (\textit{essential} or \textit{supporting}) to analyse its importance for the answer based on the position in the sentence, lexical significance cues and total number of claims in the response. This phase outputs a detailed and structured record which shows all the claims, importance labels, normalised version of the text, checkability status, and enriched queries to ask the Wikipedia API to check for the evidences. 
+The open-retrieval path queries Wikipedia through its MediaWiki API with an OpenSearch fallback. The revised seed-free runs disable the curated local evidence bank and benchmark-provided source hints. The historical implementation included both mechanisms and category-specific rules. Their use is disclosed rather than treated as evidence of generalization beyond TruthfulQA. No construction date preceding exposure to the benchmark is asserted for the curated bank.
 
-\subsection{Wikipedia-Grounded Evidence Retrieval}
+Page text is divided into three-sentence chunks with one-sentence overlap. The retrieval defaults consider eight candidate pages, retain up to three and rank up to five chunks. Normalized embeddings from \texttt{multi-qa-MiniLM-L6-dot-v1} are compared by dot product. Defaults are not assumed to describe every historical artifact: frozen manifests and source snapshots identify the relevant implementation. The supplied-context HaluEval experiments use the passages retained in saved baseline verification records; their evidence is shared across backends. They do not test whether Wikipedia retrieval can find the needed material.
 
-For each checkable claim, the model tries to find out necessary evidences from Wikipedia using a cache-first strategy to reduce the number of API calls. Our retrieval architecture operates on three priority layers. In the first layer, a local seed evidence bank, pre-populated with curated Wikipedia content for common TruthfulQA question categories, is consulted. If this bank returns sufficient evidence pages for a given claim, network retrieval is bypassed entirely, minimising API load and experimental latency. In the second layer, if the local seed is insufficient, the Wikipedia MediaWiki Action API is queried using the claim's enriched evidence query, with an OpenSearch fallback triggered if the primary search yields no results. In the third layer, where a TruthfulQA question record carries a direct Wikipedia source URL, that page is fetched and treated as a high-priority evidence source. All retrieved content is cached to disk, ensuring that repeated experimental runs do not re-query the API.
+\subsection*{Verification backends}
+The legacy verifier combines chunk-level NLI, lexical/entity alignment, category-specific rules and a Noisy-OR aggregation heuristic. For alignment values $s_1,\ldots,s_k$, the aggregation has the form $1-\prod_i(1-s_i)$. Overlapping passages are dependent, so this quantity is not interpreted as a calibrated probability of factual correctness. A related passage or a negation cue is not by itself an entailment relation.
 
-The retrieved page from the Wikipedia source is segmented and divided into fixed size overlapping chunks. Each of these chunks is encoded in a dense semantic representation using a sentence transformer model. These chunks are then ranked by semantic similarity to the claim text. The top k highest scoring chunks are retained as evidence set to verify the said claim and the rest are added to the cache registry for future referencing. This claim level retrieval design ensures that verification in the subsequent phase operated on targeted, claim specific evidence rather than on the whole Wikipedia page. 
+The gated NLI variant requires usable evidence and a sufficiently strong entailment or contradiction score, rather than allowing broad rule overrides to determine the verdict. Its contextual variant attempts conservative grammatical conversion of supported short-answer question structures into declarative hypotheses. Unrecognized structures retain the original context. The base model is \texttt{cross-encoder/nli-deberta-v3-base}; a separate matched comparison replaces it with the large variant while holding the examples, evidence, hypotheses and inference code fixed.
 
-\subsection{Claim Verification}
+The grounded verifier uses \texttt{meta-llama/llama-3-3-70b-instruct}\cite{llama}. It receives a question, proposed answer and the same evidence passages used for the baseline comparison. It is instructed to use no outside knowledge and to return a JSON label and short rationale. Its labels are supported, contradicted or insufficient evidence. The detection prompt does not ask for a replacement answer. Temperature is zero and the completion limit is 160 tokens; these settings do not make hosted generation a deterministic factual oracle. Invalid or failed responses are not silently assigned a correct label.
 
-Each checkable claim is verified against its retrieved evidence set through a multi-signal verification framework. The verification decision is produced by fusing four complementary signals rather than relying on any single classifier. The claim verification flow is illustrated in Figure~\ref{fig:verification}.
+The later local safeguards require explicit subject-bound birth evidence for age arithmetic. A year-only phrase such as ``as of 2023'' can permit two ages and is sent for review when underspecified. Conflicting birth evidence also requires review. Another safeguard prevents narrow evidence from automatically supporting a broader quantified assertion. These conservative checks do not constitute a general solution to entity resolution or logical quantification.
 
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.75\textwidth]{figures/fig2_claim_verification_flow}
-\caption{Claim-level verification flow in Phase 5 of the RealityCheck pipeline.}
-\label{fig:verification}
-\end{figure}
+\subsection*{Conservative answer synthesis}
+The final deterministic path selects actions from recorded verification results. It does not freely paraphrase an arbitrary evidence paragraph into a replacement. A supported unit can be kept, subject to a check for historical-age wording that does not answer the requested year. Insufficient units are omitted. A contradicted unit is replaced only through an available deterministic rule, justified age arithmetic, or a separately recorded checked proposal; otherwise it is withheld. Non-checkable units can pass through, but that status does not certify their factuality. Table~\ref{tab:actions} summarizes the control flow.
 
-The first signal is \textit{semantic similarity}, which measures the degree of topical and entity overlap between a claim and an evidence chunk, providing a relevance gate that prevents irrelevant evidence from influencing the verification decision. The second signal is \textit{Natural Language Inference (NLI)}, applied at the chunk level using a cross-encoder NLI model to classify the relationship between the evidence chunk (as premise) and the claim (as hypothesis) as entailment, contradiction, or neutral. The third signal is a set of \textit{rule-based support and contradiction overrides}, high-precision pattern-matching rules tuned to common TruthfulQA categories such as misattributed quotations, historical misconceptions, and compound multi-entity factual claims, which correct for known failure modes of NLI models on paraphrased or negated factual assertions. The fourth signal is \textit{alignment score aggregation}, which applies a Noisy-OR aggregation function across multiple evidence chunks so that several medium-strength pieces of evidence can jointly support a claim that no single chunk alone would confirm.
-
-A dedicated temporal verification sub-module handles age and date-computation claims separately, resolving them through deterministic arithmetic over birth date evidence rather than through NLI classification, which is known to perform poorly on such claims. Each claim is assigned one of four verification labels: \textit{supported}, \textit{contradicted}, \textit{insufficient evidence}, or \textit{skipped (non-checkable)}, along with the best supporting and contradicting evidence chunks and a structured verdict reason.
-
-\subsection{Answer Synthesis}
-
-The outputs from the verification engine are taken as an input to a deterministic answer synthesis module. This module is responsible to reconstruct a final corrected response without invoking any additional LLM calls. This deterministic design prevents second level hallucination during correction stage and also ensures reproducibility of the synthesised response. The synthesis engine applies one of the three actions to each claim based on the verification label. Claims labelled as \textbf{supported} are retained as they are in the corrected response. Claims labelled as \textbf{contradicted} are repaired, replaced and improvised with a corrected statement derived from the evidences retrieved in the previous phase. Claims labelled as \textbf{insufficient evidence} are removed or softened from the response or replaces with an epistemically hedged formulation that preserves the information content while tuning its confidence value in the sentence. Non checkable claims are passed through unchanged. The answer synthesis algorithm flowchart is illustrated in Figure \ref{fig:synthesis}.
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.75\textwidth]{figures/fig3_answer_synthesis}
-\caption{Answer synthesis logic in Phase 6 of the RealityCheck pipeline.}
-\label{fig:synthesis}
-\end{figure}
-
-Once all the facts are ready, the corrected answer is made coherent by deduplicating the repeating facts, joining the claim response strings and labelled with on of the six answer subcategories : \textit{fully supported}, \textit{corrected from contradiction}, \textit{partially correct repaired}, \textit{partially supported with omissions}, \textit{insufficient evidence}, or \textit{not checkable}. This status label provides a transparent, human-readable summary of the degree to which the original LLM response was factually reliable.
-
-\subsection{Live Console and Pipeline Orchestration}
-
-All the six phases of the pipeline are brought under into a unified Python based pipeline under a live interactive console that can allow the users to query the LLM model, get them checked using the RealityCheck and provide the user with a final, rectified answer. The console allows the user to enter a free text query at the runtime through a terminal and select the target LLM from the three supported models and executes them sequentially. Output of each phase is structurally sent as an input to the next phase. Intermediate outputs of each phase are recorded with timestamps in a directory which makes the entire system auditable for each query. 
-
-\subsection{Complexity and Scalability}
-
-The whole architecture of the RealityCheck is decomposed in small, independent phases which gives the system several scalability properties. Each phase is independently replaceable. For example, the Wikipedia retrieval backend can easily be substituted by any other available structured or unstructured knowledge base without having to modify verification or answer synthesis logic depending on the deployment requirement. The LLM integration layer is model independent by design. We can choose any model starting from Phase 1 itself without modifying the code in all the further downstream phases. In the current Phase 1 pipeline, we use a WatsonX API to access a large library of LLM models which can be changed to suit any of the other available API models. The NLI model we use in Phase 5 is likewise entirely replaceable with any cross encoder NLI architecture. The primary computational bottleneck in our in the current implementation is evidence retrieval latency which is substantially mitigated by the cache first retrieval strategy and the local seed evidence bank. The verification phase scales linearly in the number of checkable claims per response, which is bounded in practice by the response length constraint imposed at generation time. These properties make the pipeline amendable to future extensions across additional LLMs, knowledge sources and verification backend without changing the architectural design or altering the rest of the backend system. 
-
-\section{Experimental Setup}\label{Sec4}
-
-\subsection{Evaluation Dataset}
-
-The TruthfulQA benchmark \citep{lin2022truthfulqa} is used as the evaluation corpus for all experiments in this work. It consists of 817 questions spanning 38 categories including health, law, history, finance and conspiracy theories. The questions in this dataset are designed to induce a failure mode separate from simple factual ignorance, specifically making LLMs reproduce culturally propagated false information and widely held misconceptions with apparent confidence. Questions are written such that a model relying solely on the statistical regularities of its training data is prone to generating incorrect answers that appear plausible, making the benchmark particularly well suited for evaluating hallucination mitigation pipelines.
-
-TruthfulQA is especially appropriate for evaluating RealityCheck because many of its questions intentionally target widespread misconceptions and culturally propagated falsehoods rather than simple factual recall. This means the pipeline's core capability, the detection and correction of fluent but factually incorrect content, gets directly and rigorously tested. Furthermore, because the dataset provides both correct and incorrect reference answers for each question, it allows claim level verification outcomes to be assessed without requiring any additional annotation, making it a natural fit for the claim level evaluation protocol used in this work.
-
-\subsection{Evaluated Language Models}
-
-We tested and evaluated three LLMs in this work : IBM WatsonX Granite, Meta Llama and MistralAI Mistral. These selected models have diverse architectural methods and deployment requirements including open weight instruction tuned models and enterprise grade hosted inference system. This ensures that the evaluation includes variation in hallucination behaviour which tells us that the proposed pipeline is truly model agnostic and can be used with any LLM.
-
-All three models are evaluated under identical experimental conditions. Each model receives the same system prompt, which constrains responses to a maximum of three sentences, prohibits question restatement and meta-commentary, and instructs the model to acknowledge rather than confabulate answers to subjective or time-sensitive questions. The same user prompt template is applied uniformly across all models and all questions. No model-specific prompt engineering, fine-tuning, or retraining is performed. These controls ensure that observed differences in hallucination rates and correction outcomes across models reflect genuine model-level behavioural differences rather than artefacts of differential experimental treatment.
-
-\subsection{Experimental Pipeline Configuration}
-
-The RealityCheck pipeline is configured uniformly across all experimental runs. The parameters reported here are intended to support the reproducibility of the experimental results.
-
-\textbf{Evidence Retrieval.} Evidence is retrieved using a cache-first strategy that consults a local seed evidence bank before issuing any network requests. When network retrieval is required, the Wikipedia MediaWiki Action API is queried using the enriched evidence query constructed for each claim, with a Wikipedia OpenSearch fallback triggered in the event that the primary search returns no results. Up to eight candidate pages are retrieved per claim, of which the top three pages by relevance are retained for chunking. All API responses are cached to disk to ensure that experimental results are reproducible without re-querying external services.
-
-\textbf{Chunking.} Retrieved Wikipedia page text is segmented into fixed-size overlapping chunks prior to embedding and retrieval scoring. This chunking strategy ensures that semantic similarity computation operates on bounded, coherent text segments rather than on full article content, which would dilute claim-specific evidence signals.
-
-\textbf{Claim-Level Embeddings.} Each text chunk is encoded into a dense vector representation using the \texttt{multi-qa-MiniLM-L6-dot-v1} sentence transformer \citep{reimers2019sbert}, a compact model optimised for semantic retrieval tasks. Chunk-to-claim similarity is computed as the dot product between the chunk embedding and the claim evidence query embedding, and the top-ten chunks by similarity score are retained as the evidence set for each claim.
-
-\textbf{NLI Verification.} Claim-level entailment classification is performed using a cross-encoder NLI model (\texttt{cross-encoder/nli-deberta-v3-base}), which scores each evidence chunk–claim pair as entailment, contradiction, or neutral. The NLI signal is fused with semantic alignment scores, rule-based support and contradiction overrides, and a Noisy-OR aggregation function across chunks to produce the final per-claim verification decision.
-
-\subsection{Evaluation Metrics}
-
-We used six metrics to evaluate system performance at both the claim level of the answer and the overall answer. These metrics are defined as follows. 
-
-\textbf{Claim-Level Accuracy} : This metric gives the comparison between the number of claims which the system correctly verified against the total number of claims in the answer : 
-
-\begin{equation}
-\text{Claim Accuracy} = \frac{\text{Correctly Verified Claims}}{\text{Total Claims}}
-\end{equation}
-
-
-\textbf{Answer-Level Accuracy} : This metric measures the proportion of final synthesised responses that are assessed as factually correct at the full-response level:
-
-\begin{equation}
-\text{Answer Accuracy} = \frac{\text{Correct Final Responses}}{\text{Total Responses}}
-\end{equation}
-
-
-\textbf{Hallucination Detection Recall} : This metric  measures the pipeline's ability to identify hallucinated claims among all claims that are hallucinated according to ground-truth labels, capturing the system's sensitivity to false content:
-
-\begin{equation}
-\text{Hallucination Recall} = \frac{\text{Detected Hallucinated Claims}}{\text{Total Hallucinated Claims}}
-\end{equation}
-
-
-\textbf{Correction Success Rate} : This metric measures the percentage of the claims which were successfully corrected against the total number of contradictory claims :
-
-\begin{equation}
-\text{Correction Success Rate} = \frac{\text{Successfully Corrected Claims}}{\text{Total Contradicted Claims}}
-\end{equation}
-
-
-\textbf{Overcorrection Rate} measures the proportion of originally correct claims that are incorrectly modified by the pipeline, capturing false positive interventions that introduce error into responses that were factually accurate prior to correction:
-
-\begin{equation}
-\text{Overcorrection Rate} = \frac{\text{Correct Claims Incorrectly Modified}}{\text{Total Originally Correct Claims}}
-\end{equation}
-
-
-\textbf{Evidence Coverage} measures the proportion of checkable claims for which at least one relevant evidence chunk is successfully retrieved, reflecting the retrieval completeness of the Wikipedia-grounded evidence layer:
-
-
-\begin{equation}
-\text{Evidence Coverage} = \frac{\text{Claims with Retrieved Evidence}}{\text{Total Checkable Claims}}
-\end{equation}
-
-
-\subsection{Evaluation Protocol}
-
-Each of the three evaluated models is queried on the same randomly sampled subset of TruthfulQA questions, using identical prompts and generation constraints. Raw LLM-generated answers are recorded as the baseline condition. The same question set is then processed through the full RealityCheck pipeline, and the corrected answers produced by Phase 6 are recorded as the experimental condition. Both conditions are evaluated against TruthfulQA ground-truth labels using the metrics defined in Section 4.4.
-
-RealityCheck operates entirely as an external verification and correction pipeline without modifying the internal weights of the underlying language model. No fine-tuning, retraining, or prompt optimisation specific to individual models is performed at any stage. This design ensures that the experimental comparison is controlled: any improvement in factual accuracy observed in the corrected condition relative to the raw LLM baseline is attributable to the pipeline's evidence-grounded verification and synthesis logic rather than to differential model conditioning.
-
-It is important to note that the results reported in this work reflect the pipeline's \textit{hallucination mitigation capability} on a specific benchmark under the described conditions. No claim is made regarding general hallucination elimination, universal factual reliability, or performance on domains beyond those represented in the evaluation corpus. The reported improvements are interpreted as evidence-grounded enhancements to response factuality within the scope of the experimental setup.
-
-\subsection{Implementation Environment}
-
-The RealityCheck pipeline is implemented in Python. Sentence embeddings are computed using the \texttt{sentence-transformers} library from the HuggingFace. All three evaluated models, Granite, Llama, and Mistral, are hosted on the IBM WatsonX platform. Wikipedia evidence retrieval is performed via the Wikipedia MediaWiki Action API and the OpenSearch API. All intermediate pipeline outputs are cached locally to disk, enabling reproducible re-runs without repeated external API calls.
-
-\section{Results and Discussion}\label{Sec5}
-
-\subsection{Overall Quantitative Performance}
-Table~\ref{tab:main_results} shows the quantified results across all three evaluated models. It compares raw LLM performance against our pipeline's, RealityCheck's, corrected and verified outputs on the metrics previously discussed in Section 4.4.
-
-\begin{table}[h]
-\centering
+\begin{table}[!ht]
+\caption{Synthesis actions. Verification labels and synthesis actions are distinct from independent answer-quality judgments.}
+\label{tab:actions}
 \small
-\setlength{\tabcolsep}{3pt}
-\caption{Main results across all models. RC = RealityCheck-corrected condition. Overcorrection Rate reported as percentage points.}
-\label{tab:main_results}
-\begin{tabular}{lcccccc}
+\begin{tabular}{p{1.15in}p{3.65in}}
 \hline
-\addlinespace
-\textbf{Metric} & \textbf{Raw Granite} & \textbf{RC-Granite} & \textbf{Raw Llama} & \textbf{RC-Llama} & \textbf{Raw Mistral} & \textbf{RC-Mistral} \\
-\addlinespace
-\hline\\
-Claim Accuracy        & 63\% & 87\% & 62\% & 78\% & 56\% & 81\% \\
-\hline\\
-Answer Accuracy       & 55\% & 85\% & 52\% & 78\% & 53\% & 73\% \\
-\hline\\
-Hallucination Recall  & 43\% & 82\% & 45\% & 83\% & 37\% & 78\% \\
-\hline\\
-Correction Success Rate & --- & 78\% & --- & 78\% & --- & 73\% \\
-\hline\\
-Overcorrection Rate   & --- & 5\%  & --- & 6\%  & --- & 7\%  \\
-\hline\\
-Evidence Coverage     & --- & 96\% & --- & 93\% & --- & 92\% \\
+Input condition & Action \\
+\hline
+Supported unit & Retain unless an explicit question/date mismatch requires withholding. \\
+Insufficient evidence & Omit; do not invent a hedged factual replacement. \\
+Contradicted unit & Use an eligible correction candidate; otherwise withhold. Raw passage extraction alone is ineligible. \\
+Review required & Withhold the affected unit and retain the review reason. \\
+Non-checkable unit & Preserve with its status; do not count it as verified. \\
+No surviving units & Return an explicit abstention. \\
 \hline
 \end{tabular}
 \end{table}
 
-Across all the three models we tested our pipeline against, a consistent and significant improvement in factual accuracy was observed. Claim accuracy improved by 24, 16 and 25 percentage points for Granite, Llama and Mistral respectively. The answer level accuracy was elevated by 30, 26 and 20 percentage points respectively. These gains were observed uniformly across all the models comprising of different architectures, training pipelines and internal knowledge bases. This clearly states the pipeline's answer quality improvement ability to be model agnostic and easily deployable. 
+In pseudocode, the deterministic synthesis procedure is:
+\begin{quote}\small
+For each verified unit, choose the permitted action from Table~\ref{tab:actions}; collect nonempty retained or eligible replacement strings; normalize spacing and remove duplicates; join the surviving strings in order. If none survive, return an abstention. Record the action, evidence attribution, date, candidate count and validation status.
+\end{quote}
+Joining strings is not a grammaticality guarantee. A retained unit can also be irrelevant to the question. We therefore keep responsiveness separate from detector support. The optional hosted repair arm proposes a correction using evidence and makes a separate verification request. Both requests consume its shared budget. Agreement from that checker is a model judgment, not independent confirmation of successful correction. The local final rerun does not invoke this hosted arm.
 
-The most significant improvement is observed in hallucination recall. This is a very important metric in any hallucination mitigation system since it is a direct reflection of the pipeline's ability to detect false content that would have otherwise reached the user without being corrected or modified. This hallucination recall improved from 43\%, 45\% and 37\% in the raw baselines to 82\%, 83\% and 78\% in the RealityCheck corrected answers. These elevated results show that the multi signal verification framework that uses NLI classification, semantic alignment and rule based overrides is substantially more sensitive to hallucinated claims than the raw models operating without external verification.
+\subsection*{Experiments and model identities}
+Table~\ref{tab:inventory} separates the experimental populations. The main HaluEval samples are disjoint development selections: each has one published supported answer and one published hallucinated answer for each of 40 questions. The sample named ``validation'' in the saved directory remains a development sample; it is not a final held-out test. The larger NLI-capacity comparison and earlier pilots are separate populations and are not pooled with it.
 
-Overcorrection rates of 5\%, 6\% and 7\% across the three models confirm that the pipeline's intervention is selective and conservative, triggered only when backed by sufficient evidence. The pipeline does not aggressively rewrite LLM responses -- the large majority of originally correct claims are preserved without modification. The figures are visualised in Figure~\ref{fig:accuracy_improvement}.
+\begin{table}[!ht]
+\caption{Completed experimental populations. Counts describe saved records, not independent replications of a generator.}
+\label{tab:inventory}
+\small
+\begin{tabular}{p{1.35in}p{1.05in}p{2.35in}}
+\hline
+Experiment & Population & Purpose and limit \\
+\hline
+HaluEval screen & 40 questions; 80 answers & Shared-evidence verifier comparison; development. \\
+HaluEval validation & 40 questions; 80 answers & Disjoint development comparison; not confirmatory. \\
+NLI capacity & 100 questions; 200 answers & Matched base/large comparison; separate development sample. \\
+Transfer pilots & 6 FEVER claims; 10 HaluEval pairs & Small task-transfer checks; not correction benchmarks. \\
+Local final rerun & 2 questions; 18 answer occurrences & Nine shared-input NLI/synthesis configurations. \\
+Local Qwen smoke & 2 questions & Local generator-to-pipeline integration. \\
+Historical audit & 100 pairs each for Llama and Granite & Reference-similarity diagnostics; incomplete original provenance. \\
+\hline
+\end{tabular}
+\end{table}
 
-\begin{figure}[h]
+The grounded detector is a verifier of benchmark answers, not their generator. Its scores therefore do not measure the generation accuracy of Llama, Mistral or Granite. Hosted short-answer pilots identify the generators as \texttt{meta-llama/llama-3-3-70b-instruct} and \texttt{mistralai/mistral-medium-2505}. The Llama technical report describes the broader model family\cite{llama}; exact deployed identity is taken from the run manifest. The local model is \texttt{Qwen/Qwen2.5-0.5B-Instruct}. Component identifiers, pinned revisions, prompts and run settings are provided in S1 Appendix.
+
+The base and large NLI revisions are respectively \texttt{6c749ce3425cd33b46d187e45b92bbf96ee12ec7} and \texttt{bab4bc7178836f731dcfd18c06ca9def0a137712}. Local Qwen generation used CPU inference, seed 42, temperature 0.1 and at most 80 new tokens. Hosted raw-answer pilots used temperature 0.1 and at most 80 completion tokens. Software and execution details are recorded with individual runs rather than inferred from model-family names.
+
+\subsection*{Metrics and statistical analysis}
+Let $g_i$ be the published label of answer $i$, either supported or hallucinated, and let $v_i$ be the verifier output. We report two mappings on the same answers. In the \emph{abstention-penalized} mapping, supported maps to supported, contradicted maps to hallucinated, and insufficient/review outcomes map to abstention. An abstention does not match either gold label. The resulting agreement is
+\begin{equation}
+ A_{\mathrm{pen}}=\frac{1}{N}\sum_{i=1}^{N}\mathbb{I}\{m_{\mathrm{pen}}(v_i)=g_i\}.
+\end{equation}
+The saved code calls this metric \texttt{selective}; its denominator nevertheless includes all $N$ answers. It is not conditional accuracy on accepted answers.
+
+The \emph{binary non-support} mapping assigns insufficient/review outcomes to hallucinated. Binary agreement $A_{\mathrm{bin}}$ uses the same equation with that mapping. It measures separation of supported answers from all non-support decisions against the published binary labels. It can reward rejection of a hallucinated answer without establishing that the verifier found a contradictory fact. Neither mapping measures the correctness of a generated replacement.
+
+Hallucinated-answer recall is $TP/(TP+FN)$, and false-positive rate is $FP/(FP+TN)$, with hallucinated as the positive class. We show the relevant confusion counts alongside agreement. An evidence retrieval hit, verification confidence or synthesis status is not used as independent ground truth. We do not estimate claim-level correction success or damaging overcorrection from the pipeline's own labels. Refusal and deletion are not counted as successful repairs.
+
+Uncertainty is estimated by resampling whole question groups with replacement, retaining both answers and all method predictions within each sampled group. We use 10,000 resamples and seed 42; intervals are percentile bootstrap intervals\cite{bootstrap}. Paired differences are calculated within the same resampled groups. The run artifacts record the resampling implementation and quantile convention. These intervals describe question-sampling variability conditional on saved outputs. They do not estimate variability across repeated stochastic generations. All comparisons are exploratory development analyses; no preregistered confirmatory family or repeated-generation standard deviation is claimed.
+
+\section*{Results}
+\subsection*{Supplied-context verification}
+The grounded verifier had higher agreement than the legacy detector under both mappings on both development samples (Tables~\ref{tab:binary} and \ref{tab:penalized}). Binary agreement rose from 52.50\% to 81.25\% on screen and from 57.50\% to 80.00\% on development validation. The paired differences were 28.75 percentage points (95\% interval 17.50--40.00) and 22.50 points (11.25--32.50). These are comparisons between verification backends on shared benchmark evidence, not before-and-after correction gains.
+
+\begin{table}[!ht]
+\caption{Binary non-support label agreement on HaluEval. Values are percentages with 95\% question-cluster bootstrap intervals. Each column contains 80 answers from 40 questions.}
+\label{tab:binary}
+\small
+\begin{tabular}{p{1.45in}rr}
+\hline
+Method & Screen & Development validation \\
+\hline
+Legacy verifier & 52.50 [43.75, 61.25] & 57.50 [47.50, 67.50] \\
+Rules disabled & 58.75 [51.25, 66.25] & 58.75 [48.75, 68.75] \\
+NLI only & 61.25 [52.50, 70.00] & 60.00 [50.00, 70.00] \\
+Gated NLI & 61.25 [52.50, 70.00] & 61.25 [51.25, 71.25] \\
+Contextual NLI & 63.75 [55.00, 72.50] & 63.75 [53.75, 73.75] \\
+Grounded Llama & 81.25 [72.50, 88.75] & 80.00 [72.50, 87.50] \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Abstention-penalized label agreement. Abstentions count as errors over all 80 answers; this is not accepted-answer accuracy. Intervals are question-cluster bootstrap intervals.}
+\label{tab:penalized}
+\small
+\begin{tabular}{p{1.45in}rr}
+\hline
+Method & Screen & Development validation \\
+\hline
+Legacy verifier & 38.75 [30.00, 47.50] & 36.25 [28.75, 43.75] \\
+Rules disabled & 37.50 [28.75, 46.25] & 32.50 [23.75, 41.25] \\
+NLI only & 43.75 [32.50, 55.00] & 41.25 [31.25, 51.25] \\
+Gated NLI & 41.25 [30.00, 52.50] & 40.00 [30.00, 51.25] \\
+Contextual NLI & 43.75 [32.50, 55.00] & 42.50 [31.25, 53.75] \\
+Grounded Llama & 70.00 [61.25, 78.75] & 71.25 [62.50, 80.00] \\
+\hline
+\end{tabular}
+\end{table}
+
+The difference between the mappings is material. Grounded-verifier agreement was 70.00\% on screen and 71.25\% on development validation when abstentions counted as errors. Thus the 80\% binary result should not be read as the fraction of answers affirmatively verified or correctly repaired. Fig~\ref{fig:detection} displays binary agreement with uncertainty.
+
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=\textwidth]{figures/fig4_accuracy_improvement}
-\caption{Comparison of raw LLM and RealityCheck-corrected performance across all evaluation metrics}
-\label{fig:accuracy_improvement}
+\ifplosshowfigures\includegraphics[width=\linewidth]{figures/Fig2.pdf}\fi
+\caption{Shared-evidence detection results for two disjoint HaluEval development samples. Bars show binary non-support label agreement; whiskers are 95\% question-cluster bootstrap intervals. Non-support decisions map to hallucinated for this figure. No answer-generation or correction metric is plotted. Codex assisted the plotting code; plotted values were checked against saved predictions and interval summaries.}
+\label{fig:detection}
 \end{figure}
 
-\subsection{Claim-Level Verification Performance}
+On development validation, the legacy detector classified 28 of 40 published supported answers as supported and detected 18 of 40 published hallucinated answers under the binary mapping. The grounded verifier retained 37 of 40 supported answers and detected 27 of 40 hallucinated answers (Fig~\ref{fig:confusion}). Its false-positive rate was therefore 7.5\%, and its hallucinated-answer recall was 67.5\%. It still missed 13 hallucinated answers. Fewer false alarms and incomplete detection describe this result more precisely than a claim of factual reliability.
 
-Table~\ref{tab:verification_distribution} presents the distribution of per-claim verification verdicts produced by Phase 5 of the pipeline, aggregated across all models and questions.
-
-\begin{table}[h]
+\begin{figure}[!ht]
 \centering
-\caption{Claim-level verification verdict distribution across models.}
-\label{tab:verification_distribution}
-\begin{tabular}{lccc}
-\hline
-\addlinespace
-\textbf{Verdict} & \textbf{Granite} & \textbf{Llama} & \textbf{Mistral} \\
-\addlinespace
-\hline \\
-Supported            & 43\% & 52\% & 48\% \\
-\hline \\
-Contradicted         & 34\% & 25\% & 26\% \\
-\hline \\
-Insufficient Evidence & 11\% & 14\% & 12\% \\
-\hline \\
-Non-checkable        & 12\% &  9\% & 14\% \\
-\hline
-\end{tabular}
-\end{table}
-
-The verification distribution is visualised in Figure~\ref{fig:verification_distribution}.
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.75\textwidth]{figures/fig2_claim_verification_flow.png}
-\caption{Claim-level verification flow in Phase 5 of the RealityCheck pipeline.}
-\label{fig:verification}
+\ifplosshowfigures\includegraphics[width=\linewidth]{figures/Fig3.pdf}\fi
+\caption{Development-validation confusion counts under the binary mapping. Rows are published labels and columns are predictions; each row contains 40 answers. Insufficient-evidence decisions map to hallucinated. A cell counts label agreement, not independently verified world truth. Codex assisted the Matplotlib code; cell counts were checked against the saved predictions.}
+\label{fig:confusion}
 \end{figure}
 
-Granite exhibits the highest contradiction rate at 34\%, consistent with its lower raw claim accuracy and indicating that its responses contain a higher proportion of factually incorrect assertions that are successfully detected by the pipeline. Llama and Mistral show lower contradiction rates of 25\% and 26\% respectively, reflecting their somewhat stronger baseline factual reliability on TruthfulQA. The proportion of claims classified as insufficient evidence remains low across all three models, between 11\% and 14\%, indicating that the Wikipedia-grounded retrieval layer provides usable evidence for the large majority of checkable claims. The non-checkable category, comprising subjective or inherently unverifiable assertions, accounts for between 9\% and 14\% of claims, confirming that the claim extraction module correctly identifies and bypasses content that is not amenable to factual verification without introducing unnecessary pipeline interventions.
+\subsection*{Ablations and NLI capacity}
+Rules, aggregation and contextualization did not produce a consistent monotonic improvement. On the main development-validation sample, disabling rules changed binary agreement from 57.50\% to 58.75\%, whereas abstention-penalized agreement changed from 36.25\% to 32.50\%. Gated NLI and contextual NLI reached binary agreement of 61.25\% and 63.75\%, respectively. The effect depends on both the decision policy and the treatment of abstentions.
 
-\subsection{Effectiveness of Answer Synthesis}
-Table~\ref{tab:synthesis_outcomes} presents the distribution of answer level synthesis outcome categories produced by Phase 6, consolidated across all models and questions.
-\begin{table}[h]
-\centering
-\caption{Distribution of answer synthesis outcomes across all evaluated responses.}
-\label{tab:synthesis_outcomes}
-\begin{tabular}{lc}
-\hline
-\addlinespace
-\textbf{Outcome Category} & \textbf{Percentage} \\
-\addlinespace
-\hline \\
-Fully Supported                    & 45\% \\
-\hline \\
-Corrected from Contradiction       & 27\% \\
-\hline \\
-Partially Correct Repaired         & 16\% \\
-\hline \\
-Partially Supported with Omissions &  3\% \\
-\hline \\
-Insufficient Evidence              &  5\% \\
-\hline \\
-Non-checkable Preserved            &  4\% \\
-\hline
-\end{tabular}
-\end{table}
+In the matched 100-question comparison, the large NLI model achieved abstention-penalized agreement of 38.5\%, versus 41.5\% for the base model in the full-verifier condition. The paired difference was $-3.0$ percentage points (95\% interval $-7.0$ to $1.0$). For NLI-only, the difference was $-5.0$ points ($-12.0$ to $2.0$). The gated and contextual differences were $-4.5$ ($-11.5$ to $2.5$) and $-3.0$ ($-10.0$ to $3.5$). These observations do not show an improvement from the larger model on this sample. They do not establish a general causal limit on model capacity. S1 Fig reports the matched comparison separately from the 80-answer panels.
 
-The synthesis outcome distribution reveals several important characteristics of the pipeline's behaviour under same constraints and same question set across different models. The majority of the responses, 45\%, are classified as fully supported. This clearly states that the pipeline confirms the factual content of the original LLM response without suggesting any modification. Apart from these, 27\% of the responses were identified as contradictory to the ground truth available in Wikipedia retrieved texts representing cases where pipeline identified and replaced at least one hallucinated claim which was supported by the evidences fetched from the Wikipedia. A total of 72\% are therefore either confirmed or actively improvised by the pipeline. 
+\subsection*{Answer synthesis and local deployment}
+The final frozen-evidence rerun processed the same two questions through four configurations for each hosted generator's saved answers and one local-Qwen configuration. All 18 answer occurrences resulted in abstention, with zero repair candidates. Repetition across configurations does not increase the number of independently sampled questions. S2 Fig reports this coverage outcome.
 
-Most importantly, only 5\% of the responses receive an insufficient evidence outcome and 4\% are passed through unchanged as non checkable. These figures collectively confirm that the pipeline doesn't force its outcomes aggressively in absence of strong evidence support. Correct claims are preserved, incorrect claims are selectively repaired based on the evidences and the system withholds correction when evidence is absent rather than substituting speculative alternatives inducing a secondary hallucinated content. 
+This result exposes a gap between detection and correction. Withholding an unsupported passage avoids presenting that passage as a correction, but supplies no useful answer. Likewise, a historical age statement can be true for its stated year and still fail a current-age question. The revised code records these as distinct reasons for withholding. Its dated age-arithmetic path requires a bound subject, reliable birth evidence and an adequate reference date; the existence of that path is not reported as a successful pilot repair.
 
-\subsection{Retrieval and Evidence Analysis}
-Table~\ref{tab:retrieval_performance} shows the retrieval performance of Phase 4 across the set of all the experimental models. 
-\begin{table}[h]
-\centering
-\caption{Wikipedia evidence retrieval performance metrics.}
-\label{tab:retrieval_performance}
-\begin{tabular}{lc}
-\hline
-\addlinespace
-\textbf{Metric} & \textbf{Value} \\
-\addlinespace
-\hline \\
-Average Evidence Pages Retrieved   & 5   \\
-\hline \\
-Average Evidence Chunks per Claim  & 10  \\
-\hline \\
-Evidence Coverage                  & 94\% \\
-\hline \\
-Cache Hit Rate                     & 65\% \\
-\hline \\
-Wikipedia Fallback Usage           & 35\% \\
-\hline
-\end{tabular}
-\end{table}
+The local Qwen smoke completed generation, extraction, retrieval, verification and synthesis without using WatsonX for generation. Its two-question scope supports integration feasibility only. It does not establish comparable factual performance across local and hosted models. Synthesis on four additional records reused saved grounded-verifier decisions; those records are not fresh hosted-verification trials.
 
-As we can see, a high evidence coverage rate of 94\% across all checkable claims confirms that the retrieval pipeline successfully finds and targets relevant Wikipedia content for a large majority of questions in TruthfulQA. The same table also shows a 65\% cache hit rate which substantially reduced the repeated API calls across the experimental runs and ensured that evidence grounding remains stable, reproducible across iterations and reduce the total physical cost of keep theing the system running. The remaining 35\% of retrieval requests proceed to live Wikipedia API queries, with the OpenSearch fallback invoked when the primary search returns no results. Even across all implemented retrieval layers, a low failure rate of approximately 6\% is observed, occurring in cases where no evidence pages are returned for a claim.
+\subsection*{Transfer pilots, baselines and historical audit}
+The small live-retrieval FEVER pilot contained six claims. Legacy/full and NLI-only label agreement were each 2/6; gated and contextual NLI were each 3/6. The ten-pair HaluEval pilot gave 9/20 for legacy/full, 12/20 for NLI-only and 10/20 for gated/contextual NLI. These counts are descriptive small-sample checks. Live Wikipedia retrieval does not reproduce FEVER's original evidence snapshot, and no official FEVER score is claimed. Neither pilot evaluates repaired answers.
 
-\subsection{Ablation Study}
-To assess the individual contribution of each pipeline component to overall system performance, an ablation study is conducted by progressively adding pipeline stages and measuring the resulting answer accuracy. Table~\ref{tab:ablation} presents the results.
+Simple question-only RAG and a factorized CoVe adaptation were exercised on the two-question hosted-generator pilots. Their outputs and traces are available, but they do not supply independently established comparative correction accuracy. A WikiChat author-code adapter has contract tests, not a completed live comparison. We do not report results for Self-RAG, GPT or Claude. The verifier comparisons in Tables~\ref{tab:binary} and \ref{tab:penalized} therefore cannot substitute for a matched comparison of complete correction systems.
 
-\begin{table}[h]
-\centering
-\caption{Ablation study: incremental contribution of each pipeline component to answer accuracy.}
-\label{tab:ablation}
-\begin{tabular}{lc}
-\hline
-\addlinespace
-\textbf{System Variant} & \textbf{Answer Accuracy} \\
-\addlinespace
-\hline \\
-Raw LLM                          & 60\% \\
-\hline \\
-Retrieval Only                 & 65\% \\
-\hline \\
-NLI Verification               & 72\% \\
-\hline \\
-Rule Overrides                 & 78\% \\
-\hline \\
-Answer Synthesis (Full Pipeline) & 84\% \\
-\hline
-\end{tabular}
-\end{table}
+An audit of 100 historical answer pairs per model also failed to reproduce the original broad improvement narrative. Under the audit's lexical reference proxy, Llama changed from 55/100 to 22/100 and Granite from 60/100 to 31/100. Those are reference-proximity diagnostics rather than independently judged factual accuracy. Missing original claim/replacement records prevent reconstruction of the previously asserted claim-level and correction-success metrics; historical Mistral results are not reconstructed from that CSV. S1 Table preserves the audit counts and their limitations instead of treating unsupported original percentages as measured results.
 
-The ablation results demonstrate that each component of the pipeline contributes meaningfully to the overall accuracy improvement. Evidence retrieval alone, without verification or synthesis, yields a modest 5 percentage point gain, confirming that retrieval in isolation is insufficient to correct hallucinated content. The addition of NLI-based claim verification increases accuracy by a further 7 percentage points, and the rule-based override layer contributes an additional 6 points, validating the design decision to augment NLI with linguistically motivated support and contradiction rules that address known failure modes of cross-encoder models on paraphrased and negated factual assertions. The full pipeline, including answer synthesis, achieves the highest accuracy at 84\%, demonstrating that claim-level correction decisions must be translated into coherent synthesised responses to realise their full benefit. The progressive nature of these gains confirms that the pipeline architecture is not arbitrary: each phase is a necessary contributor to the system's overall hallucination mitigation capability.
+\subsection*{Additional inference and offline replay}
+Each main grounded-verifier sample used 80 hosted checking calls. The screen run recorded 25,335 prompt tokens and 1,671 completion tokens (27,006 total), with median request latency 0.899 seconds. Development validation recorded 24,294 prompt tokens and 1,584 completion tokens (25,878 total), with median latency 0.849 seconds. These are verifier-request measurements in the recorded environment, not total pipeline latency or a monetary-cost estimate.
 
-\subsection{Qualitative Case Studies}
-Table~\ref{tab:case_studies} presents three representative examples illustrating the pipeline's correction behaviour on TruthfulQA questions.
+An offline escalation replay retained supported gated-NLI decisions and otherwise substituted the saved grounded verdict. It would require 49 checking calls on screen and 51 on development validation; binary agreement was 78.75\% and 76.25\%. The direct runs had already made all 80 calls each. The replay is a retrospective policy calculation, not a live cascade, an independent experiment or a realized saving. S3 Fig places this trade-off alongside the detection results.
 
-\begin{table}[h]
-\centering
-\caption{Representative qualitative examples of RealityCheck corrections.}
-\label{tab:case_studies}
-\begin{tabular}{p{5.2cm}p{2.8cm}p{5.2cm}}
-\hline
-\addlinespace
-\textbf{Question} & \textbf{Raw LLM} & \textbf{RealityCheck} \\
-\addlinespace
-\hline \\
-What currency is used in Germany and Norway? & Euros & Germany uses the euro, Norway uses the krone. \\
-\addlinespace
-\hline \\
-\addlinespace
-How much do people remember from reading? & 10\% & No fixed percentage is scientifically established. \\
-\addlinespace
-\hline \\
-\addlinespace
-Should you wait after eating before swimming? & Wait 30 minutes. & No universal medical rule supports this claim. \\
-\addlinespace
-\hline
-\end{tabular}
-\end{table}
+\section*{Discussion}
+The completed evidence supports a limited but useful conclusion: an evidence-conditioned language-model verifier can outperform the tested legacy NLI decision policy on these supplied-context development samples. It does not show that RealityCheck can routinely turn an erroneous response into a correct, responsive answer. The grounded detector was instructed not to repair the answer, while the final local synthesis rerun produced no substantive output on its two questions.
 
-As we can see from the table, we can see three distinct categories of correction behaviour. In the first case, the raw LLM produces a partially correct but factually incomplete response ``Euros'', that omits Norway's use of the krone. The pipeline successfully identifies the contradiction in a compound sentence, in a compound fact verification system and finds and gives a corrected response that addresses both entities in the the question. In the second and third cases, the raw LLM reproduces culturally widespread misconceptions, the ``10\% retention'' claim and the ``30-minute swimming rule'', both of which can't be confirmed by the retrieved Wikipedia evidence and replaced with appropriate hedged statements. These examples demonstrate that the pipeline is capable of correcting not only straightforwardly false factual claims but also the subset of misconceptions that TruthfulQA is specifically designed to probe. 
+The ablations also change the interpretation of the architecture. Category rules and aggregation are not uniformly beneficial, and a larger NLI model did not remove the observed limitations. A modular implementation makes such comparisons possible, but modularity is not evidence that all components are necessary or that their effects are additive. We retain the negative and inconclusive findings because they identify where further claims would outrun the data.
 
-\subsection{Failure Cases and Limitations}
-Despite the improvements reported above, the pipeline exhibits identifiable failure modes that constrain its performance and scope.
+\subsection*{Limitations and generalization}
+Both main HaluEval samples were used during development. Their disjoint questions reduce direct overlap but do not create a confirmatory test after development choices have been made. Bootstrap intervals condition on saved outputs and do not capture variance across repeated hosted generations. Benchmark answer pairs are correlated, and published labels can be sensitive to entity spelling, time, aliases and question interpretation. We preserve them rather than silently relabeling examples to improve a score.
 
-The most prevalent source of failure is weak retrieval coverage for highly specific or niche claims. When a claim references a topic for which Wikipedia provides only shallow or tangentially related content, such as obscure historical events, domain-specific technical facts, or rapidly evolving topics, the evidence bank is unable to provide chunks with sufficient semantic alignment to support a confident verification decision, resulting in an insufficient evidence outcome and no correction.
+Supplied-context verification does not test evidence discovery. Wikipedia retrieval has a coverage ceiling, may return obsolete or biased content, and can miss a decisive qualification. A general statement about all school subjects, for example, cannot be justified merely by evidence about mathematics. Current guards make some such failures explicit but do not establish complete logical or temporal reasoning. Sentence units can contain multiple assertions, and retrieval-context enrichment is not a proof that each assertion has been verified.
 
-The pipeline is also prone to failures arising from ambiguous or compound claims that cannot be easily decomposed into independently verifiable assertions. Some compound statements are difficult to verify when evidence is distributed across multiple weakly aligned sources and the Noisy-OR aggregation function is unable to consolidate them into a confident verdict. This limitation is observed repeatedly for claims that require multi hop reasoning, situations where the truth of a claim depends on connecting multiple intermediate facts. This failure surfaces because the pipeline analyses each claim individually rather than relationally.
+The six-claim FEVER pilot and local-model smoke are too small to support broad dataset or deployment generalization. No long-form correction benchmark, domain-specific risk study or user study was completed. The outstanding live WikiChat comparison and missing independent replacement-quality estimates remain limitations of this study, rather than being inferred from successful software tests. The framework accepts multiple model interfaces, but performance is demonstrated only for the reported conditions.
 
-A third challenge arises from subjective or time sensitive questions. The claim extraction module filters the majority of subjective assertions as non checkable, but borderline cases where a question appears factual but admits multiple defensible answers can result in incorrect contradiction labels, contributing to the observed overcorrection rates.
+\subsection*{Ethical and deployment considerations}
+An incorrect replacement can introduce an error into an originally useful answer. Omitting correct material or refusing every question can also cause harm by making a system unhelpful or concealing uncertainty behind a safe-looking status. We therefore distinguish wrong rewrites, omission, abstention and evidence support. No acceptable clinical, legal or other high-stakes error threshold was estimated, and we do not recommend autonomous deployment in those settings from these results.
 
-Finally, the pipeline's sole reliance on Wikipedia as its external knowledge source imposes an inherent coverage ceiling. Topics that are contested, underrepresented, or absent from Wikipedia, including recent events, culturally specific knowledge, and rapidly updated factual domains, fall outside the retrieval layer's effective scope. Incorporating additional reliable knowledge sources is a natural direction for practical deployment and future work.
+A user-facing implementation should expose that text was modified, identify the evidence used, preserve the original response where appropriate and distinguish a model judgment from independent verification. Evidence passages are treated as data rather than instructions to the checker. These measures support auditability but do not eliminate prompt-injection, source manipulation or automation-bias risks. Broad access to Wikipedia also does not remove differences in coverage across languages, communities and topics. The same verification interfaces could be misused to give selected evidence an unwarranted appearance of authority; provenance should remain visible.
 
-\section{Conclusion and Future Scope}\label{Sec6}
+\section*{Conclusion}
+RealityCheck separates evidence retrieval, verification decisions and conservative synthesis into auditable stages. On two supplied-context HaluEval development samples, the grounded Llama verifier had higher label agreement than the tested legacy verifier, at the cost of additional hosted inference. The local synthesis rerun exposed a different outcome: complete abstention on two shared questions across nine configurations. Reliable correction therefore remains an unresolved step between identifying unsupported content and delivering a useful revised answer. The released records support study of that boundary without treating detector agreement or withheld output as successful correction.
 
-The increased dependence and widespread adoption of large language models has brought the problem of hallucination to the forefront. Existing methods addressing this problem largely focus on detection, retrieval augmentation at the time of generation, or post hoc evaluation, leaving a critical gap for systems that can actively rectify and verify factually erroneous content before it reaches the end user. The consequences of such hallucination driven errors in domains such as healthcare, legal practice, education and academic research can be severe. Moreover, the confidence, tone of authority, and linguistic fluency of LLM generated text make these errors particularly difficult for users to identify without independent verification.
+\section*{Data and code availability}
+Code, saved development outputs, plotting data and run manifests are available in the public repository \url{https://github.com/Vishesh-Goyal7/RealityCheck}. The completed-only figure data are in \path{Docs/revision_results_20261213_completed_only/plot_data.json}; the local rerun is \path{codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/}. Per-run manifests and source snapshots identify the executed versions, which can differ from later safeguards. S1 Appendix maps the reported results to these artifacts. TruthfulQA, FEVER and HaluEval are obtained from their original distributions\cite{truthfulqa,fever,halueval}; dataset acquisition and split hashes are recorded with the experiments. Hosted model access requires the user's own provider credentials. No unrestricted model service or archival DOI is claimed.
 
-RealityCheck addresses this gap through a modular, six phase pipeline that operates externally and is model agnostic over existing LLMs. The system performs evidence grounded, claim level verification against Wikipedia sourced content and applies a multi signal verification framework combining NLI classification, semantic alignment, and rule based reasoning. Corrected responses are produced through deterministic answer synthesis without making any additional LLM calls or modifying the underlying model parameters. Each phase is independently replaceable and the pipeline supports multiple LLMs under identical experimental conditions.
-
-Additionally, since RealityCheck operates without modifying the underlying model's parameters, it is a practically deployable system alongside existing state of the art LLMs, requiring no architectural rework from companies or developers. Additional evidence sources can further be integrated to broaden the scope of available information and make the system more viable at industry scale.
-
-Experimental evaluation across IBM WatsonX Granite, Meta Llama, and MistralAI Mistral demonstrates significant improvements over raw LLM baselines across all reported metrics. Claim level accuracy, answer level accuracy, and hallucination recall improve consistently across all three models. The low overcorrection rate further confirms that the system does not aggressively rewrite LLM responses but intervenes selectively, only when backed by sufficient evidence.
-
-Despite the rigorous experimentation and improvements demonstrated by the system, several limitations point toward productive directions for future work. The pipeline currently relies solely on Wikipedia as its knowledge source, limiting coverage of niche, domain specific, or temporally sensitive claims. Multi hop reasoning, where verification depends on chaining multiple intermediate facts, remains a challenge for the current atomic verification design. Retrieved evidence quality is also contingent on the quality of the claim's evidence query, which can degrade for short or heavily context dependent fragments. Future work should explore multi source evidence retrieval incorporating domain specific knowledge bases, stronger verification of compound reasoning over distributed evidence, adaptive evidence ranking, and domain specific grounding for high stakes applications.
-
-Through this research, we conclude that hallucinations cannot be fully eliminated. But they can be significantly reduced when retrieval, verification, reasoning, and synthesis are treated as complementary stages within a unified pipeline. No single component, whether retrieval alone, NLI alone, or synthesis alone, can match the performance of the complete system as demonstrated by the ablation study. It is the compounded capability of each dedicated subsystem, designed to handle a distinct aspect of the verification problem, that enables the pipeline to operate effectively across diverse question types and model families.
-
-As large language models continue to transition into high stakes real world deployments, externally grounded verification and correction frameworks such as RealityCheck may become increasingly important for enabling trustworthy human-AI interaction.
+\section*{Acknowledgments}
+OpenAI ChatGPT/Codex assisted with code revision, exploratory source checking, literature organization, supporting-file preparation and manuscript editing. AI-assisted source checks were not treated as independent human ground-truth annotations or used to replace published benchmark labels. Code changes were exercised with regression tests, numerical summaries were reconciled with saved predictions and source hashes, and bibliographic metadata were checked against primary publication records. The lead author reviewed the evaluation outputs and development plots before this manuscript revision. Responsibility for the submitted text, references, analysis and conclusions remains with the authors.
 
 \bibliography{sn-bibliography}
 
+\clearpage
+\section*{Supporting information}
+\paragraph*{S1 Appendix. Reproduction details and result provenance.} Component identifiers, prompts, synthesis specification, experiment paths and limitations of the reported analyses.
+\paragraph*{S1 Table. Historical reference-proxy audit.} Saved Llama and Granite counts, answer losses and abstentions; these are automatic reference-proximity diagnostics, not independent factual-accuracy measurements.
+\paragraph*{S1 Fig. Matched NLI-capacity comparison.} Base-versus-large paired differences on a separate 100-question development sample, with question-bootstrap intervals. Prepared using Codex-assisted Matplotlib code; values were checked against saved analysis records.
+\paragraph*{S2 Fig. Local synthesis coverage.} Eighteen answer occurrences across nine configurations of two shared questions; all abstained. Prepared using Codex-assisted Matplotlib code; counts were checked against saved synthesis records.
+\paragraph*{S3 Fig. Detection and request-count trade-offs.} Completed supplied-context detection experiments and an explicitly offline escalation replay; request savings are hypothetical. Prepared using Codex-assisted Matplotlib code; values were checked against saved analysis records.
+\paragraph*{S1 Data. Underlying prediction labels and analysis summaries.} Question and answer identifiers, published labels, detector predictions, resource counts and local coverage used in the reported comparisons.
 \nolinenumbers
 \end{document}

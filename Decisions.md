@@ -1129,3 +1129,92 @@ Statuses apply when recorded; later entries supersede earlier pending work.
   focused root .gitignore. Remote content verified after publication. No local
   research changes, results, review judgments or archive files were pushed.
   Local main is intentionally not reset/rebased while it contains unrelated work.
+
+## D058 — Review PLOS conversion against comments and completed evidence
+
+- Recorded: 2026-12-13. Author requested a manuscript review and list of needed
+  changes, not manuscript editing or reopening the closed evaluation workstream.
+- Reviewed the 11-page reviewer PDF, complete PLOS LaTeX source, 11-entry
+  bibliography, five bundled figures, completed-only plot data, final local
+  source-validation rerun summary and historical CSV audit. Checked current PLOS
+  LaTeX/submission/code-sharing guidance and current public GitHub tree.
+- Deliverable: Docs/manuscript_revision_review_20261213.md; source hashes and
+  coverage checks in Docs/manuscript_revision_review_20261213_inputs.json.
+  Maps all eleven R1 major points, all nine R2 points and editorial requirements.
+- Main revision decision: distinguish supplied-context detection development
+  results from end-to-end correction. Original three-model accuracy, correction,
+  overcorrection, verdict/retrieval distributions and monotonic ablation claims
+  require replacement/removal unless backed by their actual source data. Do not
+  present the 80% HaluEval detector agreement as corrected-answer accuracy.
+- State unresolved empirical requests explicitly: small FEVER pilot, absent live
+  WikiChat comparison, no new independent correction-success metric, limited
+  local-model smoke and no confirmatory held-out/repeated-generation evidence.
+  Author closure/review is not retroactive independent inter-rater adjudication.
+- Distinguish conversion progress from remaining issues: no visible Author Summary
+  placeholder, but missing availability statement, roughly 317-word abstract,
+  duplicate figure label, undefined distribution reference and obsolete figures.
+  pdflatex is unavailable; no newly compiled manuscript PDF or page-9 fix certified.
+- Current GitHub main 9557057166877dbb1e4b777b1cba11791b8b3732 does contain newer
+  plots/results and code. Update the availability assessment; do not repeat the
+  earlier snapshot's statement that those artifacts were not public. Complete
+  archival/licensing/reproduction claims still need verification.
+- No manuscript text, bibliography, result data, model calls or evaluation
+  workflow changed. Skipped/incomplete hosted trials remain excluded.
+
+## D059 — Rewrite PLOS manuscript around completed evidence
+
+- Recorded: 2026-12-13. Author authorized a manuscript rewrite using natural,
+  precise, evidence-supported writing, with no invented citations/results and
+  necessary attribution/disclosures preserved. Evaluation remains closed.
+- Preserve the pre-rewrite manuscript, bibliography and original figures at
+  /Users/visheshgoyal/RealityCheck-manuscript-backup/20261213/original/.
+- Reframe the title/contribution as evidence-grounded factual verification and
+  conservative synthesis. Replace original unsupported three-model improvement,
+  correction-success, overcorrection, retrieval and monotonic ablation claims.
+  Retain adverse historical proxy diagnostics, local abstentions and remaining
+  empirical limits; do not describe author closure as completed gold annotation.
+- Use completed HaluEval detection comparisons with their question-cluster
+  intervals. Separate model verification from generation, development from
+  confirmatory testing, supplied knowledge from retrieval, and actual hosted
+  requests from hypothetical replay. Exclude skipped/incomplete hosted trials.
+- Rewrite methods against code/manifests, add synthesis pseudocode and action
+  table, correct six-phase numbering, and supply prompts/configurations and
+  machine-readable prediction IDs/labels in supporting material.
+- Verify bibliography records against ACL Anthology, arXiv and publisher DOI
+  metadata. Replace unverified/inappropriate legacy entries; cite 31 relevant
+  records, without adding references solely to pad a count.
+- Rebuild manuscript figures from saved data using Matplotlib, with Arial text
+  and separate RGB LZW TIFF/EPS exports. Preserve source figure code. Keep a
+  captions-only submission source and a separately illustrated review source.
+- Use bundled Tectonic for LaTeX compilation. The initial template's unconditional
+  microtype DisableLigatures command is incompatible with XeTeX; condition it on
+  engine while preserving the package. Initial failed builds are not final checks.
+- Preserve AI assistance disclosure and describe actual validation; do not claim
+  that AI-assisted checking was independent human evaluation. Funding, competing
+  interests, individual CRediT roles and a release licence are not invented.
+- No inference experiments, benchmark labels or manuscript submission/publishing
+  action are authorized or performed as part of this writing task.
+- Completion: RLC_PLOS.tex rewritten and compiled to a 17-page captions-only
+  submission PDF; an 18-page illustrated reading copy is separate. S1 Appendix
+  (three pages), S1 Table (one page), three supporting figures and S1 Data are
+  prepared. All 39 pages across the four rebuilt text PDFs were rendered and
+  visually inspected; the quantitative table page was also inspected full-size.
+- Final bibliography: 32 cited, verified records. KGR was retained with corrected
+  publisher-verified author metadata rather than its inaccurate original record.
+  The final abstract is 235 whitespace-delimited words. No undefined citations,
+  duplicate/unresolved labels, missing glyphs or overfull text boxes remain in
+  the final manuscript/appendix build logs. The benign epstopdf XeTeX driver
+  warning does not affect the PDF-based illustrated build.
+- Recomputed all 24 main-table agreement values from saved item predictions;
+  verified original plotting input hashes unchanged. Main figures are Arial,
+  300-dpi RGB LZW TIFFs, within PLOS dimensions/file-size limits, with vector
+  alternatives. No experiment or benchmark label changed.
+- Deliverable archive: Docs/RealityCheck_PLOS_Resubmission_20261213.zip; explicit
+  27-file allowlist, CRC and per-file SHA-256 checked. Validation, bibliography
+  provenance and package manifest are in RealityCheck_PLOS_Converted/.
+- Included an honest draft response to all reviewer points and an author-only
+  confirmation list for funding, competing interests, CRediT/coauthor approval
+  and code licence/release details. These facts could not be inferred and were
+  not fabricated. This preparation is not an unconditional submission-readiness
+  certification or a claim that missing empirical reviewer requests were met.
+- No journal submission or GitHub publication was performed by this task.

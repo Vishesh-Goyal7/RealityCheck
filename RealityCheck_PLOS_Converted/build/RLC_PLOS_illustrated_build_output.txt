@@ -1,0 +1,25 @@
+note: Running TeX ...
+warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
+warning: RLC_PLOS_illustrated.tex:287: Underfull \hbox (badness 2644) in paragraph at lines 287--287
+warning: RLC_PLOS_illustrated.tex:288: Underfull \hbox (badness 2644) in paragraph at lines 288--288
+warning: RLC_PLOS_illustrated.tex:294: Underfull \hbox (badness 2277) in paragraph at lines 293--294
+note: Running BibTeX on RLC_PLOS_illustrated.aux ...
+note: warnings were issued by BibTeX; use --print and/or --keep-logs for details.
+note: Rerunning TeX because bibtex was run ...
+warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
+warning: RLC_PLOS_illustrated.tex:287: Underfull \hbox (badness 2644) in paragraph at lines 287--287
+warning: RLC_PLOS_illustrated.tex:288: Underfull \hbox (badness 2644) in paragraph at lines 288--288
+warning: RLC_PLOS_illustrated.tex:294: Underfull \hbox (badness 2277) in paragraph at lines 293--294
+note: Rerunning TeX because "RLC_PLOS_illustrated.aux" changed ...
+warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
+warning: RLC_PLOS_illustrated.tex:287: Underfull \hbox (badness 2644) in paragraph at lines 287--287
+warning: RLC_PLOS_illustrated.tex:288: Underfull \hbox (badness 2644) in paragraph at lines 288--288
+warning: RLC_PLOS_illustrated.tex:294: Underfull \hbox (badness 2277) in paragraph at lines 293--294
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `/Users/visheshgoyal/RealityCheck/RealityCheck_PLOS_Converted/build/RLC_PLOS_illustrated.aux` (7.0166015625 KiB)
+note: Writing `/Users/visheshgoyal/RealityCheck/RealityCheck_PLOS_Converted/build/RLC_PLOS_illustrated.log` (18.40234375 KiB)
+note: Writing `/Users/visheshgoyal/RealityCheck/RealityCheck_PLOS_Converted/build/RLC_PLOS_illustrated.blg` (740 B)
+note: Writing `/Users/visheshgoyal/RealityCheck/RealityCheck_PLOS_Converted/build/RLC_PLOS_illustrated.bbl` (15.1064453125 KiB)
+note: Not writing `RLC_PLOS_illustrated.out`: it would be empty.
+note: Writing `/Users/visheshgoyal/RealityCheck/RealityCheck_PLOS_Converted/build/RLC_PLOS_illustrated.pdf` (197.2998046875 KiB)

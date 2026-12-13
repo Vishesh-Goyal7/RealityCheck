@@ -1,0 +1,10 @@
+note: Running TeX ...
+warning: S1_Appendix.tex:69: Underfull \hbox (badness 10000) in paragraph at lines 69--69
+note: Rerunning TeX because "S1_Appendix.aux" changed ...
+warning: S1_Appendix.tex:69: Underfull \hbox (badness 10000) in paragraph at lines 69--69
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Not writing `S1_Appendix.out`: it would be empty.
+note: Writing `/Users/visheshgoyal/RealityCheck/RealityCheck_PLOS_Converted/supporting_information/build/S1_Appendix.pdf` (39.91015625 KiB)
+note: Writing `/Users/visheshgoyal/RealityCheck/RealityCheck_PLOS_Converted/supporting_information/build/S1_Appendix.log` (11.0068359375 KiB)
+note: Writing `/Users/visheshgoyal/RealityCheck/RealityCheck_PLOS_Converted/supporting_information/build/S1_Appendix.aux` (728 B)

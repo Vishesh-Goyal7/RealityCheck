@@ -1,0 +1,26 @@
+[
+  {
+    "source": "RLC_PLOS.tex",
+    "pdf": "RLC_PLOS.pdf",
+    "sha256": "32928a3d1b8764360a7920a0ad7c058422b667d006b9f0db9d385d1b0a93b531",
+    "status": "compiled"
+  },
+  {
+    "source": "RLC_PLOS_illustrated.tex",
+    "pdf": "RLC_PLOS_illustrated.pdf",
+    "sha256": "49740f7e52a384d7304951a8fc681a03927c2963da78d35a374c6d5442ee39f2",
+    "status": "compiled"
+  },
+  {
+    "source": "supporting_information/S1_Appendix.tex",
+    "pdf": "supporting_information/S1_Appendix.pdf",
+    "sha256": "545473973a8db5a02130a16c017ba648d99bf4d7711adec47c22865235d60d0e",
+    "status": "compiled"
+  },
+  {
+    "source": "supporting_information/S1_Table.tex",
+    "pdf": "supporting_information/S1_Table.pdf",
+    "sha256": "b04fc7cbb75e122104e5e1b061b45a0f805248eb9933ffcb1ea647ce976e096d",
+    "status": "compiled"
+  }
+]

@@ -1,0 +1,322 @@
+\begin{thebibliography}{10}
+
+\bibitem{ji}
+Ji Z, Lee N, Frieske R, Yu T, Su D, Xu Y, et~al.
+\newblock Survey of Hallucination in Natural Language Generation.
+\newblock ACM Computing Surveys. 2023;55(12):1-38.
+\newblock Available from: \url{https://doi.org/10.1145/3571730}. \href
+  {http://dx.doi.org/10.1145/3571730} {doi:10.1145/3571730}.
+
+\bibitem{maynez}
+Maynez J, Narayan S, Bohnet B, McDonald R.
+\newblock On Faithfulness and Factuality in Abstractive Summarization.
+\newblock In: Jurafsky D, Chai J, Schluter N, Tetreault J, editors. Proceedings
+  of the 58th Annual Meeting of the {A}ssociation for {C}omputational
+  {L}inguistics. Online: Association for Computational Linguistics; 2020. p.
+  1906-19.
+\newblock Available from: \url{https://aclanthology.org/2020.acl-main.173/}.
+  \href {http://dx.doi.org/10.18653/v1/2020.acl-main.173}
+  {doi:10.18653/v1/2020.acl-main.173}.
+
+\bibitem{frank}
+Pagnoni A, Balachandran V, Tsvetkov Y.
+\newblock Understanding Factuality in Abstractive Summarization with {FRANK}: A
+  Benchmark for Factuality Metrics.
+\newblock In: Toutanova K, Rumshisky A, Zettlemoyer L, Hakkani-Tur D, Beltagy
+  I, Bethard S, et~al., editors. Proceedings of the 2021 Conference of the
+  {N}orth {A}merican Chapter of the {A}ssociation for {C}omputational
+  {L}inguistics: Human Language Technologies. Online: Association for
+  Computational Linguistics; 2021. p. 4812-29.
+\newblock Available from: \url{https://aclanthology.org/2021.naacl-main.383/}.
+  \href {http://dx.doi.org/10.18653/v1/2021.naacl-main.383}
+  {doi:10.18653/v1/2021.naacl-main.383}.
+
+\bibitem{rag}
+Lewis P, Perez E, Piktus A, Petroni F, Karpukhin V, Goyal N, et~al.
+\newblock Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks.
+\newblock In: Advances in Neural Information Processing Systems. vol.~33; 2020.
+  p. 9459-74.
+
+\bibitem{dpr}
+Karpukhin V, Oguz B, Min S, Lewis P, Wu L, Edunov S, et~al.
+\newblock Dense Passage Retrieval for Open-Domain Question Answering.
+\newblock In: Webber B, Cohn T, He Y, Liu Y, editors. Proceedings of the 2020
+  Conference on Empirical Methods in Natural Language Processing ({EMNLP}).
+  Online: Association for Computational Linguistics; 2020. p. 6769-81.
+\newblock Available from: \url{https://aclanthology.org/2020.emnlp-main.550/}.
+  \href {http://dx.doi.org/10.18653/v1/2020.emnlp-main.550}
+  {doi:10.18653/v1/2020.emnlp-main.550}.
+
+\bibitem{sbert}
+Reimers N, Gurevych I.
+\newblock Sentence-{BERT}: Sentence Embeddings using {S}iamese {BERT}-Networks.
+\newblock In: Inui K, Jiang J, Ng V, Wan X, editors. Proceedings of the 2019
+  Conference on Empirical Methods in Natural Language Processing and the 9th
+  International Joint Conference on Natural Language Processing
+  ({EMNLP}-{IJCNLP}). Hong Kong, China: Association for Computational
+  Linguistics; 2019. p. 3982-92.
+\newblock Available from: \url{https://aclanthology.org/D19-1410/}. \href
+  {http://dx.doi.org/10.18653/v1/D19-1410} {doi:10.18653/v1/D19-1410}.
+
+\bibitem{flare}
+Jiang Z, Xu F, Gao L, Sun Z, Liu Q, Dwivedi-Yu J, et~al.
+\newblock Active Retrieval Augmented Generation.
+\newblock In: Bouamor H, Pino J, Bali K, editors. Proceedings of the 2023
+  Conference on Empirical Methods in Natural Language Processing. Singapore:
+  Association for Computational Linguistics; 2023. p. 7969-92.
+\newblock Available from: \url{https://aclanthology.org/2023.emnlp-main.495/}.
+  \href {http://dx.doi.org/10.18653/v1/2023.emnlp-main.495}
+  {doi:10.18653/v1/2023.emnlp-main.495}.
+
+\bibitem{selfrag}
+Asai A, Wu Z, Wang Y, Sil A, Hajishirzi H. Self-RAG: Learning to Retrieve,
+  Generate, and Critique through Self-Reflection; 2023.
+\newblock arXiv:2310.11511.
+\newblock Available from: \url{https://arxiv.org/abs/2310.11511}. \href
+  {http://dx.doi.org/10.48550/arXiv.2310.11511}
+  {doi:10.48550/arXiv.2310.11511}.
+
+\bibitem{crag}
+Yan SQ, Gu JC, Zhu Y, Ling ZH. Corrective Retrieval Augmented Generation; 2024.
+\newblock arXiv:2401.15884.
+\newblock Available from: \url{https://arxiv.org/abs/2401.15884}. \href
+  {http://dx.doi.org/10.48550/arXiv.2401.15884}
+  {doi:10.48550/arXiv.2401.15884}.
+
+\bibitem{wikichat}
+Semnani S, Yao V, Zhang H, Lam M.
+\newblock {W}iki{C}hat: Stopping the Hallucination of Large Language Model
+  Chatbots by Few-Shot Grounding on {W}ikipedia.
+\newblock In: Bouamor H, Pino J, Bali K, editors. Findings of the {A}ssociation
+  for {C}omputational {L}inguistics: {EMNLP} 2023. Singapore: Association for
+  Computational Linguistics; 2023. p. 2387-413.
+\newblock Available from:
+  \url{https://aclanthology.org/2023.findings-emnlp.157/}. \href
+  {http://dx.doi.org/10.18653/v1/2023.findings-emnlp.157}
+  {doi:10.18653/v1/2023.findings-emnlp.157}.
+
+\bibitem{rarr}
+Gao L, Dai Z, Pasupat P, Chen A, Chaganty AT, Fan Y, et~al.
+\newblock {RARR}: Researching and Revising What Language Models Say, Using
+  Language Models.
+\newblock In: Rogers A, Boyd-Graber J, Okazaki N, editors. Proceedings of the
+  61st Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics
+  (Volume 1: Long Papers). Toronto, Canada: Association for Computational
+  Linguistics; 2023. p. 16477-508.
+\newblock Available from: \url{https://aclanthology.org/2023.acl-long.910/}.
+  \href {http://dx.doi.org/10.18653/v1/2023.acl-long.910}
+  {doi:10.18653/v1/2023.acl-long.910}.
+
+\bibitem{kgr}
+Guan X, Liu Y, Lin H, Lu Y, He B, Han X, et~al.
+\newblock Mitigating Large Language Model Hallucinations via Autonomous
+  Knowledge Graph-Based Retrofitting.
+\newblock Proceedings of the AAAI Conference on Artificial Intelligence.
+  2024;38(16):18126-34.
+\newblock Available from:
+  \url{https://ojs.aaai.org/index.php/AAAI/article/view/29770}. \href
+  {http://dx.doi.org/10.1609/aaai.v38i16.29770}
+  {doi:10.1609/aaai.v38i16.29770}.
+
+\bibitem{cove}
+Dhuliawala S, Komeili M, Xu J, Raileanu R, Li X, Celikyilmaz A, et~al.
+\newblock Chain-of-Verification Reduces Hallucination in Large Language Models.
+\newblock In: Ku LW, Martins A, Srikumar V, editors. Findings of the
+  {A}ssociation for {C}omputational {L}inguistics: {ACL} 2024. Bangkok,
+  Thailand: Association for Computational Linguistics; 2024. p. 3563-78.
+\newblock Available from:
+  \url{https://aclanthology.org/2024.findings-acl.212/}. \href
+  {http://dx.doi.org/10.18653/v1/2024.findings-acl.212}
+  {doi:10.18653/v1/2024.findings-acl.212}.
+
+\bibitem{mnli}
+Williams A, Nangia N, Bowman SR.
+\newblock A Broad-Coverage Challenge Corpus for Sentence Understanding through
+  Inference.
+\newblock In: Walker M, Ji H, Stent A, editors. Proceedings of the 2018
+  Conference of the {N}orth {A}merican Chapter of the {A}ssociation for
+  {C}omputational {L}inguistics: Human Language Technologies, Volume 1 (Long
+  Papers). New Orleans, Louisiana: Association for Computational Linguistics;
+  2018. p. 1112-22.
+\newblock Available from: \url{https://aclanthology.org/N18-1101/}. \href
+  {http://dx.doi.org/10.18653/v1/N18-1101} {doi:10.18653/v1/N18-1101}.
+
+\bibitem{deberta}
+He P, Liu X, Gao J, Chen W. DeBERTa: Decoding-enhanced BERT with Disentangled
+  Attention; 2020.
+\newblock arXiv:2006.03654.
+\newblock Available from: \url{https://arxiv.org/abs/2006.03654}. \href
+  {http://dx.doi.org/10.48550/arXiv.2006.03654}
+  {doi:10.48550/arXiv.2006.03654}.
+
+\bibitem{factcc}
+Kryscinski W, McCann B, Xiong C, Socher R.
+\newblock Evaluating the Factual Consistency of Abstractive Text Summarization.
+\newblock In: Webber B, Cohn T, He Y, Liu Y, editors. Proceedings of the 2020
+  Conference on Empirical Methods in Natural Language Processing ({EMNLP}).
+  Online: Association for Computational Linguistics; 2020. p. 9332-46.
+\newblock Available from: \url{https://aclanthology.org/2020.emnlp-main.750/}.
+  \href {http://dx.doi.org/10.18653/v1/2020.emnlp-main.750}
+  {doi:10.18653/v1/2020.emnlp-main.750}.
+
+\bibitem{summac}
+Laban P, Schnabel T, Bennett PN, Hearst MA.
+\newblock {S}umma{C}: Re-Visiting {NLI}-based Models for Inconsistency
+  Detection in Summarization.
+\newblock Transactions of the Association for Computational Linguistics.
+  2022;10:163-77.
+\newblock Available from: \url{https://aclanthology.org/2022.tacl-1.10/}. \href
+  {http://dx.doi.org/10.1162/tacl\_a\_00453} {doi:10.1162/tacl\_a\_00453}.
+
+\bibitem{alignscore}
+Zha Y, Yang Y, Li R, Hu Z.
+\newblock {A}lign{S}core: Evaluating Factual Consistency with A Unified
+  Alignment Function.
+\newblock In: Rogers A, Boyd-Graber J, Okazaki N, editors. Proceedings of the
+  61st Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics
+  (Volume 1: Long Papers). Toronto, Canada: Association for Computational
+  Linguistics; 2023. p. 11328-48.
+\newblock Available from: \url{https://aclanthology.org/2023.acl-long.634/}.
+  \href {http://dx.doi.org/10.18653/v1/2023.acl-long.634}
+  {doi:10.18653/v1/2023.acl-long.634}.
+
+\bibitem{qags}
+Wang A, Cho K, Lewis M.
+\newblock Asking and Answering Questions to Evaluate the Factual Consistency of
+  Summaries.
+\newblock In: Jurafsky D, Chai J, Schluter N, Tetreault J, editors. Proceedings
+  of the 58th Annual Meeting of the {A}ssociation for {C}omputational
+  {L}inguistics. Online: Association for Computational Linguistics; 2020. p.
+  5008-20.
+\newblock Available from: \url{https://aclanthology.org/2020.acl-main.450/}.
+  \href {http://dx.doi.org/10.18653/v1/2020.acl-main.450}
+  {doi:10.18653/v1/2020.acl-main.450}.
+
+\bibitem{true}
+Honovich O, Aharoni R, Herzig J, Taitelbaum H, Kukliansy D, Cohen V, et~al.
+\newblock {TRUE}: Re-evaluating Factual Consistency Evaluation.
+\newblock In: Carpuat M, de~Marneffe MC, Meza~Ruiz IV, editors. Proceedings of
+  the 2022 Conference of the {N}orth {A}merican Chapter of the {A}ssociation
+  for {C}omputational {L}inguistics: Human Language Technologies. Seattle,
+  United States: Association for Computational Linguistics; 2022. p. 3905-20.
+\newblock Available from: \url{https://aclanthology.org/2022.naacl-main.287/}.
+  \href {http://dx.doi.org/10.18653/v1/2022.naacl-main.287}
+  {doi:10.18653/v1/2022.naacl-main.287}.
+
+\bibitem{selfcheck}
+Manakul P, Liusie A, Gales M.
+\newblock {S}elf{C}heck{GPT}: Zero-Resource Black-Box Hallucination Detection
+  for Generative Large Language Models.
+\newblock In: Bouamor H, Pino J, Bali K, editors. Proceedings of the 2023
+  Conference on Empirical Methods in Natural Language Processing. Singapore:
+  Association for Computational Linguistics; 2023. p. 9004-17.
+\newblock Available from: \url{https://aclanthology.org/2023.emnlp-main.557/}.
+  \href {http://dx.doi.org/10.18653/v1/2023.emnlp-main.557}
+  {doi:10.18653/v1/2023.emnlp-main.557}.
+
+\bibitem{semanticuncertainty}
+Kuhn L, Gal Y, Farquhar S. Semantic Uncertainty: Linguistic Invariances for
+  Uncertainty Estimation in Natural Language Generation; 2023.
+\newblock arXiv:2302.09664.
+\newblock Available from: \url{https://arxiv.org/abs/2302.09664}. \href
+  {http://dx.doi.org/10.48550/arXiv.2302.09664}
+  {doi:10.48550/arXiv.2302.09664}.
+
+\bibitem{entropy}
+Farquhar S, Kossen J, Kuhn L, Gal Y.
+\newblock Detecting hallucinations in large language models using semantic
+  entropy.
+\newblock Nature. 2024;630(8017):625-30.
+\newblock Available from: \url{https://doi.org/10.1038/s41586-024-07421-0}.
+  \href {http://dx.doi.org/10.1038/s41586-024-07421-0}
+  {doi:10.1038/s41586-024-07421-0}.
+
+\bibitem{truthfulqa}
+Lin S, Hilton J, Evans O.
+\newblock {T}ruthful{QA}: Measuring How Models Mimic Human Falsehoods.
+\newblock In: Muresan S, Nakov P, Villavicencio A, editors. Proceedings of the
+  60th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics
+  (Volume 1: Long Papers). Dublin, Ireland: Association for Computational
+  Linguistics; 2022. p. 3214-52.
+\newblock Available from: \url{https://aclanthology.org/2022.acl-long.229/}.
+  \href {http://dx.doi.org/10.18653/v1/2022.acl-long.229}
+  {doi:10.18653/v1/2022.acl-long.229}.
+
+\bibitem{fever}
+Thorne J, Vlachos A, Christodoulopoulos C, Mittal A.
+\newblock {FEVER}: a Large-scale Dataset for Fact Extraction and
+  {VER}ification.
+\newblock In: Walker M, Ji H, Stent A, editors. Proceedings of the 2018
+  Conference of the {N}orth {A}merican Chapter of the {A}ssociation for
+  {C}omputational {L}inguistics: Human Language Technologies, Volume 1 (Long
+  Papers). New Orleans, Louisiana: Association for Computational Linguistics;
+  2018. p. 809-19.
+\newblock Available from: \url{https://aclanthology.org/N18-1074/}. \href
+  {http://dx.doi.org/10.18653/v1/N18-1074} {doi:10.18653/v1/N18-1074}.
+
+\bibitem{halueval}
+Li J, Cheng X, Zhao WX, Nie JY, Wen JR.
+\newblock {H}alu{E}val: A Large-Scale Hallucination Evaluation Benchmark for
+  Large Language Models.
+\newblock In: Bouamor H, Pino J, Bali K, editors. Proceedings of the 2023
+  Conference on Empirical Methods in Natural Language Processing. Singapore:
+  Association for Computational Linguistics; 2023. p. 6449-64.
+\newblock Available from: \url{https://aclanthology.org/2023.emnlp-main.397/}.
+  \href {http://dx.doi.org/10.18653/v1/2023.emnlp-main.397}
+  {doi:10.18653/v1/2023.emnlp-main.397}.
+
+\bibitem{factscore}
+Min S, Krishna K, Lyu X, Lewis M, Yih Wt, Koh P, et~al.
+\newblock {FA}ct{S}core: Fine-grained Atomic Evaluation of Factual Precision in
+  Long Form Text Generation.
+\newblock In: Bouamor H, Pino J, Bali K, editors. Proceedings of the 2023
+  Conference on Empirical Methods in Natural Language Processing. Singapore:
+  Association for Computational Linguistics; 2023. p. 12076-100.
+\newblock Available from: \url{https://aclanthology.org/2023.emnlp-main.741/}.
+  \href {http://dx.doi.org/10.18653/v1/2023.emnlp-main.741}
+  {doi:10.18653/v1/2023.emnlp-main.741}.
+
+\bibitem{alce}
+Gao T, Yen H, Yu J, Chen D.
+\newblock Enabling Large Language Models to Generate Text with Citations.
+\newblock In: Bouamor H, Pino J, Bali K, editors. Proceedings of the 2023
+  Conference on Empirical Methods in Natural Language Processing. Singapore:
+  Association for Computational Linguistics; 2023. p. 6465-88.
+\newblock Available from: \url{https://aclanthology.org/2023.emnlp-main.398/}.
+  \href {http://dx.doi.org/10.18653/v1/2023.emnlp-main.398}
+  {doi:10.18653/v1/2023.emnlp-main.398}.
+
+\bibitem{scifact}
+Wadden D, Lin S, Lo K, Wang LL, van Zuylen M, Cohan A, et~al.
+\newblock Fact or Fiction: Verifying Scientific Claims.
+\newblock In: Webber B, Cohn T, He Y, Liu Y, editors. Proceedings of the 2020
+  Conference on Empirical Methods in Natural Language Processing ({EMNLP}).
+  Online: Association for Computational Linguistics; 2020. p. 7534-50.
+\newblock Available from: \url{https://aclanthology.org/2020.emnlp-main.609/}.
+  \href {http://dx.doi.org/10.18653/v1/2020.emnlp-main.609}
+  {doi:10.18653/v1/2020.emnlp-main.609}.
+
+\bibitem{qwen}
+Qwen, :, Yang A, Yang B, Zhang B, Hui B, et~al.. Qwen2.5 Technical Report;
+  2024.
+\newblock arXiv:2412.15115.
+\newblock Available from: \url{https://arxiv.org/abs/2412.15115}. \href
+  {http://dx.doi.org/10.48550/arXiv.2412.15115}
+  {doi:10.48550/arXiv.2412.15115}.
+
+\bibitem{llama}
+Grattafiori A, Dubey A, Jauhri A, Pandey A, Kadian A, Al-Dahle A, et~al.. The
+  Llama 3 Herd of Models; 2024.
+\newblock arXiv:2407.21783.
+\newblock Available from: \url{https://arxiv.org/abs/2407.21783}. \href
+  {http://dx.doi.org/10.48550/arXiv.2407.21783}
+  {doi:10.48550/arXiv.2407.21783}.
+
+\bibitem{bootstrap}
+Efron B.
+\newblock Bootstrap Methods: Another Look at the Jackknife.
+\newblock The Annals of Statistics. 1979;7(1):1-26.
+\newblock Available from: \url{https://doi.org/10.1214/aos/1176344552}. \href
+  {http://dx.doi.org/10.1214/aos/1176344552} {doi:10.1214/aos/1176344552}.
+
+\end{thebibliography}

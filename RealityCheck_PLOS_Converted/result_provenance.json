@@ -1,0 +1,96 @@
+{
+  "scope": "Manuscript preparation from completed saved experiments only",
+  "plot_data": {
+    "path": "Docs/revision_results_20261213_completed_only/plot_data.json",
+    "sha256": "65230c961b5503291de0abfac4cef071e4d942859b56d5f1cb409612f5597b85"
+  },
+  "inputs": [
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/halueval_grounded_llama_development_screen_v1/manifest.json",
+      "sha256": "b17b5ae1d391e77d3dc5929d245a290ebdfa4d4afa5aaeea32e44fd63135f760",
+      "bytes": 3050
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/halueval_grounded_llama_development_screen_v1/detailed_results.json",
+      "sha256": "98575b1ce2ad8d9c91eb07299ab80f4f31404765b681d0e4202a02ea31300f40",
+      "bytes": 206902
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/halueval_grounded_llama_development_screen_v1/paired_analysis.json",
+      "sha256": "a7d1235a7dedd3b42c4ff3d4fe59d4369cf6870b27322af9f300c1c9de2bcc03",
+      "bytes": 11183
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/halueval_grounded_llama_development_validation_v1/manifest.json",
+      "sha256": "a0711319c05dea05dd8e899dbf5d56bd626d6f7e46900fe489f09d9d1b02a5ea",
+      "bytes": 3063
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/halueval_grounded_llama_development_validation_v1/detailed_results.json",
+      "sha256": "83726c507beb57650f0cf359fd201ce4a64216a51364f36402d0c68f035e080d",
+      "bytes": 203034
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/halueval_grounded_llama_development_validation_v1/paired_analysis.json",
+      "sha256": "82cdcab54bdb4fa4673474ef88df64c32d9acf24952296768a7eb4ff6f8d1571",
+      "bytes": 11071
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/halueval_development_large_screen_v1/matched_capacity_comparison.json",
+      "sha256": "383dd68cbdf1097d251d5aef336b4739d1ef5d521bc9b727935df5da15feedf2",
+      "bytes": 3705
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/manifest.json",
+      "sha256": "918ee874ffdfeadcfe4b995250aba955b3894941aa77636afb10c7a0bc225d65",
+      "bytes": 20401
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/smoke_20261123_repaired/llama/seed_free_full/answers.json",
+      "sha256": "5e1792f5d9310c22f2896439ba76c285ab48b3813c43dd5fb5e0711daec147e1",
+      "bytes": 7083
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/smoke_20261123_repaired/llama/seed_free_no_aggregation/answers.json",
+      "sha256": "342b423578b273b340230ae0586f827ef278d363244bf4f75426e648c8ad236b",
+      "bytes": 7085
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/smoke_20261123_repaired/llama/seed_free_no_rules_no_templates/answers.json",
+      "sha256": "c78bd0000dcf63a51e08322404233905bd21170d059cf617e558270c1f805ea4",
+      "bytes": 7087
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/smoke_20261123_repaired/llama/seed_free_no_templates/answers.json",
+      "sha256": "9210bb41b276c7a1a27d79cd9b3f802b9ff63ecc4bce6d2c3f401930dde78429",
+      "bytes": 7085
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/smoke_20261123_repaired/mistral/seed_free_full/answers.json",
+      "sha256": "5df0e1ca6d9ee892564b3e843c6389b8359bc25a0594ef3057c926c6a4b654d8",
+      "bytes": 8082
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/smoke_20261123_repaired/mistral/seed_free_no_aggregation/answers.json",
+      "sha256": "4fc5ead031c771115006fa0099dc41440a9a73d94e35010d333e9fd6c9aa6346",
+      "bytes": 8084
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/smoke_20261123_repaired/mistral/seed_free_no_rules_no_templates/answers.json",
+      "sha256": "4b2724ff85201542f0f8c55cddbb4389abbd28cb5f2f7fc0dba6990801459bb7",
+      "bytes": 8086
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/smoke_20261123_repaired/mistral/seed_free_no_templates/answers.json",
+      "sha256": "29fc468c82ae15d04956fa192d7e02193d45c7a3be269ebbe6ccb40bc3d6201d",
+      "bytes": 8084
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/source_validation_fixes_20261213_v4/local_qwen_development_smoke_v1/answers.json",
+      "sha256": "47e3946c34e93481e175341968bb90bf7529d9f4ef0eb25164d29a645b2c47f7",
+      "bytes": 8758
+    }
+  ],
+  "reference_date": "2026-11-23",
+  "no_new_inference": true
+}
