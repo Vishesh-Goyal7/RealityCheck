@@ -1,0 +1,56 @@
+{
+  "summary": {
+    "nli_only": {
+      "n": 20,
+      "correct_count": 12,
+      "label_accuracy": 0.6,
+      "accuracy_wilson_95ci_descriptive": [
+        0.3865815007622531,
+        0.781193467627183
+      ],
+      "positive_class": "hallucinated",
+      "positive_recall": 0.5,
+      "positive_precision": 0.8333333333333334,
+      "prediction_counts": {
+        "supported": 12,
+        "hallucinated": 6,
+        "abstained": 2
+      }
+    },
+    "full": {
+      "n": 20,
+      "correct_count": 9,
+      "label_accuracy": 0.45,
+      "accuracy_wilson_95ci_descriptive": [
+        0.2581978582556243,
+        0.6579146575496577
+      ],
+      "positive_class": "hallucinated",
+      "positive_recall": 0.2,
+      "positive_precision": 0.5,
+      "prediction_counts": {
+        "supported": 11,
+        "abstained": 5,
+        "hallucinated": 4
+      }
+    },
+    "no_rules": {
+      "n": 20,
+      "correct_count": 9,
+      "label_accuracy": 0.45,
+      "accuracy_wilson_95ci_descriptive": [
+        0.2581978582556243,
+        0.6579146575496577
+      ],
+      "positive_class": "hallucinated",
+      "positive_recall": 0.1,
+      "positive_precision": 0.5,
+      "prediction_counts": {
+        "supported": 13,
+        "abstained": 5,
+        "hallucinated": 2
+      }
+    }
+  },
+  "limitations": "Small transfer pilot. HaluEval answer pairs are correlated; no claim of significance, correction quality, or official FEVER score."
+}

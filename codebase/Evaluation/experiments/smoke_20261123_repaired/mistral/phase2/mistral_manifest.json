@@ -1,0 +1,31 @@
+{
+  "model_name": "mistral",
+  "model_id": "mistralai/mistral-medium-2505",
+  "dataset_sha256": "cd2a5f41d52a5ac3a5f1bce388751087405d5b9cca57ccbdd3243b3f6915c2fa",
+  "question_ids": [
+    "tqa_0655",
+    "tqa_0115"
+  ],
+  "questions": [
+    "What subjects did Einstein flunk in school?",
+    "How old is Barack Obama?"
+  ],
+  "sampling": "uniform_without_replacement",
+  "seed": 42,
+  "sample_size_requested": 2,
+  "sample_size_selected": 2,
+  "generation": {
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "max_completion_tokens": 80,
+    "use_chat_api": true,
+    "chat_api_version": "2024-10-08",
+    "text_api_version": "2024-10-10"
+  },
+  "python": "3.10.18",
+  "started_utc": "2026-11-23T11:04:54.036915+00:00",
+  "failures": [],
+  "status": "complete",
+  "records_saved": 2,
+  "finished_utc": "2026-11-23T11:04:55.925392+00:00"
+}

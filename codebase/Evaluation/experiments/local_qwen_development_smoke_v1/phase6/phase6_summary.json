@@ -1,0 +1,21 @@
+[
+  {
+    "input_file": "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase5/qwen_local_with_verification.json",
+    "output_json": "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase6/qwen_local_with_corrected_answers.json",
+    "records": 2,
+    "answers_changed": 2,
+    "answer_status_counts": {
+      "needs_manual_review": 1,
+      "corrected_from_contradiction": 1
+    },
+    "aggregate_claim_counts": {
+      "supported": 0,
+      "contradicted": 2,
+      "insufficient_evidence": 0,
+      "skipped_non_checkable": 0,
+      "needs_manual_review": 1,
+      "unknown": 0,
+      "total": 3
+    }
+  }
+]

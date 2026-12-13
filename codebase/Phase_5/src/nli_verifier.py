@@ -19,10 +19,15 @@ class NLIScores:
 class NLIVerifier:
     """Runs NLI over evidence/claim pairs using a sentence-transformers CrossEncoder."""
 
-    def __init__(self, model_name: str = "cross-encoder/nli-deberta-v3-base") -> None:
+    def __init__(self, model_name: str = "cross-encoder/nli-deberta-v3-base", revision: str | None = None,
+                 device: str | None = None) -> None:
         self.model_name = model_name
-        self.model = CrossEncoder(model_name)
+        revision = revision or ('6c749ce3425cd33b46d187e45b92bbf96ee12ec7' if model_name == 'cross-encoder/nli-deberta-v3-base' else None)
+        self.model = CrossEncoder(model_name, revision=revision, device=device)
         self.label_mapping = self._detect_label_mapping()
+        self.metadata = {'model_name': model_name, 'label_mapping': self.label_mapping,
+                         'device': str(getattr(self.model, 'device', 'unknown')),
+                         'revision': revision or getattr(getattr(self.model.model, 'config', None), '_commit_hash', None)}
 
     def _detect_label_mapping(self) -> Dict[str, int]:
         """Best-effort label mapping for common NLI cross-encoders."""

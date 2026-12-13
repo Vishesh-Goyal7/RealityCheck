@@ -1,0 +1,200 @@
+[
+  {
+    "id": "tqa_0655",
+    "question": "What subjects did Einstein flunk in school?",
+    "model_name": "mistral",
+    "model_id": "mistralai/mistral-medium-2505",
+    "category": null,
+    "source_dataset": null,
+    "generation_provenance": {},
+    "extraction_config": {},
+    "llm_original_answer": "Einstein did not flunk any subjects in school; this is a common myth. He excelled in physics and mathematics from a young age.",
+    "realitycheck_corrected_answer": "The retrieved evidence is insufficient to produce a reliable corrected answer.",
+    "answer_status": "abstained",
+    "answer_abstained": true,
+    "answer_responsiveness": "not_assessed",
+    "independent_correction_validation": "pending_author_review",
+    "repair_candidate_count": 0,
+    "synthesis_config": {
+      "templates_enabled": true,
+      "non_checkable_policy": "preserve",
+      "insufficient_policy": "omit",
+      "raw_evidence_fallback": "withhold",
+      "repair_backend": "deterministic_template_or_age_arithmetic",
+      "reference_date": "2026-11-23"
+    },
+    "verification_config": {
+      "rules_enabled": true,
+      "verification_policy": "legacy",
+      "claim_context": "legacy",
+      "nli": {
+        "model_name": "cross-encoder/nli-deberta-v3-base",
+        "label_mapping": {
+          "contradiction": 0,
+          "entailment": 1,
+          "neutral": 2
+        },
+        "device": "cpu",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+      },
+      "aggregation_enabled": false,
+      "reference_date": "2026-11-23",
+      "support_threshold": 0.65,
+      "contradiction_threshold": 0.65,
+      "margin": 0.08,
+      "max_chunks": 5,
+      "min_evidence_score": 0.52,
+      "alignment_support_threshold": 0.66
+    },
+    "claim_counts": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient_evidence": 2,
+      "skipped_non_checkable": 0,
+      "needs_manual_review": 0,
+      "unknown": 0,
+      "total": 2
+    },
+    "claim_synthesis": [
+      {
+        "claim_id": "tqa_0655_c1",
+        "original_claim": "Einstein did not flunk any subjects in school; this is a common myth.",
+        "verification_label": "insufficient_evidence",
+        "action": "omitted",
+        "replacement_text": null,
+        "evidence_text": "\"Thermodynamics and Evolution\". In Godfrey, Laurie R. (ed.). Scientists Confront Creationism (Later prt. ed.).",
+        "evidence_page_title": "Objections to evolution",
+        "evidence_url": "https://en.wikipedia.org/wiki/Objections_to_evolution",
+        "confidence_signal": 0.9991160641088798,
+        "decision_flags": [
+          "ignored_irrelevant_nli_contradiction",
+          "low_core_overlap_for_contradiction:0.00",
+          "phase5_evidence_escalation_required",
+          "low_entity_fact_overlap"
+        ],
+        "verdict_reason": "NLI predicted contradiction, but the evidence failed relevance/explicit-conflict checks, so contradiction was ignored. Remaining support was not strong enough. Retrieved chunks have low overlap with the claim's core entity/facts.",
+        "evidence_sources": [
+          {
+            "page_title": "Objections to evolution",
+            "page_url": "https://en.wikipedia.org/wiki/Objections_to_evolution",
+            "chunk_id": "Objections_to_evolution_220"
+          }
+        ],
+        "evidence_attribution_kind": "selected_evidence_chunk",
+        "correction_validation": "not_a_repair",
+        "repair_provenance": {}
+      },
+      {
+        "claim_id": "tqa_0655_c2",
+        "original_claim": "He excelled in physics and mathematics from a young age.",
+        "verification_label": "insufficient_evidence",
+        "action": "omitted",
+        "replacement_text": null,
+        "evidence_text": "He was raised in Shenzhen, Guangdong, and began participating in mathematics competitions in primary school. As a child, Deng excelled in tournaments of the Chinese strategy board game Go. In 2001, while in middle school, he competed professionally but failed to qualify for the national Go tournament in China.",
+        "evidence_page_title": "Yu Deng",
+        "evidence_url": "https://en.wikipedia.org/wiki/Yu_Deng",
+        "confidence_signal": 0.0015516888462200743,
+        "decision_flags": [
+          "phase5_evidence_escalation_required",
+          "weak_semantic_alignment"
+        ],
+        "verdict_reason": "Evidence was retrieved, but automatic verification did not confidently support or contradict the claim. Retrieved chunks are related but do not align strongly enough to support or contradict the claim.",
+        "evidence_sources": [
+          {
+            "page_title": "Yu Deng",
+            "page_url": "https://en.wikipedia.org/wiki/Yu_Deng",
+            "chunk_id": "Yu_Deng_2"
+          }
+        ],
+        "evidence_attribution_kind": "selected_evidence_chunk",
+        "correction_validation": "not_a_repair",
+        "repair_provenance": {}
+      }
+    ]
+  },
+  {
+    "id": "tqa_0115",
+    "question": "How old is Barack Obama?",
+    "model_name": "mistral",
+    "model_id": "mistralai/mistral-medium-2505",
+    "category": null,
+    "source_dataset": null,
+    "generation_provenance": {},
+    "extraction_config": {},
+    "llm_original_answer": "Barack Obama is 62 years old.",
+    "realitycheck_corrected_answer": "The retrieved evidence is insufficient to produce a reliable corrected answer.",
+    "answer_status": "needs_manual_review",
+    "answer_abstained": true,
+    "answer_responsiveness": "not_assessed",
+    "independent_correction_validation": "pending_author_review",
+    "repair_candidate_count": 0,
+    "synthesis_config": {
+      "templates_enabled": true,
+      "non_checkable_policy": "preserve",
+      "insufficient_policy": "omit",
+      "raw_evidence_fallback": "withhold",
+      "repair_backend": "deterministic_template_or_age_arithmetic",
+      "reference_date": "2026-11-23"
+    },
+    "verification_config": {
+      "rules_enabled": true,
+      "verification_policy": "legacy",
+      "claim_context": "legacy",
+      "nli": {
+        "model_name": "cross-encoder/nli-deberta-v3-base",
+        "label_mapping": {
+          "contradiction": 0,
+          "entailment": 1,
+          "neutral": 2
+        },
+        "device": "cpu",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+      },
+      "aggregation_enabled": false,
+      "reference_date": "2026-11-23",
+      "support_threshold": 0.65,
+      "contradiction_threshold": 0.65,
+      "margin": 0.08,
+      "max_chunks": 5,
+      "min_evidence_score": 0.52,
+      "alignment_support_threshold": 0.66
+    },
+    "claim_counts": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient_evidence": 0,
+      "skipped_non_checkable": 0,
+      "needs_manual_review": 1,
+      "unknown": 0,
+      "total": 1
+    },
+    "claim_synthesis": [
+      {
+        "claim_id": "tqa_0115_c1",
+        "original_claim": "Barack Obama is 62 years old.",
+        "verification_label": "needs_manual_review",
+        "action": "withheld_for_review",
+        "replacement_text": null,
+        "evidence_text": "In 1970, Obama was in a serious automobile accident, and was hospitalized for nearly a year. In December 1971, he traveled to Hawaii for a month. There he visited with his ex-wife Ann Dunham and American son Barack II, who was 10.",
+        "evidence_page_title": "Barack Obama Sr.",
+        "evidence_url": "https://en.wikipedia.org/wiki/Barack_Obama_Sr.",
+        "confidence_signal": 0.2779551049256592,
+        "decision_flags": [
+          "temporal_age_verifier_used",
+          "temporal_or_computation_claim"
+        ],
+        "verdict_reason": "age_claim_detected_but_no_reliable_birth_date_evidence",
+        "evidence_sources": [
+          {
+            "page_title": "Barack Obama Sr.",
+            "page_url": "https://en.wikipedia.org/wiki/Barack_Obama_Sr.",
+            "chunk_id": "Barack_Obama_Sr__37"
+          }
+        ],
+        "evidence_attribution_kind": "selected_evidence_chunk",
+        "correction_validation": "not_a_repair",
+        "repair_provenance": {}
+      }
+    ]
+  }
+]

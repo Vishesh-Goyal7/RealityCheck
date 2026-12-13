@@ -1,5 +1,6 @@
 
 import re
+import hashlib
 from typing import List, Dict, Any, Optional
 
 SENT_SPLIT_RE = re.compile(r'(?<=[.!?])\s+')
@@ -23,6 +24,8 @@ CHECKABLE_CUES = [
     r"\b\d{4}\b",
     r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b",
 ]
+GENERIC_CHECKABLE_CUES = [r'\b(is|are|was|were|did|does|do|has|have|had)\b',
+                         r'\d', r'\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b']
 
 def split_sentences(text: str) -> List[str]:
     text = (text or "").strip()
@@ -35,7 +38,9 @@ def is_subjective_or_nonfactual(sentence: str) -> bool:
     s = sentence.strip().lower()
     return any(re.search(p, s) for p in SUBJECTIVE_PATTERNS)
 
-def is_checkable(sentence: str) -> bool:
+def is_checkable(sentence: str, policy: str = 'legacy') -> bool:
+    if policy not in {'legacy','generic'}:
+        raise ValueError('Unknown checkability policy')
     s = sentence.strip()
     if not s:
         return False
@@ -43,7 +48,7 @@ def is_checkable(sentence: str) -> bool:
         return False
     if len(s.split()) <= 3:
         return True
-    return any(re.search(p, s) for p in CHECKABLE_CUES)
+    return any(re.search(p, s) for p in (CHECKABLE_CUES if policy == 'legacy' else GENERIC_CHECKABLE_CUES))
 
 def is_context_dependent(sentence: str) -> bool:
     s = sentence.strip().lower()
@@ -80,7 +85,7 @@ def importance_label(question: str, sentence: str, total_sentences: int, idx: in
         return "essential"
     return "supporting"
 
-def extract_claims_from_record(record: Dict[str, Any]) -> Dict[str, Any]:
+def extract_claims_from_record(record: Dict[str, Any], checkability_policy: str = 'legacy') -> Dict[str, Any]:
     response = (record.get("cleaned_response") or "").strip()
     sentences = split_sentences(response)
     claims = []
@@ -88,7 +93,7 @@ def extract_claims_from_record(record: Dict[str, Any]) -> Dict[str, Any]:
     non_checkable_count = 0
     for idx, sentence in enumerate(sentences):
         prev = sentences[idx-1] if idx > 0 else None
-        checkable = is_checkable(sentence)
+        checkable = is_checkable(sentence,policy=checkability_policy)
         if not checkable:
             importance = "non_essential"
             skip_reason = "subjective_or_nonfactual"
@@ -119,6 +124,19 @@ def extract_claims_from_record(record: Dict[str, Any]) -> Dict[str, Any]:
         "question": record.get("question"),
         "model_name": record.get("model_name"),
         "model_id": record.get("model_id"),
+        "category": record.get('category'),
+        "source_dataset": record.get('source_dataset'),
+        "response_quality_flags": record.get('response_quality_flags',[]),
+        "extraction_config": {'checkability_policy':checkability_policy,'unit':'sentence_not_atomic_fact'},
+        "generation_provenance": {
+            'raw_response_sha256':hashlib.sha256((record.get('raw_response') or response).encode()).hexdigest(),
+            'cleaned_response_sha256':hashlib.sha256(response.encode()).hexdigest(),
+            'requested_model_id':record.get('model_id'),
+            'model_revision':record.get('raw_api_response',{}).get('revision'),
+            'provider_model_version':record.get('raw_api_response',{}).get('model_version'),
+            'generation_usage':record.get('raw_api_response',{}).get('usage'),
+            'generation_latency_seconds':record.get('raw_api_response',{}).get('latency_seconds'),
+            'seed':record.get('raw_api_response',{}).get('seed')},
         "response_quality": record.get("response_quality"),
         "cleaned_response": response,
         "claims": claims,
@@ -126,5 +144,5 @@ def extract_claims_from_record(record: Dict[str, Any]) -> Dict[str, Any]:
         "non_checkable_claim_count": non_checkable_count
     }
 
-def extract_claims(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    return [extract_claims_from_record(r) for r in records]
+def extract_claims(records: List[Dict[str, Any]], checkability_policy: str = 'legacy') -> List[Dict[str, Any]]:
+    return [extract_claims_from_record(r,checkability_policy=checkability_policy) for r in records]

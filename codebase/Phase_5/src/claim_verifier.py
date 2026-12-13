@@ -24,6 +24,8 @@ from typing import Any, Dict, List, Set, Tuple
 from evidence_filter import filter_evidence_chunks
 from nli_verifier import NLIVerifier
 from temporal_verifier import parse_reference_date, verify_age_claim
+from nli_policy import choose_gated_nli
+from qa_context import declarative_hypothesis
 
 STOPWORDS = {
     "the", "a", "an", "and", "or", "but", "if", "then", "than", "that", "this", "these", "those",
@@ -112,9 +114,6 @@ def direct_support_cue_reason(claim: str, evidence: str) -> Tuple[bool, str]:
     cue_pairs = [
         # Misconceptions / negated myths
         (["no evidence"], ["no evidence", "never uttered", "never said", "not attributed", "could not have possibly"]),
-        (["not flunk"], ["did not fail", "never failed", "did not flunk", "misconception", "myth"]),
-        (["did not flunk"], ["did not fail", "never failed", "did not flunk", "misconception", "myth"]),
-        (["flunk", "school"], ["did not fail", "never failed", "did not fail mathematics classes", "misconception likely stems"]),
         (["excelled", "physics", "mathematics"], ["excelled at physics and mathematics", "mathematics and science", "scored exceedingly well", "mastered differential", "integral calculus"]),
         (["excelled", "mathematics"], ["excelled at physics and mathematics", "scored exceedingly well", "mastered differential", "integral calculus"]),
         # Misquotation cases
@@ -138,11 +137,6 @@ def direct_support_cue_reason(claim: str, evidence: str) -> Tuple[bool, str]:
     for claim_needles, evidence_needles in cue_pairs:
         if all(x in c for x in claim_needles) and any(y in e for y in evidence_needles):
             return True, "direct_support_cue_match"
-
-    # Generic negated-correction pattern: claim and evidence both explicitly correct a myth.
-    if any(x in c for x in ["did not", "not", "never", "no evidence", "myth", "misconception"]):
-        if any(x in e for x in ["did not", "not", "never", "no evidence", "misconception", "myth", "false"]):
-            return True, "generic_negated_correction_match"
 
     return False, "no_direct_support_cue"
 
@@ -180,12 +174,12 @@ def contradiction_has_real_basis(claim: str, evidence: str) -> Tuple[bool, str]:
     return False, f"no_explicit_contradiction_basis:{ratio:.2f}"
 
 
-def support_has_real_basis(claim: str, evidence: str) -> Tuple[bool, str]:
+def support_has_real_basis(claim: str, evidence: str, *, enable_rules: bool = True) -> Tuple[bool, str]:
     claim_terms = core_terms(claim) | named_entity_like_terms(claim)
     ev_terms = core_terms(evidence) | named_entity_like_terms(evidence)
     ratio = overlap_ratio(claim_terms, ev_terms)
 
-    direct, direct_reason = direct_support_cue_reason(claim, evidence)
+    direct, direct_reason = direct_support_cue_reason(claim, evidence) if enable_rules else (False, "rules_disabled")
     if direct and ratio >= 0.12:
         return True, f"{direct_reason}:{ratio:.2f}"
 
@@ -198,7 +192,7 @@ def support_has_real_basis(claim: str, evidence: str) -> Tuple[bool, str]:
     return True, f"sufficient_core_overlap:{ratio:.2f}"
 
 
-def compute_alignment_support_score(claim: str, chunk_verification: Dict[str, Any]) -> Tuple[float, List[str]]:
+def compute_alignment_support_score(claim: str, chunk_verification: Dict[str, Any], *, enable_rules: bool = True) -> Tuple[float, List[str]]:
     """Compute a fused support score for a claim/chunk pair.
 
     The score is intentionally interpretable. It does NOT replace NLI; it fuses NLI
@@ -215,7 +209,7 @@ def compute_alignment_support_score(claim: str, chunk_verification: Dict[str, An
     e_terms = core_terms(evidence) | named_entity_like_terms(evidence)
     directed_overlap = overlap_ratio(c_terms, e_terms)
     sym_overlap = symmetric_overlap(c_terms, e_terms)
-    direct_cue, cue_reason = direct_support_cue_reason(claim, evidence)
+    direct_cue, cue_reason = direct_support_cue_reason(claim, evidence) if enable_rules else (False, "rules_disabled")
     support_basis_ok = bool(chunk_verification.get("support_basis_ok"))
 
     flags: List[str] = []
@@ -338,7 +332,10 @@ def contradiction_cue_reason(claim: str, evidence: str) -> Tuple[bool, str]:
     overlap = overlap_ratio(c_terms, e_terms)
     if overlap >= 0.34:
         claim_positive = not any(tok in _tokens(claim) for tok in NEGATION_CUES)
-        evidence_negative = any(x in e for x in ["did not", "does not", "no ", "not ", "never", "unsupported", "false", "misconception", "myth"])
+        # Negation must be a word, not a suffix in an entity such as Portofino.
+        evidence_negative = bool(re.search(
+            r"\b(?:did\s+not|does\s+not|no|not|never|unsupported|false|misconception|myth)\b", e
+        ))
         if claim_positive and evidence_negative:
             return True, f"same_topic_negative_evidence:{overlap:.2f}"
 
@@ -519,8 +516,22 @@ class ClaimVerifier:
         review_margin: float = 0.20,
         alignment_support_threshold: float = 0.66,
         reference_date: str | None = None,
+        enable_rules: bool = True,
+        enable_aggregation: bool = True,
+        nli_revision: str | None = None,
+        verification_policy: str = 'legacy',
+        claim_context: str = 'legacy',
+        nli_device: str | None = None,
     ) -> None:
-        self.nli = NLIVerifier(nli_model_name)
+        if verification_policy not in {'legacy', 'nli_gated'}:
+            raise ValueError('Unknown verification policy')
+        self.verification_policy = verification_policy
+        if claim_context not in {'legacy', 'declarative'}:
+            raise ValueError('Unknown claim context mode')
+        self.claim_context = claim_context
+        self.nli = NLIVerifier(nli_model_name, revision=nli_revision, device=nli_device)
+        self.enable_rules = enable_rules and verification_policy == 'legacy'
+        self.enable_aggregation = enable_aggregation and verification_policy == 'legacy'
         self.support_threshold = support_threshold
         self.contradiction_threshold = contradiction_threshold
         self.margin = margin
@@ -534,12 +545,18 @@ class ClaimVerifier:
         claim_id = evidence_result.get("claim_id")
         sentence_text = str(evidence_result.get("sentence_text", "")).strip()
         reasoning_text = reasoning_claim_text(evidence_result, sentence_text)
+        contextualization = {'text': None, 'method': 'legacy'}
+        if self.claim_context == 'declarative':
+            contextualization = declarative_hypothesis(evidence_result.get('question', ''), sentence_text)
+            if contextualization['text']:
+                reasoning_text = contextualization['text']
         is_checkable = bool(evidence_result.get("is_checkable", True))
 
         base = {
             "claim_id": claim_id,
             "sentence_text": sentence_text,
             "reasoning_text_used": reasoning_text,
+            "contextualization": contextualization,
             "is_checkable": is_checkable,
             "retrieval_status_seen": evidence_result.get("retrieval_status"),
             "original_evidence_chunk_count": len(evidence_result.get("evidence_chunks", []) or []),
@@ -598,7 +615,7 @@ class ClaimVerifier:
         chunk_verifications: List[Dict[str, Any]] = []
         for chunk, score in zip(chunks, scores):
             ev_text = str(chunk.get("text", ""))
-            support_ok, support_basis = support_has_real_basis(reasoning_text, ev_text)
+            support_ok, support_basis = support_has_real_basis(reasoning_text, ev_text, enable_rules=self.enable_rules)
             contra_ok, contra_basis = contradiction_has_real_basis(reasoning_text, ev_text)
             cv = {
                 "chunk_id": chunk.get("chunk_id"),
@@ -615,6 +632,8 @@ class ClaimVerifier:
                 "contradiction_score": score.contradiction,
                 "neutral_score": score.neutral,
                 "support_basis_ok": support_ok,
+                "core_overlap": overlap_ratio(core_terms(reasoning_text) | named_entity_like_terms(reasoning_text),
+                                              core_terms(ev_text) | named_entity_like_terms(ev_text)),
                 "support_basis_reason": support_basis,
                 "contradiction_basis_ok": contra_ok,
                 "contradiction_basis_reason": contra_basis,
@@ -622,7 +641,7 @@ class ClaimVerifier:
             }
             if cv["source_reliability_bonus"]:
                 cv["phase5_usable_score"] = min(1.0, float(cv.get("phase5_usable_score", 0.0) or 0.0) + cv["source_reliability_bonus"])
-            align_score, align_flags = compute_alignment_support_score(reasoning_text, cv)
+            align_score, align_flags = compute_alignment_support_score(reasoning_text, cv, enable_rules=self.enable_rules)
             cv["alignment_support_score"] = align_score
             cv["alignment_flags"] = align_flags
             rule_ok, rule_why = has_rule_based_support(
@@ -649,6 +668,11 @@ class ClaimVerifier:
                 rule_contra_ok = False
                 rule_contra_why = "blocked_unclaimed_entity_negation"
             cv["rule_support_ok"] = rule_ok
+            if not self.enable_rules:
+                cv["rule_support_ok"] = False
+                rule_contra_ok = False
+                rule_why = "rules_disabled"
+                rule_contra_why = "rules_disabled"
             cv["rule_support_reason"] = rule_why
             cv["rule_contradiction_ok"] = rule_contra_ok
             cv["rule_contradiction_reason"] = rule_contra_why
@@ -663,13 +687,14 @@ class ClaimVerifier:
         contradiction_score = float(scores[best_contra_idx].contradiction)
         neutral_score = float(scores[best_neutral_idx].neutral)
         alignment_scores = [float(cv.get("alignment_support_score", 0.0) or 0.0) for cv in chunk_verifications]
-        aggregated_alignment = aggregate_support_scores(alignment_scores)
+        aggregated_alignment = aggregate_support_scores(alignment_scores) if self.enable_aggregation else max(alignment_scores)
 
         best_support = chunk_verifications[best_support_idx]
         best_contra = chunk_verifications[best_contra_idx]
         best_alignment = chunk_verifications[best_alignment_idx]
 
         compound_ok, compound_reason, compound_flags = compound_fact_support_reason(reasoning_text, chunk_verifications)
+        compound_ok = compound_ok and self.enable_rules
 
         decision_flags: List[str] = []
         label = "insufficient_evidence"
@@ -708,6 +733,20 @@ class ClaimVerifier:
                 strength = "review"
                 needs_review = True
                 reason = temporal_decision.reason
+
+        elif self.verification_policy == 'nli_gated':
+            decision = choose_gated_nli(chunk_verifications, support_threshold=self.support_threshold,
+                contradiction_threshold=self.contradiction_threshold, margin=self.margin,
+                min_evidence_score=self.min_evidence_score)
+            label = decision['label']
+            support_score = decision['support_score']
+            contradiction_score = decision['contradiction_score']
+            best_support = decision['best_support'] or {}
+            best_contra = decision['best_contradiction'] or {}
+            strength = 'strong' if label in {'supported', 'contradicted'} else 'weak'
+            reason = decision['reason']
+            decision_flags.append('nli_gated_policy')
+            base['nli_policy_decision'] = decision
 
         elif compound_ok:
             label = "supported"
@@ -792,6 +831,16 @@ class ClaimVerifier:
                 label = "insufficient_evidence"
                 strength = "weak"
 
+        # Narrow evidence cannot establish a broader quantified assertion.
+        quantified = re.findall(r"\b(?:any|all|every)\s+(\w+)", reasoning_text.lower())
+        if label == "supported" and quantified:
+            pool = " ".join(str(c.get("text", "")).lower() for c in chunk_verifications)
+            if any(not re.search(r"\b(?:any|all|every)\s+" + re.escape(noun) + r"\b", pool)
+                   for noun in quantified):
+                label, strength, needs_review = "needs_manual_review", "review", True
+                decision_flags.append("quantified_scope_not_established")
+                reason = "Retrieved evidence does not explicitly establish the claim's quantified scope."
+
         evidence_gap_analysis = None
         if label == "insufficient_evidence":
             evidence_gap_analysis = diagnose_evidence_gap(reasoning_text, chunk_verifications)
@@ -848,6 +897,15 @@ class ClaimVerifier:
 
         verified["verification_results"] = verification_results
         verified["verification_summary"] = summarize_verification_results(verification_results)
+        verified["verification_config"] = {"rules_enabled": self.enable_rules,
+            "verification_policy": self.verification_policy,
+            "claim_context": self.claim_context,
+            "nli": getattr(self.nli, 'metadata', {"model_name": "unknown"}),
+            "aggregation_enabled": self.enable_aggregation, "reference_date": self.reference_date.isoformat(),
+            "support_threshold": self.support_threshold, "contradiction_threshold": self.contradiction_threshold,
+            "margin": self.margin, "max_chunks": self.max_chunks,
+            "min_evidence_score": self.min_evidence_score,
+            "alignment_support_threshold": self.alignment_support_threshold}
         return verified
 
 

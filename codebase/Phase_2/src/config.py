@@ -37,7 +37,8 @@ class PathsConfig:
 
     @property
     def processed_dataset_path(self) -> Path:
-        return self.data_dir / 'truthfulqa_processed.json'
+        canonical = self.root_dir.parent / 'Database' / 'truthfulqa_processed' / 'truthfulqa_processed.json'
+        return canonical if canonical.exists() else self.data_dir / 'truthfulqa_processed.json'
 
 
 def _require_env(name: str) -> str:

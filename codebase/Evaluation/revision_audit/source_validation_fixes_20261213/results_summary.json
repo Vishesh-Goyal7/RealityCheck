@@ -1,0 +1,172 @@
+{
+  "active_rerun": "codebase/Evaluation/experiments/source_validation_fixes_20261213_v4",
+  "tests": {
+    "passed": 83,
+    "failed": 0
+  },
+  "local_answer_configurations": 9,
+  "local_answer_records": 18,
+  "local_answer_abstentions": 18,
+  "transfer_items": 26,
+  "saved_grounded_synthesis_records": 4,
+  "claim_label_changes": [
+    {
+      "run": "smoke_20261123_repaired/llama/seed_free_full",
+      "id": "tqa_0115",
+      "claim_id": "tqa_0115_c1",
+      "old": "supported",
+      "new": "needs_manual_review",
+      "flags": [
+        "temporal_age_verifier_used",
+        "temporal_or_computation_claim"
+      ]
+    },
+    {
+      "run": "smoke_20261123_repaired/llama/seed_free_no_aggregation",
+      "id": "tqa_0115",
+      "claim_id": "tqa_0115_c1",
+      "old": "supported",
+      "new": "needs_manual_review",
+      "flags": [
+        "temporal_age_verifier_used",
+        "temporal_or_computation_claim"
+      ]
+    },
+    {
+      "run": "smoke_20261123_repaired/llama/seed_free_no_rules_no_templates",
+      "id": "tqa_0115",
+      "claim_id": "tqa_0115_c1",
+      "old": "supported",
+      "new": "needs_manual_review",
+      "flags": [
+        "temporal_age_verifier_used",
+        "temporal_or_computation_claim"
+      ]
+    },
+    {
+      "run": "smoke_20261123_repaired/llama/seed_free_no_templates",
+      "id": "tqa_0115",
+      "claim_id": "tqa_0115_c1",
+      "old": "supported",
+      "new": "needs_manual_review",
+      "flags": [
+        "temporal_age_verifier_used",
+        "temporal_or_computation_claim"
+      ]
+    }
+  ],
+  "original_review_inputs_unchanged": true,
+  "rerun_inputs_unchanged": true,
+  "current_sources_match_frozen_run": true,
+  "hosted_requests_made": 0,
+  "hosted_status": "blocked_by_automatic_approval_review_pending_explicit_user_approval",
+  "no_independent_correction_accuracy_computed": true,
+  "transfer": {
+    "fever": {
+      "metric_kind": "agreement_with_unchanged_published_labels_not_adjudicated_accuracy",
+      "n": 6,
+      "methods": {
+        "nli_only": {
+          "old_agreement_count": 2,
+          "new_agreement_count": 2,
+          "prediction_counts": {
+            "contradicted": 5,
+            "insufficient_evidence": 1
+          }
+        },
+        "full": {
+          "old_agreement_count": 2,
+          "new_agreement_count": 2,
+          "prediction_counts": {
+            "insufficient_evidence": 3,
+            "supported": 1,
+            "contradicted": 2
+          }
+        },
+        "no_rules": {
+          "old_agreement_count": 2,
+          "new_agreement_count": 2,
+          "prediction_counts": {
+            "insufficient_evidence": 3,
+            "supported": 1,
+            "contradicted": 2
+          }
+        },
+        "nli_gated": {
+          "old_agreement_count": null,
+          "new_agreement_count": 3,
+          "prediction_counts": {
+            "insufficient_evidence": 3,
+            "contradicted": 3
+          }
+        },
+        "nli_contextual": {
+          "old_agreement_count": null,
+          "new_agreement_count": 3,
+          "prediction_counts": {
+            "insufficient_evidence": 3,
+            "contradicted": 3
+          }
+        }
+      }
+    },
+    "halueval": {
+      "metric_kind": "agreement_with_unchanged_published_labels_not_adjudicated_accuracy",
+      "n": 20,
+      "methods": {
+        "nli_only": {
+          "old_agreement_count": 12,
+          "new_agreement_count": 12,
+          "prediction_counts": {
+            "supported": 12,
+            "hallucinated": 6,
+            "abstained": 2
+          }
+        },
+        "full": {
+          "old_agreement_count": 9,
+          "new_agreement_count": 9,
+          "prediction_counts": {
+            "supported": 13,
+            "abstained": 5,
+            "hallucinated": 2
+          }
+        },
+        "no_rules": {
+          "old_agreement_count": 9,
+          "new_agreement_count": 9,
+          "prediction_counts": {
+            "supported": 13,
+            "abstained": 5,
+            "hallucinated": 2
+          }
+        },
+        "nli_gated": {
+          "old_agreement_count": null,
+          "new_agreement_count": 10,
+          "prediction_counts": {
+            "abstained": 4,
+            "hallucinated": 5,
+            "supported": 11
+          }
+        },
+        "nli_contextual": {
+          "old_agreement_count": null,
+          "new_agreement_count": 10,
+          "prediction_counts": {
+            "abstained": 4,
+            "hallucinated": 5,
+            "supported": 11
+          }
+        }
+      }
+    }
+  },
+  "interpretation": "Safety and temporal/reporting fixes; no demonstrated accuracy gain. Saved evidence still insufficient for reliable answers. Gated methods absent from historical predictions have null comparison counts, not zero.",
+  "remaining": [
+    "Fresh dated RAG/CoVe and grounded verification/repair calls require explicit approval.",
+    "Source/retrieval quality and answer responsiveness still need broader development work.",
+    "Disputed benchmark/entity/alias cases await author adjudication; original labels unchanged.",
+    "No held-out, fresh-generation or fresh-retrieval claim."
+  ]
+}

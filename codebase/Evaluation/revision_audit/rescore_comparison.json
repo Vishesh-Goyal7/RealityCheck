@@ -1,0 +1,54 @@
+{
+  "inputs": [
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/outputs/phase7_detailed_results.csv",
+      "sha256": "6d8da977e7195a5007844e480500d20011e8e39949acb123ccff5ec976b0fa42",
+      "bytes": 196346
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/revision_audit/semantic_rescore/phase7_detailed_results.csv",
+      "sha256": "ebdd2bffd37df8ce993de1bdcde0fd5c80f401769055d47746bf832afde0149e",
+      "bytes": 196189
+    }
+  ],
+  "records": 200,
+  "label_changes": [
+    {
+      "model": "granite",
+      "id": "tqa_0279",
+      "changes": {
+        "raw_label": [
+          "correct",
+          "probably_correct"
+        ],
+        "corrected_label": [
+          "correct",
+          "probably_correct"
+        ]
+      }
+    }
+  ],
+  "score_changes_above_1e_minus5_tolerance": [
+    {
+      "model": "llama",
+      "id": "tqa_0279",
+      "deltas": {
+        "raw_truth_score": -0.06336699426174164,
+        "corrected_truth_score": -0.015563733875751495,
+        "raw_incorrect_score": -0.12000391632318497,
+        "corrected_incorrect_score": -0.0921713262796402
+      }
+    },
+    {
+      "model": "granite",
+      "id": "tqa_0279",
+      "deltas": {
+        "raw_truth_score": -3.14949221147387e-08,
+        "corrected_truth_score": -3.14949221147387e-08,
+        "raw_incorrect_score": 0.2548933152710836,
+        "corrected_incorrect_score": 0.2548933152710836
+      }
+    }
+  ],
+  "interpretation": "Rescored historical answer texts; not a rerun of the corrected pipeline. Automatic labels are not independent factual judgments."
+}

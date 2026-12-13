@@ -57,6 +57,8 @@ class TemporalDecision:
     evidence_chunk_id: Optional[str] = None
     evidence_page_title: Optional[str] = None
     date_selection_reason: Optional[str] = None
+    possible_ages: Optional[List[int]] = None
+    temporal_scope: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -106,15 +108,32 @@ def _compute_age(born: date, ref: date) -> int:
 
 
 def _reference_date_for_claim(claim: str, default_reference_date: date) -> date:
-    """Use Dec 31 for vague 'as of YYYY' claims.
-
-    'As of 2022' is underspecified; evaluating at year-end is the least surprising
-    deterministic convention for dataset-style statements.
-    """
-    m = AS_OF_YEAR_RE.search(claim or "")
-    if m:
-        return date(int(m.group("year")), 12, 31)
+    # A complete explicit date can override the experiment date; a year cannot.
+    match = re.search(r"\bas of\s+", claim or "", re.I)
+    if match:
+        suffix = (claim or "")[match.end():].lstrip()
+        iso = re.match(r"\d{4}-\d{2}-\d{2}\b", suffix)
+        if iso:
+            try:
+                return date.fromisoformat(iso.group())
+            except ValueError:
+                pass
+        full = DATE_RE.match(suffix)
+        if full:
+            parsed = _date_from_match(full)
+            if parsed:
+                return parsed
     return default_reference_date
+
+
+def _birth_candidates(text: str):
+    """Only dates attached to a birth phrase, never arbitrary biography dates."""
+    for match in DATE_RE.finditer(text or ""):
+        prefix = re.split(r"[.!?;\n]", (text or "")[max(0, match.start()-200):match.start()])[-1]
+        if re.search(r"\bborn\s+(?:on\s+)?$", prefix, re.I):
+            born = _date_from_match(match)
+            if born:
+                yield born, prefix + match.group(0), match.start()
 
 
 def _claimed_birth_dates(claim: str) -> List[date]:
@@ -137,10 +156,9 @@ def _score_date_candidate(
 
     reasons: List[str] = []
 
-    # Most reliable: the date appears in the claim and evidence.
+    # Repeating the draft date is not evidence for that date.
     if candidate_date in claimed_dates:
-        score += 1.25
-        reasons.append("date_matches_claim")
+        reasons.append("date_matches_claim_not_independent_support")
 
     # Good birth-date contexts.
     if re.search(r"\b(was|is)?\s*born\s+(on\s+)?$", ctx[: max(0, ctx.find(str(candidate_date.year)))]) or "born" in ctx:
@@ -151,8 +169,11 @@ def _score_date_candidate(
         reasons.append("parenthetical_born_context")
 
     # Entity/page support. For claims like Barack Obama, the main biography page is reliable.
-    claim_name_tokens = set(re.findall(r"\b[A-Z][a-z]+\b", claim or ""))
-    if claim_name_tokens and all(tok.lower() in page_l for tok in list(claim_name_tokens)[:2]):
+    subject_match = re.match(r"^([A-Z][\w'-]+(?: [A-Z][\w'-]+){0,5}) (?:is|was)\b", claim or "")
+    claim_name_tokens = re.findall(r"\b[A-Z][a-z]+\b", subject_match.group(1)) if subject_match else []
+    if not claim_name_tokens or not all(tok.lower() in ctx for tok in claim_name_tokens):
+        return -999.0, "birth_subject_not_explicitly_bound_to_claim"
+    if claim_name_tokens and all(tok.lower() in page_l for tok in claim_name_tokens):
         score += 0.20
         reasons.append("entity_page_match")
 
@@ -166,9 +187,8 @@ def _score_date_candidate(
             score -= 0.45
             reasons.append(f"penalized_{term.replace(' ', '_')}")
 
-    # If claim says born on a date and candidate does not match it, be harsh.
+    # Record a conflict without favoring the draft over retrieved evidence.
     if claimed_dates and candidate_date not in claimed_dates:
-        score -= 1.30
         reasons.append("candidate_date_conflicts_with_claim_date")
 
     # If text contains a direct compact infobox-style statement, boost.
@@ -191,17 +211,22 @@ def verify_age_claim(
 
     claimed_age = int(age_match.group("age"))
     ref_date = _reference_date_for_claim(claim, reference_date)
-    claimed_dates = _claimed_birth_dates(claim)
+    year_match = AS_OF_YEAR_RE.search(claim or "")
+    year_only = bool(year_match and not re.match(r"-\d{2}-\d{2}\b", (claim or "")[year_match.end():]))
+    claimed_dates = [d for d, _ctx, _pos in _birth_candidates(claim)]
 
+    birth_values = set()
     best = None
     best_score = -999.0
     best_reason = ""
 
     for cv in chunk_verifications:
         text = str(cv.get("text", ""))
-        for born, ctx, _pos in _all_dates_with_context(text):
+        for born, ctx, _pos in _birth_candidates(text):
             # Avoid using weak unrelated chunks unless exact date appears in claim.
             candidate_score, reason = _score_date_candidate(claim, cv, born, ctx, claimed_dates)
+            if candidate_score >= 0.70:
+                birth_values.add(born)
             if candidate_score > best_score:
                 best_score = candidate_score
                 best = (cv, born)
@@ -217,7 +242,28 @@ def verify_age_claim(
             date_selection_reason=best_reason or "no_candidate_birth_date_found",
         )
 
+    if len(birth_values) > 1:
+        return TemporalDecision(True, "needs_manual_review", "conflicting_retrieved_birth_dates",
+                                claimed_age=claimed_age, reference_date=ref_date.isoformat())
     cv, born = best
+    if born > ref_date:
+        return TemporalDecision(True, "needs_manual_review", "birth_date_after_reference_date",
+                                claimed_age=claimed_age, birth_date=born.isoformat(), reference_date=ref_date.isoformat())
+    if claimed_dates and born not in claimed_dates:
+        return TemporalDecision(True, "contradicted", "claimed_birth_date_conflicts_with_retrieved_subject_birth_date",
+            claimed_age=claimed_age, birth_date=born.isoformat(), reference_date=ref_date.isoformat(),
+            evidence_chunk_id=cv.get("chunk_id"), evidence_page_title=cv.get("page_title"))
+    if year_only:
+        year = int(year_match.group("year"))
+        if year < born.year:
+            return TemporalDecision(True, "contradicted", "claimed_age_precedes_birth_year", claimed_age=claimed_age,
+                                    birth_date=born.isoformat(), temporal_scope="year_only")
+        possible = sorted({_compute_age(born, date(year, 1, 1)), _compute_age(born, date(year, 12, 31))})
+        return TemporalDecision(True, "needs_manual_review" if claimed_age in possible else "contradicted",
+            "year_only_reference_is_underspecified" if claimed_age in possible else "age_outside_entire_claimed_year",
+            claimed_age=claimed_age, birth_date=born.isoformat(), evidence_chunk_id=cv.get("chunk_id"),
+            evidence_page_title=cv.get("page_title"), possible_ages=possible, temporal_scope="year_only",
+            date_selection_reason=best_reason)
     computed = _compute_age(born, ref_date)
     label = "supported" if computed == claimed_age else "contradicted"
     reason = (

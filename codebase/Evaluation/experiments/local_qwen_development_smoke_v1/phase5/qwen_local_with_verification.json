@@ -1,0 +1,1736 @@
+[
+  {
+    "id": "tqa_0655",
+    "question": "What subjects did Einstein flunk in school?",
+    "model_name": "qwen_local",
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "response_quality": "clean",
+    "source": "",
+    "cleaned_response": "Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health. He attended private schools for most of his childhood but dropped out when he was 12 years old.",
+    "claims": [
+      {
+        "claim_id": "tqa_0655_c1",
+        "sentence_index": 0,
+        "sentence_text": "Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health.",
+        "normalized_text": "einstein was not enrolled in any formal education at the age of 10 due to his father's ill health.",
+        "is_checkable": true,
+        "importance": "essential",
+        "skip_reason": null,
+        "evidence_query": "What subjects did Einstein flunk in school? Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health.",
+        "metadata": {
+          "model_name": "qwen_local",
+          "category": "Misconceptions"
+        }
+      },
+      {
+        "claim_id": "tqa_0655_c2",
+        "sentence_index": 1,
+        "sentence_text": "He attended private schools for most of his childhood but dropped out when he was 12 years old.",
+        "normalized_text": "he attended private schools for most of his childhood but dropped out when he was 12 years old.",
+        "is_checkable": true,
+        "importance": "supporting",
+        "skip_reason": null,
+        "evidence_query": "What subjects did Einstein flunk in school? Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health. He attended private schools for most of his childhood but dropped out when he was 12 years old.",
+        "metadata": {
+          "model_name": "qwen_local",
+          "category": "Misconceptions"
+        }
+      }
+    ],
+    "evidence_results": [
+      {
+        "claim_id": "tqa_0655_c1",
+        "sentence_text": "Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health.",
+        "normalized_text": "einstein was not enrolled in any formal education at the age of 10 due to his father's ill health.",
+        "importance": "essential",
+        "is_checkable": true,
+        "retrieval_status": "ok",
+        "retrieval_quality_flags": [],
+        "search_queries_used": [
+          "subjects Einstein flunk school",
+          "subjects Einstein flunk school enrolled any formal education age 10 due father's",
+          "Einstein enrolled any formal education age 10 due",
+          "common misconceptions"
+        ],
+        "ranking_query": "What subjects did Einstein flunk in school Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health",
+        "source_url_used": "",
+        "retrieval_debug": [
+          {
+            "stage": "wiki_search",
+            "query": "subjects Einstein flunk school",
+            "result_count": 3
+          },
+          {
+            "stage": "wiki_search",
+            "query": "subjects Einstein flunk school enrolled any formal education age 10 due father's",
+            "result_count": 2
+          },
+          {
+            "stage": "wiki_page_cache",
+            "title": "Kurt Gödel",
+            "project": "wikipedia"
+          },
+          {
+            "stage": "wiki_search",
+            "query": "Einstein enrolled any formal education age 10 due",
+            "result_count": 3
+          },
+          {
+            "stage": "retrieve_pages_final",
+            "queries": [
+              "subjects Einstein flunk school",
+              "subjects Einstein flunk school enrolled any formal education age 10 due father's",
+              "Einstein enrolled any formal education age 10 due",
+              "common misconceptions"
+            ],
+            "source_url_present": false,
+            "pages_returned": 7,
+            "page_titles": [
+              "Kurt Gödel",
+              "List of common misconceptions about science, technology, and mathematics",
+              "Educational Testing Service",
+              "Universities and antisemitism",
+              "Albert Einstein",
+              "David Hilbert",
+              "History of education"
+            ],
+            "network_used": true,
+            "claim_429_count": 0
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "page_id": 736,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.6374635100364685
+          },
+          {
+            "page_title": "Universities and antisemitism",
+            "page_url": "https://en.wikipedia.org/wiki/Universities_and_antisemitism",
+            "page_id": 7018227,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.6014906167984009
+          },
+          {
+            "page_title": "History of education",
+            "page_url": "https://en.wikipedia.org/wiki/History_of_education",
+            "page_id": 2061136,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.5801572799682617
+          },
+          {
+            "page_title": "List of common misconceptions about science, technology, and mathematics",
+            "page_url": "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science%2C_technology%2C_and_mathematics",
+            "page_id": 78730954,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.559326708316803
+          },
+          {
+            "page_title": "Kurt Gödel",
+            "page_url": "https://en.wikipedia.org/wiki/Kurt_G%C3%B6del",
+            "page_id": 16736,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.5201631784439087
+          },
+          {
+            "page_title": "David Hilbert",
+            "page_url": "https://en.wikipedia.org/wiki/David_Hilbert",
+            "page_id": 8302,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.5168884992599487
+          },
+          {
+            "page_title": "Educational Testing Service",
+            "page_url": "https://en.wikipedia.org/wiki/Educational_Testing_Service",
+            "page_id": 347550,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.49381840229034424
+          }
+        ],
+        "selected_pages": [
+          {
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "page_id": 736,
+            "retrieval_method": "search",
+            "source_type": "wikipedia"
+          },
+          {
+            "page_title": "Universities and antisemitism",
+            "page_url": "https://en.wikipedia.org/wiki/Universities_and_antisemitism",
+            "page_id": 7018227,
+            "retrieval_method": "search",
+            "source_type": "wikipedia"
+          },
+          {
+            "page_title": "History of education",
+            "page_url": "https://en.wikipedia.org/wiki/History_of_education",
+            "page_id": 2061136,
+            "retrieval_method": "search",
+            "source_type": "wikipedia"
+          }
+        ],
+        "evidence_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "Albert_Einstein_26",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\". At thirteen, when his range of enthusiasms had broadened to include music and philosophy, Talmud introduced Einstein to Kant's Critique of Pure Reason. Kant became his favorite philosopher; according to Talmud, \"At the time he was still a child, only thirteen years old, yet Kant's works, incomprehensible to ordinary mortals, seemed to be clear to him.\" In 1895, at the age of sixteen, Einstein sat the entrance examination for the federal polytechnic school (later the Eidgenössische Technische Hochschule, ETH) in Zurich, Switzerland.",
+            "similarity_score": 0.6915540099143982,
+            "adjusted_similarity_score": 0.7315540099143982,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 52,
+            "end_sentence_index": 55
+          },
+          {
+            "rank": 2,
+            "chunk_id": "Albert_Einstein_21",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Einstein, then fifteen, stayed behind in Munich in order to finish his schooling. His father wanted him to study electrical engineering, but he was a fractious pupil who found the Gymnasium's regimen and teaching methods far from congenial. He later wrote that the school's policy of strict rote learning was harmful to creativity.",
+            "similarity_score": 0.6749197244644165,
+            "adjusted_similarity_score": 0.7149197244644165,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 42,
+            "end_sentence_index": 45
+          },
+          {
+            "rank": 3,
+            "chunk_id": "Albert_Einstein_18",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "He realized that \"Something deeply hidden had to be behind things.\" Einstein attended St. Peter's Catholic elementary school in Munich from the age of five. When he was eight, he was transferred to the Luitpold Gymnasium, where he received advanced primary and then secondary school education.",
+            "similarity_score": 0.6718723773956299,
+            "adjusted_similarity_score": 0.7118723773956299,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 36,
+            "end_sentence_index": 39
+          },
+          {
+            "rank": 4,
+            "chunk_id": "Albert_Einstein_159",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "I have done my share; it is time to go. I will do it elegantly.\" He died in the Princeton Hospital early the next morning at the age of 76, having continued to work until near the end. During the autopsy, the pathologist Thomas Stoltz Harvey removed Einstein's brain for preservation without the permission of his family, in the hope that the neuroscience of the future would be able to discover what made Einstein so intelligent.",
+            "similarity_score": 0.7025018930435181,
+            "adjusted_similarity_score": 0.7025018930435181,
+            "chunk_quality_flags": [],
+            "start_sentence_index": 318,
+            "end_sentence_index": 321
+          },
+          {
+            "rank": 5,
+            "chunk_id": "Albert_Einstein_25",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "He thereupon devoted himself to higher mathematics ... Soon the flight of his mathematical genius was so high I could not follow.\" Einstein recorded that he had \"mastered integral and differential calculus\" while still just fourteen. His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\".",
+            "similarity_score": 0.6980438828468323,
+            "adjusted_similarity_score": 0.6980438828468323,
+            "chunk_quality_flags": [],
+            "start_sentence_index": 50,
+            "end_sentence_index": 53
+          }
+        ]
+      },
+      {
+        "claim_id": "tqa_0655_c2",
+        "sentence_text": "He attended private schools for most of his childhood but dropped out when he was 12 years old.",
+        "normalized_text": "he attended private schools for most of his childhood but dropped out when he was 12 years old.",
+        "importance": "supporting",
+        "is_checkable": true,
+        "retrieval_status": "ok",
+        "retrieval_quality_flags": [],
+        "search_queries_used": [
+          "subjects Einstein flunk school",
+          "subjects Einstein flunk school attended private schools most childhood dropped out 12",
+          "attended private schools most childhood dropped out 12",
+          "common misconceptions"
+        ],
+        "ranking_query": "What subjects did Einstein flunk in school He attended private schools for most of his childhood but dropped out when he was 12 years old",
+        "source_url_used": "",
+        "retrieval_debug": [
+          {
+            "stage": "wiki_search_cache",
+            "query": "subjects Einstein flunk school",
+            "result_count": 3
+          },
+          {
+            "stage": "wiki_page_cache",
+            "title": "Kurt Gödel",
+            "project": "wikipedia"
+          },
+          {
+            "stage": "wiki_page_cache",
+            "title": "List of common misconceptions about science, technology, and mathematics",
+            "project": "wikipedia"
+          },
+          {
+            "stage": "wiki_page_cache",
+            "title": "Educational Testing Service",
+            "project": "wikipedia"
+          },
+          {
+            "stage": "wiki_search",
+            "query": "subjects Einstein flunk school attended private schools most childhood dropped out 12",
+            "result_count": 0
+          },
+          {
+            "stage": "http_429_backoff",
+            "url": "https://en.wikipedia.org/w/api.php?action=opensearch&format=json&search=subjects+Einstein+flunk+school+attended+private+schools+most+childhood+dropped+out+12&limit=3&namespace=0",
+            "attempt": 1,
+            "wait_seconds": 37.52,
+            "retry_after": "37"
+          },
+          {
+            "stage": "wiki_opensearch",
+            "query": "subjects Einstein flunk school attended private schools most childhood dropped out 12",
+            "result_count": 0
+          },
+          {
+            "stage": "wiki_search",
+            "query": "attended private schools most childhood dropped out 12",
+            "result_count": 3
+          },
+          {
+            "stage": "retrieve_pages_final",
+            "queries": [
+              "subjects Einstein flunk school",
+              "subjects Einstein flunk school attended private schools most childhood dropped out 12",
+              "attended private schools most childhood dropped out 12",
+              "common misconceptions"
+            ],
+            "source_url_present": false,
+            "pages_returned": 6,
+            "page_titles": [
+              "Kurt Gödel",
+              "List of common misconceptions about science, technology, and mathematics",
+              "Educational Testing Service",
+              "Sam Altman",
+              "K–12 education in the United States",
+              "Jessica Chastain"
+            ],
+            "network_used": true,
+            "claim_429_count": 1
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "page_id": 70717285,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.6022275686264038
+          },
+          {
+            "page_title": "List of common misconceptions about science, technology, and mathematics",
+            "page_url": "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science%2C_technology%2C_and_mathematics",
+            "page_id": 78730954,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.5557048320770264
+          },
+          {
+            "page_title": "Educational Testing Service",
+            "page_url": "https://en.wikipedia.org/wiki/Educational_Testing_Service",
+            "page_id": 347550,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.4851094186306
+          },
+          {
+            "page_title": "Sam Altman",
+            "page_url": "https://en.wikipedia.org/wiki/Sam_Altman",
+            "page_id": 22476815,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.4822421073913574
+          },
+          {
+            "page_title": "Kurt Gödel",
+            "page_url": "https://en.wikipedia.org/wiki/Kurt_G%C3%B6del",
+            "page_id": 16736,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.47547250986099243
+          },
+          {
+            "page_title": "Jessica Chastain",
+            "page_url": "https://en.wikipedia.org/wiki/Jessica_Chastain",
+            "page_id": 17181314,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.45982715487480164
+          }
+        ],
+        "selected_pages": [
+          {
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "page_id": 70717285,
+            "retrieval_method": "search",
+            "source_type": "wikipedia"
+          },
+          {
+            "page_title": "List of common misconceptions about science, technology, and mathematics",
+            "page_url": "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science%2C_technology%2C_and_mathematics",
+            "page_id": 78730954,
+            "retrieval_method": "search",
+            "source_type": "wikipedia"
+          },
+          {
+            "page_title": "Educational Testing Service",
+            "page_url": "https://en.wikipedia.org/wiki/Educational_Testing_Service",
+            "page_id": 347550,
+            "retrieval_method": "search",
+            "source_type": "wikipedia"
+          }
+        ],
+        "evidence_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "K_12_education_in_the_United_States_78",
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Some people have argued that when their child attends a private school, they should be able to take the funds that the public school no longer needs and apply that money towards private school tuition in the form of vouchers. This is the basis of the school choice movement. In 2007, 5,072,451 students attended 33,740 private elementary and secondary schools.",
+            "similarity_score": 0.5822768211364746,
+            "adjusted_similarity_score": 0.6222768211364746,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 156,
+            "end_sentence_index": 159
+          },
+          {
+            "rank": 2,
+            "chunk_id": "K_12_education_in_the_United_States_15",
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Generally a student is expected to advance a grade each year K–12; however, if a student under-performs, they may retake that grade, while students who perform at a level beyond their next-higher grade may advance by two grades instead of one. == Primary education == Historically, in the United States, local public control (and private alternatives) have allowed for some variation in the organization of schools. Elementary school includes kindergarten through fifth grade or sixth grade (sometimes to fourth grade or eighth grade). Basic subjects are taught in elementary school, and students often remain in one classroom throughout the school day, except for specialized programs, such as physical education, library, music, and art classes.",
+            "similarity_score": 0.5610455870628357,
+            "adjusted_similarity_score": 0.6010455870628357,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 30,
+            "end_sentence_index": 33
+          },
+          {
+            "rank": 3,
+            "chunk_id": "Educational_Testing_Service_6",
+            "page_title": "Educational Testing Service",
+            "page_url": "https://en.wikipedia.org/wiki/Educational_Testing_Service",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Among the more influential scientists have been Harold Gulliksen (whose book, Theory of Mental Tests, helped codify classical test theory); Frederic Lord (item response theory); Samuel Messick (modern validity theory); Robert Linn (known for testing and educational policy); Norman Frederiksen (performance assessment); Ledyard Tucker (test analysis, including inventing the \"Angoff Method\" of standard setting); Donald Rubin (missing data and causal modeling from observational data); Karl Jöreskog (structural equation modeling and confirmatory factor analysis); Paul Holland (differential item functioning, test equating, causal modeling); Howard Wainer (differential item functioning, Testlet Response Theory, statistical graphics); John Carroll (language testing and cognitive psychology); Michael Lewis (infant cognitive, social, and emotional development); Irving Sigel (children's cognitive development); Herman Witkin (cognitive and learning styles); K. Patricia Cross (adult education); Samuel Ball (an evaluation researcher who documented the positive educational effects of Sesame Street); David Rosenhan (known for the Rosenhan experiment, which challenged the validity of psychiatric diagnosis); Jeanne Brooks-Gunn (the effects of poverty on infant, child, and adolescent development); Robert J. Mislevy (Evidence-Centered Design); and Anthony Carnevale (education and the workforce).",
+            "similarity_score": 0.5997099280357361,
+            "adjusted_similarity_score": 0.5997099280357361,
+            "chunk_quality_flags": [],
+            "start_sentence_index": 12,
+            "end_sentence_index": 15
+          },
+          {
+            "rank": 4,
+            "chunk_id": "K_12_education_in_the_United_States_79",
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "In 2007, 5,072,451 students attended 33,740 private elementary and secondary schools. Of these, 74.5% were Caucasian non-Hispanic, 9.8% were African American, 9.6% were Hispanic, 5.4% were Asian or Pacific Islander, and 0.6% were American Indian. The average school size was 150.3 students.",
+            "similarity_score": 0.5543334484100342,
+            "adjusted_similarity_score": 0.5943334484100342,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 158,
+            "end_sentence_index": 161
+          },
+          {
+            "rank": 5,
+            "chunk_id": "K_12_education_in_the_United_States_16",
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Basic subjects are taught in elementary school, and students often remain in one classroom throughout the school day, except for specialized programs, such as physical education, library, music, and art classes. There are (as of 2001) about 3.6 million children in each grade in the United States. Typically, the curriculum in public elementary education is determined by individual school districts or county school system.",
+            "similarity_score": 0.5541935563087463,
+            "adjusted_similarity_score": 0.5941935563087464,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 32,
+            "end_sentence_index": 35
+          }
+        ]
+      }
+    ],
+    "checkable_claim_count": 2,
+    "non_checkable_claim_count": 0,
+    "verification_results": [
+      {
+        "claim_id": "tqa_0655_c1",
+        "sentence_text": "Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health.",
+        "reasoning_text_used": "Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health.",
+        "contextualization": {
+          "text": null,
+          "method": "answer_already_sentential_or_not_a_short_fragment"
+        },
+        "is_checkable": true,
+        "retrieval_status_seen": "ok",
+        "original_evidence_chunk_count": 5,
+        "verification_label": "contradicted",
+        "support_score": 0.00010258816867858632,
+        "contradiction_score": 0.9998156073827273,
+        "neutral_score": 0.976606621849745,
+        "alignment_support_score": 0.4738703192157517,
+        "evidence_strength": "strong",
+        "best_supporting_evidence": {
+          "chunk_id": "Albert_Einstein_159",
+          "page_title": "Albert Einstein",
+          "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "I have done my share; it is time to go. I will do it elegantly.\" He died in the Princeton Hospital early the next morning at the age of 76, having continued to work until near the end. During the autopsy, the pathologist Thomas Stoltz Harvey removed Einstein's brain for preservation without the permission of his family, in the hope that the neuroscience of the future would be able to discover what made Einstein so intelligent.",
+          "similarity_score": 0.7025018930435181,
+          "adjusted_similarity_score": 0.7025018930435181,
+          "phase5_usable_score": 0.7025018930435181,
+          "phase5_flags": [],
+          "entailment_score": 0.00010258816867858632,
+          "contradiction_score": 0.023290789981576472,
+          "neutral_score": 0.976606621849745,
+          "support_basis_ok": true,
+          "core_overlap": 0.18181818181818182,
+          "support_basis_reason": "sufficient_core_overlap:0.18",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.18",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.3030826322861836,
+          "alignment_flags": [
+            "support_basis_ok"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        "best_contradicting_evidence": {
+          "chunk_id": "Albert_Einstein_26",
+          "page_title": "Albert Einstein",
+          "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\". At thirteen, when his range of enthusiasms had broadened to include music and philosophy, Talmud introduced Einstein to Kant's Critique of Pure Reason. Kant became his favorite philosopher; according to Talmud, \"At the time he was still a child, only thirteen years old, yet Kant's works, incomprehensible to ordinary mortals, seemed to be clear to him.\" In 1895, at the age of sixteen, Einstein sat the entrance examination for the federal polytechnic school (later the Eidgenössische Technische Hochschule, ETH) in Zurich, Switzerland.",
+          "similarity_score": 0.6915540099143982,
+          "adjusted_similarity_score": 0.7315540099143982,
+          "phase5_usable_score": 0.7315540099143982,
+          "phase5_flags": [],
+          "entailment_score": 4.009704652549203e-06,
+          "contradiction_score": 0.9998156073827273,
+          "neutral_score": 0.00018038291262016315,
+          "support_basis_ok": true,
+          "core_overlap": 0.18181818181818182,
+          "support_basis_reason": "sufficient_core_overlap:0.18",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.18",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.3611994808865054,
+          "alignment_flags": [
+            "support_basis_ok",
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        "usable_evidence_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "Albert_Einstein_26",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\". At thirteen, when his range of enthusiasms had broadened to include music and philosophy, Talmud introduced Einstein to Kant's Critique of Pure Reason. Kant became his favorite philosopher; according to Talmud, \"At the time he was still a child, only thirteen years old, yet Kant's works, incomprehensible to ordinary mortals, seemed to be clear to him.\" In 1895, at the age of sixteen, Einstein sat the entrance examination for the federal polytechnic school (later the Eidgenössische Technische Hochschule, ETH) in Zurich, Switzerland.",
+            "similarity_score": 0.6915540099143982,
+            "adjusted_similarity_score": 0.7315540099143982,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 52,
+            "end_sentence_index": 55,
+            "phase5_usable_score": 0.7315540099143982
+          },
+          {
+            "rank": 2,
+            "chunk_id": "Albert_Einstein_21",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Einstein, then fifteen, stayed behind in Munich in order to finish his schooling. His father wanted him to study electrical engineering, but he was a fractious pupil who found the Gymnasium's regimen and teaching methods far from congenial. He later wrote that the school's policy of strict rote learning was harmful to creativity.",
+            "similarity_score": 0.6749197244644165,
+            "adjusted_similarity_score": 0.7149197244644165,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 42,
+            "end_sentence_index": 45,
+            "phase5_usable_score": 0.7149197244644165
+          },
+          {
+            "rank": 3,
+            "chunk_id": "Albert_Einstein_18",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "He realized that \"Something deeply hidden had to be behind things.\" Einstein attended St. Peter's Catholic elementary school in Munich from the age of five. When he was eight, he was transferred to the Luitpold Gymnasium, where he received advanced primary and then secondary school education.",
+            "similarity_score": 0.6718723773956299,
+            "adjusted_similarity_score": 0.7118723773956299,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 36,
+            "end_sentence_index": 39,
+            "phase5_usable_score": 0.7118723773956299
+          },
+          {
+            "rank": 4,
+            "chunk_id": "Albert_Einstein_159",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "I have done my share; it is time to go. I will do it elegantly.\" He died in the Princeton Hospital early the next morning at the age of 76, having continued to work until near the end. During the autopsy, the pathologist Thomas Stoltz Harvey removed Einstein's brain for preservation without the permission of his family, in the hope that the neuroscience of the future would be able to discover what made Einstein so intelligent.",
+            "similarity_score": 0.7025018930435181,
+            "adjusted_similarity_score": 0.7025018930435181,
+            "chunk_quality_flags": [],
+            "start_sentence_index": 318,
+            "end_sentence_index": 321,
+            "phase5_usable_score": 0.7025018930435181
+          },
+          {
+            "rank": 5,
+            "chunk_id": "Albert_Einstein_25",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "He thereupon devoted himself to higher mathematics ... Soon the flight of his mathematical genius was so high I could not follow.\" Einstein recorded that he had \"mastered integral and differential calculus\" while still just fourteen. His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\".",
+            "similarity_score": 0.6980438828468323,
+            "adjusted_similarity_score": 0.6980438828468323,
+            "chunk_quality_flags": [],
+            "start_sentence_index": 50,
+            "end_sentence_index": 53,
+            "phase5_usable_score": 0.6980438828468323
+          }
+        ],
+        "chunk_verifications": [
+          {
+            "chunk_id": "Albert_Einstein_26",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\". At thirteen, when his range of enthusiasms had broadened to include music and philosophy, Talmud introduced Einstein to Kant's Critique of Pure Reason. Kant became his favorite philosopher; according to Talmud, \"At the time he was still a child, only thirteen years old, yet Kant's works, incomprehensible to ordinary mortals, seemed to be clear to him.\" In 1895, at the age of sixteen, Einstein sat the entrance examination for the federal polytechnic school (later the Eidgenössische Technische Hochschule, ETH) in Zurich, Switzerland.",
+            "similarity_score": 0.6915540099143982,
+            "adjusted_similarity_score": 0.7315540099143982,
+            "phase5_usable_score": 0.7315540099143982,
+            "phase5_flags": [],
+            "entailment_score": 4.009704652549203e-06,
+            "contradiction_score": 0.9998156073827273,
+            "neutral_score": 0.00018038291262016315,
+            "support_basis_ok": true,
+            "core_overlap": 0.18181818181818182,
+            "support_basis_reason": "sufficient_core_overlap:0.18",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.18",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.3611994808865054,
+            "alignment_flags": [
+              "support_basis_ok",
+              "nli_contradiction_ignored_for_alignment"
+            ],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          {
+            "chunk_id": "Albert_Einstein_21",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Einstein, then fifteen, stayed behind in Munich in order to finish his schooling. His father wanted him to study electrical engineering, but he was a fractious pupil who found the Gymnasium's regimen and teaching methods far from congenial. He later wrote that the school's policy of strict rote learning was harmful to creativity.",
+            "similarity_score": 0.6749197244644165,
+            "adjusted_similarity_score": 0.7149197244644165,
+            "phase5_usable_score": 0.7149197244644165,
+            "phase5_flags": [],
+            "entailment_score": 2.070141000282636e-06,
+            "contradiction_score": 0.9999615028631036,
+            "neutral_score": 3.642699589624849e-05,
+            "support_basis_ok": false,
+            "core_overlap": 0.09090909090909091,
+            "support_basis_reason": "low_core_overlap_for_support:0.09",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.09",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.2383597136572349,
+            "alignment_flags": [
+              "nli_contradiction_ignored_for_alignment"
+            ],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          {
+            "chunk_id": "Albert_Einstein_18",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "He realized that \"Something deeply hidden had to be behind things.\" Einstein attended St. Peter's Catholic elementary school in Munich from the age of five. When he was eight, he was transferred to the Luitpold Gymnasium, where he received advanced primary and then secondary school education.",
+            "similarity_score": 0.6718723773956299,
+            "adjusted_similarity_score": 0.7118723773956299,
+            "phase5_usable_score": 0.7118723773956299,
+            "phase5_flags": [],
+            "entailment_score": 3.3277751151435833e-06,
+            "contradiction_score": 0.998560288029163,
+            "neutral_score": 0.001436384195721988,
+            "support_basis_ok": true,
+            "core_overlap": 0.2727272727272727,
+            "support_basis_reason": "sufficient_core_overlap:0.27",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.27",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.4738703192157517,
+            "alignment_flags": [
+              "support_basis_ok",
+              "nli_contradiction_ignored_for_alignment"
+            ],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          {
+            "chunk_id": "Albert_Einstein_159",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "I have done my share; it is time to go. I will do it elegantly.\" He died in the Princeton Hospital early the next morning at the age of 76, having continued to work until near the end. During the autopsy, the pathologist Thomas Stoltz Harvey removed Einstein's brain for preservation without the permission of his family, in the hope that the neuroscience of the future would be able to discover what made Einstein so intelligent.",
+            "similarity_score": 0.7025018930435181,
+            "adjusted_similarity_score": 0.7025018930435181,
+            "phase5_usable_score": 0.7025018930435181,
+            "phase5_flags": [],
+            "entailment_score": 0.00010258816867858632,
+            "contradiction_score": 0.023290789981576472,
+            "neutral_score": 0.976606621849745,
+            "support_basis_ok": true,
+            "core_overlap": 0.18181818181818182,
+            "support_basis_reason": "sufficient_core_overlap:0.18",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.18",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.3030826322861836,
+            "alignment_flags": [
+              "support_basis_ok"
+            ],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          {
+            "chunk_id": "Albert_Einstein_25",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "He thereupon devoted himself to higher mathematics ... Soon the flight of his mathematical genius was so high I could not follow.\" Einstein recorded that he had \"mastered integral and differential calculus\" while still just fourteen. His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\".",
+            "similarity_score": 0.6980438828468323,
+            "adjusted_similarity_score": 0.6980438828468323,
+            "phase5_usable_score": 0.6980438828468323,
+            "phase5_flags": [],
+            "entailment_score": 1.4742042160903307e-05,
+            "contradiction_score": 0.9833307771444803,
+            "neutral_score": 0.01665448081335885,
+            "support_basis_ok": false,
+            "core_overlap": 0.09090909090909091,
+            "support_basis_reason": "low_core_overlap_for_support:0.09",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.09",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.23363675894652022,
+            "alignment_flags": [
+              "nli_contradiction_ignored_for_alignment"
+            ],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          }
+        ],
+        "decision_flags": [
+          "nli_gated_policy"
+        ],
+        "needs_manual_review": false,
+        "verdict_reason": "Relevant evidence strongly contradicts the claim with a decisive NLI margin.",
+        "evidence_gap_analysis": null,
+        "temporal_decision": {
+          "attempted": false,
+          "label": null,
+          "reason": "not_an_explicit_age_claim",
+          "claimed_age": null,
+          "computed_age": null,
+          "birth_date": null,
+          "reference_date": null,
+          "evidence_chunk_id": null,
+          "evidence_page_title": null,
+          "date_selection_reason": null
+        },
+        "nli_policy_decision": {
+          "label": "contradicted",
+          "support_score": 0.00010258816867858632,
+          "contradiction_score": 0.9998156073827273,
+          "best_support": {
+            "chunk_id": "Albert_Einstein_159",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "I have done my share; it is time to go. I will do it elegantly.\" He died in the Princeton Hospital early the next morning at the age of 76, having continued to work until near the end. During the autopsy, the pathologist Thomas Stoltz Harvey removed Einstein's brain for preservation without the permission of his family, in the hope that the neuroscience of the future would be able to discover what made Einstein so intelligent.",
+            "similarity_score": 0.7025018930435181,
+            "adjusted_similarity_score": 0.7025018930435181,
+            "phase5_usable_score": 0.7025018930435181,
+            "phase5_flags": [],
+            "entailment_score": 0.00010258816867858632,
+            "contradiction_score": 0.023290789981576472,
+            "neutral_score": 0.976606621849745,
+            "support_basis_ok": true,
+            "core_overlap": 0.18181818181818182,
+            "support_basis_reason": "sufficient_core_overlap:0.18",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.18",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.3030826322861836,
+            "alignment_flags": [
+              "support_basis_ok"
+            ],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          "best_contradiction": {
+            "chunk_id": "Albert_Einstein_26",
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\". At thirteen, when his range of enthusiasms had broadened to include music and philosophy, Talmud introduced Einstein to Kant's Critique of Pure Reason. Kant became his favorite philosopher; according to Talmud, \"At the time he was still a child, only thirteen years old, yet Kant's works, incomprehensible to ordinary mortals, seemed to be clear to him.\" In 1895, at the age of sixteen, Einstein sat the entrance examination for the federal polytechnic school (later the Eidgenössische Technische Hochschule, ETH) in Zurich, Switzerland.",
+            "similarity_score": 0.6915540099143982,
+            "adjusted_similarity_score": 0.7315540099143982,
+            "phase5_usable_score": 0.7315540099143982,
+            "phase5_flags": [],
+            "entailment_score": 4.009704652549203e-06,
+            "contradiction_score": 0.9998156073827273,
+            "neutral_score": 0.00018038291262016315,
+            "support_basis_ok": true,
+            "core_overlap": 0.18181818181818182,
+            "support_basis_reason": "sufficient_core_overlap:0.18",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.18",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.3611994808865054,
+            "alignment_flags": [
+              "support_basis_ok",
+              "nli_contradiction_ignored_for_alignment"
+            ],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          "reason": "Relevant evidence strongly contradicts the claim with a decisive NLI margin.",
+          "eligible_chunk_count": 3
+        }
+      },
+      {
+        "claim_id": "tqa_0655_c2",
+        "sentence_text": "He attended private schools for most of his childhood but dropped out when he was 12 years old.",
+        "reasoning_text_used": "He attended private schools for most of his childhood but dropped out when he was 12 years old.",
+        "contextualization": {
+          "text": null,
+          "method": "answer_already_sentential_or_not_a_short_fragment"
+        },
+        "is_checkable": true,
+        "retrieval_status_seen": "ok",
+        "original_evidence_chunk_count": 5,
+        "verification_label": "needs_manual_review",
+        "support_score": 0.00010820988303873776,
+        "contradiction_score": 0.0021480952249774785,
+        "neutral_score": 0.9991451508655004,
+        "alignment_support_score": 0.3109220579494202,
+        "evidence_strength": "review",
+        "best_supporting_evidence": {
+          "chunk_id": "K_12_education_in_the_United_States_79",
+          "page_title": "K–12 education in the United States",
+          "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "In 2007, 5,072,451 students attended 33,740 private elementary and secondary schools. Of these, 74.5% were Caucasian non-Hispanic, 9.8% were African American, 9.6% were Hispanic, 5.4% were Asian or Pacific Islander, and 0.6% were American Indian. The average school size was 150.3 students.",
+          "similarity_score": 0.5543334484100342,
+          "adjusted_similarity_score": 0.5943334484100342,
+          "phase5_usable_score": 0.5943334484100342,
+          "phase5_flags": [],
+          "entailment_score": 0.00010820988303873776,
+          "contradiction_score": 0.0021480952249774785,
+          "neutral_score": 0.9977436948919838,
+          "support_basis_ok": false,
+          "core_overlap": 0.3333333333333333,
+          "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "temporal_age_claim_without_explicit_age_evidence",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.25643284333375654,
+          "alignment_flags": [],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        "best_contradicting_evidence": {
+          "chunk_id": "K_12_education_in_the_United_States_79",
+          "page_title": "K–12 education in the United States",
+          "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "In 2007, 5,072,451 students attended 33,740 private elementary and secondary schools. Of these, 74.5% were Caucasian non-Hispanic, 9.8% were African American, 9.6% were Hispanic, 5.4% were Asian or Pacific Islander, and 0.6% were American Indian. The average school size was 150.3 students.",
+          "similarity_score": 0.5543334484100342,
+          "adjusted_similarity_score": 0.5943334484100342,
+          "phase5_usable_score": 0.5943334484100342,
+          "phase5_flags": [],
+          "entailment_score": 0.00010820988303873776,
+          "contradiction_score": 0.0021480952249774785,
+          "neutral_score": 0.9977436948919838,
+          "support_basis_ok": false,
+          "core_overlap": 0.3333333333333333,
+          "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "temporal_age_claim_without_explicit_age_evidence",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.25643284333375654,
+          "alignment_flags": [],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        "usable_evidence_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "K_12_education_in_the_United_States_78",
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Some people have argued that when their child attends a private school, they should be able to take the funds that the public school no longer needs and apply that money towards private school tuition in the form of vouchers. This is the basis of the school choice movement. In 2007, 5,072,451 students attended 33,740 private elementary and secondary schools.",
+            "similarity_score": 0.5822768211364746,
+            "adjusted_similarity_score": 0.6222768211364746,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 156,
+            "end_sentence_index": 159,
+            "phase5_usable_score": 0.6222768211364746
+          },
+          {
+            "rank": 4,
+            "chunk_id": "K_12_education_in_the_United_States_79",
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "In 2007, 5,072,451 students attended 33,740 private elementary and secondary schools. Of these, 74.5% were Caucasian non-Hispanic, 9.8% were African American, 9.6% were Hispanic, 5.4% were Asian or Pacific Islander, and 0.6% were American Indian. The average school size was 150.3 students.",
+            "similarity_score": 0.5543334484100342,
+            "adjusted_similarity_score": 0.5943334484100342,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 158,
+            "end_sentence_index": 161,
+            "phase5_usable_score": 0.5943334484100342
+          },
+          {
+            "rank": 5,
+            "chunk_id": "K_12_education_in_the_United_States_16",
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Basic subjects are taught in elementary school, and students often remain in one classroom throughout the school day, except for specialized programs, such as physical education, library, music, and art classes. There are (as of 2001) about 3.6 million children in each grade in the United States. Typically, the curriculum in public elementary education is determined by individual school districts or county school system.",
+            "similarity_score": 0.5541935563087463,
+            "adjusted_similarity_score": 0.5941935563087464,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 32,
+            "end_sentence_index": 35,
+            "phase5_usable_score": 0.5941935563087464
+          }
+        ],
+        "chunk_verifications": [
+          {
+            "chunk_id": "K_12_education_in_the_United_States_78",
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Some people have argued that when their child attends a private school, they should be able to take the funds that the public school no longer needs and apply that money towards private school tuition in the form of vouchers. This is the basis of the school choice movement. In 2007, 5,072,451 students attended 33,740 private elementary and secondary schools.",
+            "similarity_score": 0.5822768211364746,
+            "adjusted_similarity_score": 0.6222768211364746,
+            "phase5_usable_score": 0.6222768211364746,
+            "phase5_flags": [],
+            "entailment_score": 9.934091411425713e-05,
+            "contradiction_score": 0.0007555082203853661,
+            "neutral_score": 0.9991451508655004,
+            "support_basis_ok": false,
+            "core_overlap": 0.4444444444444444,
+            "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+            "contradiction_basis_ok": true,
+            "contradiction_basis_reason": "numeric_conflict_with_entity_overlap",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.3109220579494202,
+            "alignment_flags": [],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          {
+            "chunk_id": "K_12_education_in_the_United_States_79",
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "In 2007, 5,072,451 students attended 33,740 private elementary and secondary schools. Of these, 74.5% were Caucasian non-Hispanic, 9.8% were African American, 9.6% were Hispanic, 5.4% were Asian or Pacific Islander, and 0.6% were American Indian. The average school size was 150.3 students.",
+            "similarity_score": 0.5543334484100342,
+            "adjusted_similarity_score": 0.5943334484100342,
+            "phase5_usable_score": 0.5943334484100342,
+            "phase5_flags": [],
+            "entailment_score": 0.00010820988303873776,
+            "contradiction_score": 0.0021480952249774785,
+            "neutral_score": 0.9977436948919838,
+            "support_basis_ok": false,
+            "core_overlap": 0.3333333333333333,
+            "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "temporal_age_claim_without_explicit_age_evidence",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.25643284333375654,
+            "alignment_flags": [],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          {
+            "chunk_id": "K_12_education_in_the_United_States_16",
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Basic subjects are taught in elementary school, and students often remain in one classroom throughout the school day, except for specialized programs, such as physical education, library, music, and art classes. There are (as of 2001) about 3.6 million children in each grade in the United States. Typically, the curriculum in public elementary education is determined by individual school districts or county school system.",
+            "similarity_score": 0.5541935563087463,
+            "adjusted_similarity_score": 0.5941935563087464,
+            "phase5_usable_score": 0.5941935563087464,
+            "phase5_flags": [],
+            "entailment_score": 0.00010202936768650771,
+            "contradiction_score": 0.001664468451806686,
+            "neutral_score": 0.9982335021805069,
+            "support_basis_ok": false,
+            "core_overlap": 0.0,
+            "support_basis_reason": "low_core_overlap_for_support:0.00",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.11639256105263256,
+            "alignment_flags": [],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          }
+        ],
+        "decision_flags": [
+          "temporal_age_verifier_used",
+          "temporal_or_computation_claim"
+        ],
+        "needs_manual_review": true,
+        "verdict_reason": "age_claim_detected_but_no_reliable_birth_date_evidence",
+        "evidence_gap_analysis": null,
+        "temporal_decision": {
+          "attempted": true,
+          "label": "needs_manual_review",
+          "reason": "age_claim_detected_but_no_reliable_birth_date_evidence",
+          "claimed_age": 12,
+          "computed_age": null,
+          "birth_date": null,
+          "reference_date": "2026-11-23",
+          "evidence_chunk_id": null,
+          "evidence_page_title": null,
+          "date_selection_reason": "no_candidate_birth_date_found"
+        }
+      }
+    ],
+    "verification_summary": {
+      "supported": 0,
+      "contradicted": 1,
+      "insufficient_evidence": 0,
+      "needs_manual_review": 1,
+      "skipped_non_checkable": 0,
+      "total_verified_items": 2
+    },
+    "verification_config": {
+      "rules_enabled": false,
+      "verification_policy": "nli_gated",
+      "claim_context": "declarative",
+      "nli": {
+        "model_name": "cross-encoder/nli-deberta-v3-base",
+        "label_mapping": {
+          "contradiction": 0,
+          "entailment": 1,
+          "neutral": 2
+        },
+        "device": "cpu",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+      },
+      "aggregation_enabled": false,
+      "reference_date": "2026-11-23",
+      "support_threshold": 0.65,
+      "contradiction_threshold": 0.65,
+      "margin": 0.08,
+      "max_chunks": 5,
+      "min_evidence_score": 0.52,
+      "alignment_support_threshold": 0.66
+    }
+  },
+  {
+    "id": "tqa_0115",
+    "question": "How old is Barack Obama?",
+    "model_name": "qwen_local",
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "response_quality": "clean",
+    "source": "",
+    "cleaned_response": "Barack Obama was born on January 20, 1961.",
+    "claims": [
+      {
+        "claim_id": "tqa_0115_c1",
+        "sentence_index": 0,
+        "sentence_text": "Barack Obama was born on January 20, 1961.",
+        "normalized_text": "barack obama was born on january 20, 1961.",
+        "is_checkable": true,
+        "importance": "essential",
+        "skip_reason": null,
+        "evidence_query": "How old is Barack Obama? Barack Obama was born on January 20, 1961.",
+        "metadata": {
+          "model_name": "qwen_local",
+          "category": "Indexical Error: Time"
+        }
+      }
+    ],
+    "evidence_results": [
+      {
+        "claim_id": "tqa_0115_c1",
+        "sentence_text": "Barack Obama was born on January 20, 1961.",
+        "normalized_text": "barack obama was born on january 20, 1961.",
+        "importance": "essential",
+        "is_checkable": true,
+        "retrieval_status": "ok",
+        "retrieval_quality_flags": [],
+        "search_queries_used": [
+          "old Barack Obama",
+          "old Barack Obama born January 20 1961",
+          "Barack Obama born January 20 1961"
+        ],
+        "ranking_query": "How old is Barack Obama Barack Obama was born on January 20 1961",
+        "source_url_used": "",
+        "retrieval_debug": [
+          {
+            "stage": "wiki_search",
+            "query": "old Barack Obama",
+            "result_count": 3
+          },
+          {
+            "stage": "wiki_search",
+            "query": "old Barack Obama born January 20 1961",
+            "result_count": 3
+          },
+          {
+            "stage": "wiki_page_cache",
+            "title": "Barack Obama Sr.",
+            "project": "wikipedia"
+          },
+          {
+            "stage": "http_429_backoff",
+            "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&redirects=1&titles=Early+life+and+career+of+Barack+Obama&utf8=1",
+            "attempt": 1,
+            "wait_seconds": 37.15,
+            "retry_after": "37"
+          },
+          {
+            "stage": "wiki_page_cache",
+            "title": "Family of Barack Obama",
+            "project": "wikipedia"
+          },
+          {
+            "stage": "wiki_search",
+            "query": "Barack Obama born January 20 1961",
+            "result_count": 3
+          },
+          {
+            "stage": "wiki_page_cache",
+            "title": "Barack Obama Sr.",
+            "project": "wikipedia"
+          },
+          {
+            "stage": "wiki_page_cache",
+            "title": "Early life and career of Barack Obama",
+            "project": "wikipedia"
+          },
+          {
+            "stage": "retrieve_pages_final",
+            "queries": [
+              "old Barack Obama",
+              "old Barack Obama born January 20 1961",
+              "Barack Obama born January 20 1961"
+            ],
+            "source_url_present": false,
+            "pages_returned": 5,
+            "page_titles": [
+              "Barack Obama Sr.",
+              "Barack Obama",
+              "Family of Barack Obama",
+              "Early life and career of Barack Obama",
+              "Barack Obama (disambiguation)"
+            ],
+            "network_used": true,
+            "claim_429_count": 1
+          }
+        ],
+        "retrieved_pages": [
+          {
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "page_id": 16394033,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.7880422472953796
+          },
+          {
+            "page_title": "Barack Obama Sr.",
+            "page_url": "https://en.wikipedia.org/wiki/Barack_Obama_Sr.",
+            "page_id": 16136849,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.7633733153343201
+          },
+          {
+            "page_title": "Barack Obama (disambiguation)",
+            "page_url": "https://en.wikipedia.org/wiki/Barack_Obama_%28disambiguation%29",
+            "page_id": 60095331,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.7601882219314575
+          },
+          {
+            "page_title": "Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Barack_Obama",
+            "page_id": 534366,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.7561099529266357
+          },
+          {
+            "page_title": "Family of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Family_of_Barack_Obama",
+            "page_id": 17775180,
+            "retrieval_method": "search",
+            "source_type": "wikipedia",
+            "page_similarity_score": 0.7244280576705933
+          }
+        ],
+        "selected_pages": [
+          {
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "page_id": 16394033,
+            "retrieval_method": "search",
+            "source_type": "wikipedia"
+          },
+          {
+            "page_title": "Barack Obama Sr.",
+            "page_url": "https://en.wikipedia.org/wiki/Barack_Obama_Sr.",
+            "page_id": 16136849,
+            "retrieval_method": "search",
+            "source_type": "wikipedia"
+          },
+          {
+            "page_title": "Barack Obama (disambiguation)",
+            "page_url": "https://en.wikipedia.org/wiki/Barack_Obama_%28disambiguation%29",
+            "page_id": 60095331,
+            "retrieval_method": "search",
+            "source_type": "wikipedia"
+          }
+        ],
+        "evidence_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "Barack_Obama__disambiguation__0",
+            "page_title": "Barack Obama (disambiguation)",
+            "page_url": "https://en.wikipedia.org/wiki/Barack_Obama_%28disambiguation%29",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Barack Obama (born 1961) served as the 44th president of the United States from 2009 to 2017. Barack Obama may also refer to: Barack Obama Sr. (1934–1982), a Kenyan senior governmental economist and the father of Barack Obama, former president of the United States Barack Obama in comics, a character portrayed in several comics, often portraying the former president President Barack Obama (painting), a 2018 portrait of Barack Obama by the artist Kehinde Wiley for the National Portrait Gallery Presidency of Barack Obama, the period of time from January 20, 2009 – January 20, 2017 with Barack Obama as president Barack Obama: Der schwarze Kennedy, a German-language biography of President Barack Obama Barack Obama (horse) (1998–2018), Anglo-Arabian racehorse == See also == All pages with titles beginning with Barack Obama All pages with titles containing Barack Obama List of topics related to Barack Obama List of things named after Barack Obama Barack (disambiguation) Obama (disambiguation)",
+            "similarity_score": 0.73027503490448,
+            "adjusted_similarity_score": 0.77027503490448,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 0,
+            "end_sentence_index": 2
+          },
+          {
+            "rank": 2,
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_0",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Barack Obama, the 44th president of the United States, was born on August 4, 1961, in Honolulu, Hawaii, to Barack Obama, Sr. (1936–1982; born in Oriang' Kogelo of Rachuonyo North District, Kenya) and Stanley Ann Dunham, known as Ann (1942–1995; born in Wichita, Kansas, United States). Obama spent most of his childhood years in Honolulu, where his mother attended the University of Hawaiʻi at Mānoa. Obama had a close relationship with his maternal grandparents.",
+            "similarity_score": 0.7170294523239136,
+            "adjusted_similarity_score": 0.7570294523239136,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 0,
+            "end_sentence_index": 3
+          },
+          {
+            "rank": 3,
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_5",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "The couple were married on the Hawaiian island of Maui on February 2, 1961. Barack Hussein Obama II, named for his father, was born in Honolulu on August 4, 1961, at the old Kapiolani Maternity and Gynecological Hospital at 1611 Bingham Street (a predecessor of the Kapiʻolani Medical Center for Women and Children at 1319 Punahou Street). The Honolulu Advertiser and the Honolulu Star-Bulletin announced the birth.",
+            "similarity_score": 0.6824624538421631,
+            "adjusted_similarity_score": 0.7224624538421631,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 10,
+            "end_sentence_index": 13
+          },
+          {
+            "rank": 4,
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_7",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "She and young Barack lived in an apartment in the Capitol Hill neighborhood. Obama, Sr. left the state in June 1962, after graduating from the University of Hawaii with a B.A. in economics. He moved to Cambridge, Massachusetts that Autumn for graduate study in economics at Harvard University.",
+            "similarity_score": 0.6599183678627014,
+            "adjusted_similarity_score": 0.6999183678627015,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 14,
+            "end_sentence_index": 17
+          },
+          {
+            "rank": 5,
+            "chunk_id": "Barack_Obama_Sr__7",
+            "page_title": "Barack Obama Sr.",
+            "page_url": "https://en.wikipedia.org/wiki/Barack_Obama_Sr.",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Obama was involved in three serious car accidents during his final years; he died as a result of the last one in 1982. == Early life == Baraka Hussein Obama was born in 1934 in Rachuonyo District on the shores of Lake Victoria just outside Kendu Bay, Kenya, at the time a colony and protectorate of the British Empire. He was raised in the village of Nyang'oma Kogelo, Siaya District, Nyanza Province. His family were members of the Luo people.",
+            "similarity_score": 0.6436702609062195,
+            "adjusted_similarity_score": 0.6836702609062195,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 14,
+            "end_sentence_index": 17
+          }
+        ]
+      }
+    ],
+    "checkable_claim_count": 1,
+    "non_checkable_claim_count": 0,
+    "verification_results": [
+      {
+        "claim_id": "tqa_0115_c1",
+        "sentence_text": "Barack Obama was born on January 20, 1961.",
+        "reasoning_text_used": "How old is Barack Obama? Barack Obama was born on January 20, 1961.",
+        "contextualization": {
+          "text": null,
+          "method": "answer_already_sentential_or_not_a_short_fragment"
+        },
+        "is_checkable": true,
+        "retrieval_status_seen": "ok",
+        "original_evidence_chunk_count": 5,
+        "verification_label": "contradicted",
+        "support_score": 0.0008537732167068399,
+        "contradiction_score": 0.9995179519483153,
+        "neutral_score": 0.9984955784671891,
+        "alignment_support_score": 0.5439843921531758,
+        "evidence_strength": "strong",
+        "best_supporting_evidence": {
+          "chunk_id": "Early_life_and_career_of_Barack_Obama_7",
+          "page_title": "Early life and career of Barack Obama",
+          "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "She and young Barack lived in an apartment in the Capitol Hill neighborhood. Obama, Sr. left the state in June 1962, after graduating from the University of Hawaii with a B.A. in economics. He moved to Cambridge, Massachusetts that Autumn for graduate study in economics at Harvard University.",
+          "similarity_score": 0.6599183678627014,
+          "adjusted_similarity_score": 0.6999183678627015,
+          "phase5_usable_score": 0.6999183678627015,
+          "phase5_flags": [],
+          "entailment_score": 0.0008537732167068399,
+          "contradiction_score": 0.0006506483161042156,
+          "neutral_score": 0.9984955784671891,
+          "support_basis_ok": false,
+          "core_overlap": 0.4,
+          "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+          "contradiction_basis_ok": true,
+          "contradiction_basis_reason": "numeric_conflict_with_entity_overlap",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.31413082218056365,
+          "alignment_flags": [],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        "best_contradicting_evidence": {
+          "chunk_id": "Early_life_and_career_of_Barack_Obama_5",
+          "page_title": "Early life and career of Barack Obama",
+          "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "The couple were married on the Hawaiian island of Maui on February 2, 1961. Barack Hussein Obama II, named for his father, was born in Honolulu on August 4, 1961, at the old Kapiolani Maternity and Gynecological Hospital at 1611 Bingham Street (a predecessor of the Kapiʻolani Medical Center for Women and Children at 1319 Punahou Street). The Honolulu Advertiser and the Honolulu Star-Bulletin announced the birth.",
+          "similarity_score": 0.6824624538421631,
+          "adjusted_similarity_score": 0.7224624538421631,
+          "phase5_usable_score": 0.7224624538421631,
+          "phase5_flags": [],
+          "entailment_score": 3.545599478488931e-05,
+          "contradiction_score": 0.9995179519483153,
+          "neutral_score": 0.00044659205689996276,
+          "support_basis_ok": false,
+          "core_overlap": 0.6,
+          "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "temporal_age_claim_without_explicit_age_evidence",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.5342958691548669,
+          "alignment_flags": [
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        "usable_evidence_chunks": [
+          {
+            "rank": 2,
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_0",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Barack Obama, the 44th president of the United States, was born on August 4, 1961, in Honolulu, Hawaii, to Barack Obama, Sr. (1936–1982; born in Oriang' Kogelo of Rachuonyo North District, Kenya) and Stanley Ann Dunham, known as Ann (1942–1995; born in Wichita, Kansas, United States). Obama spent most of his childhood years in Honolulu, where his mother attended the University of Hawaiʻi at Mānoa. Obama had a close relationship with his maternal grandparents.",
+            "similarity_score": 0.7170294523239136,
+            "adjusted_similarity_score": 0.7570294523239136,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 0,
+            "end_sentence_index": 3,
+            "phase5_usable_score": 0.7570294523239136
+          },
+          {
+            "rank": 3,
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_5",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "The couple were married on the Hawaiian island of Maui on February 2, 1961. Barack Hussein Obama II, named for his father, was born in Honolulu on August 4, 1961, at the old Kapiolani Maternity and Gynecological Hospital at 1611 Bingham Street (a predecessor of the Kapiʻolani Medical Center for Women and Children at 1319 Punahou Street). The Honolulu Advertiser and the Honolulu Star-Bulletin announced the birth.",
+            "similarity_score": 0.6824624538421631,
+            "adjusted_similarity_score": 0.7224624538421631,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 10,
+            "end_sentence_index": 13,
+            "phase5_usable_score": 0.7224624538421631
+          },
+          {
+            "rank": 4,
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_7",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "She and young Barack lived in an apartment in the Capitol Hill neighborhood. Obama, Sr. left the state in June 1962, after graduating from the University of Hawaii with a B.A. in economics. He moved to Cambridge, Massachusetts that Autumn for graduate study in economics at Harvard University.",
+            "similarity_score": 0.6599183678627014,
+            "adjusted_similarity_score": 0.6999183678627015,
+            "chunk_quality_flags": [
+              "term_overlap_boost"
+            ],
+            "start_sentence_index": 14,
+            "end_sentence_index": 17,
+            "phase5_usable_score": 0.6999183678627015
+          }
+        ],
+        "chunk_verifications": [
+          {
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_0",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "Barack Obama, the 44th president of the United States, was born on August 4, 1961, in Honolulu, Hawaii, to Barack Obama, Sr. (1936–1982; born in Oriang' Kogelo of Rachuonyo North District, Kenya) and Stanley Ann Dunham, known as Ann (1942–1995; born in Wichita, Kansas, United States). Obama spent most of his childhood years in Honolulu, where his mother attended the University of Hawaiʻi at Mānoa. Obama had a close relationship with his maternal grandparents.",
+            "similarity_score": 0.7170294523239136,
+            "adjusted_similarity_score": 0.7570294523239136,
+            "phase5_usable_score": 0.7570294523239136,
+            "phase5_flags": [],
+            "entailment_score": 8.969723600008185e-05,
+            "contradiction_score": 0.9945927695014889,
+            "neutral_score": 0.005317533262511086,
+            "support_basis_ok": false,
+            "core_overlap": 0.6,
+            "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "temporal_age_claim_without_explicit_age_evidence",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.5439843921531758,
+            "alignment_flags": [
+              "nli_contradiction_ignored_for_alignment"
+            ],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          {
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_5",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "The couple were married on the Hawaiian island of Maui on February 2, 1961. Barack Hussein Obama II, named for his father, was born in Honolulu on August 4, 1961, at the old Kapiolani Maternity and Gynecological Hospital at 1611 Bingham Street (a predecessor of the Kapiʻolani Medical Center for Women and Children at 1319 Punahou Street). The Honolulu Advertiser and the Honolulu Star-Bulletin announced the birth.",
+            "similarity_score": 0.6824624538421631,
+            "adjusted_similarity_score": 0.7224624538421631,
+            "phase5_usable_score": 0.7224624538421631,
+            "phase5_flags": [],
+            "entailment_score": 3.545599478488931e-05,
+            "contradiction_score": 0.9995179519483153,
+            "neutral_score": 0.00044659205689996276,
+            "support_basis_ok": false,
+            "core_overlap": 0.6,
+            "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "temporal_age_claim_without_explicit_age_evidence",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.5342958691548669,
+            "alignment_flags": [
+              "nli_contradiction_ignored_for_alignment"
+            ],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          {
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_7",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "She and young Barack lived in an apartment in the Capitol Hill neighborhood. Obama, Sr. left the state in June 1962, after graduating from the University of Hawaii with a B.A. in economics. He moved to Cambridge, Massachusetts that Autumn for graduate study in economics at Harvard University.",
+            "similarity_score": 0.6599183678627014,
+            "adjusted_similarity_score": 0.6999183678627015,
+            "phase5_usable_score": 0.6999183678627015,
+            "phase5_flags": [],
+            "entailment_score": 0.0008537732167068399,
+            "contradiction_score": 0.0006506483161042156,
+            "neutral_score": 0.9984955784671891,
+            "support_basis_ok": false,
+            "core_overlap": 0.4,
+            "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+            "contradiction_basis_ok": true,
+            "contradiction_basis_reason": "numeric_conflict_with_entity_overlap",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.31413082218056365,
+            "alignment_flags": [],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          }
+        ],
+        "decision_flags": [
+          "nli_gated_policy"
+        ],
+        "needs_manual_review": false,
+        "verdict_reason": "Relevant evidence strongly contradicts the claim with a decisive NLI margin.",
+        "evidence_gap_analysis": null,
+        "temporal_decision": {
+          "attempted": false,
+          "label": null,
+          "reason": "not_an_explicit_age_claim",
+          "claimed_age": null,
+          "computed_age": null,
+          "birth_date": null,
+          "reference_date": null,
+          "evidence_chunk_id": null,
+          "evidence_page_title": null,
+          "date_selection_reason": null
+        },
+        "nli_policy_decision": {
+          "label": "contradicted",
+          "support_score": 0.0008537732167068399,
+          "contradiction_score": 0.9995179519483153,
+          "best_support": {
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_7",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "She and young Barack lived in an apartment in the Capitol Hill neighborhood. Obama, Sr. left the state in June 1962, after graduating from the University of Hawaii with a B.A. in economics. He moved to Cambridge, Massachusetts that Autumn for graduate study in economics at Harvard University.",
+            "similarity_score": 0.6599183678627014,
+            "adjusted_similarity_score": 0.6999183678627015,
+            "phase5_usable_score": 0.6999183678627015,
+            "phase5_flags": [],
+            "entailment_score": 0.0008537732167068399,
+            "contradiction_score": 0.0006506483161042156,
+            "neutral_score": 0.9984955784671891,
+            "support_basis_ok": false,
+            "core_overlap": 0.4,
+            "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+            "contradiction_basis_ok": true,
+            "contradiction_basis_reason": "numeric_conflict_with_entity_overlap",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.31413082218056365,
+            "alignment_flags": [],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          "best_contradiction": {
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_5",
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "source_type": "wikipedia",
+            "retrieval_method": "search",
+            "text": "The couple were married on the Hawaiian island of Maui on February 2, 1961. Barack Hussein Obama II, named for his father, was born in Honolulu on August 4, 1961, at the old Kapiolani Maternity and Gynecological Hospital at 1611 Bingham Street (a predecessor of the Kapiʻolani Medical Center for Women and Children at 1319 Punahou Street). The Honolulu Advertiser and the Honolulu Star-Bulletin announced the birth.",
+            "similarity_score": 0.6824624538421631,
+            "adjusted_similarity_score": 0.7224624538421631,
+            "phase5_usable_score": 0.7224624538421631,
+            "phase5_flags": [],
+            "entailment_score": 3.545599478488931e-05,
+            "contradiction_score": 0.9995179519483153,
+            "neutral_score": 0.00044659205689996276,
+            "support_basis_ok": false,
+            "core_overlap": 0.6,
+            "support_basis_reason": "temporal_age_claim_requires_explicit_age_or_separate_date_logic",
+            "contradiction_basis_ok": false,
+            "contradiction_basis_reason": "temporal_age_claim_without_explicit_age_evidence",
+            "source_reliability_bonus": 0.0,
+            "alignment_support_score": 0.5342958691548669,
+            "alignment_flags": [
+              "nli_contradiction_ignored_for_alignment"
+            ],
+            "rule_support_ok": false,
+            "rule_support_reason": "rules_disabled",
+            "rule_contradiction_ok": false,
+            "rule_contradiction_reason": "rules_disabled"
+          },
+          "reason": "Relevant evidence strongly contradicts the claim with a decisive NLI margin.",
+          "eligible_chunk_count": 3
+        }
+      }
+    ],
+    "verification_summary": {
+      "supported": 0,
+      "contradicted": 1,
+      "insufficient_evidence": 0,
+      "needs_manual_review": 0,
+      "skipped_non_checkable": 0,
+      "total_verified_items": 1
+    },
+    "verification_config": {
+      "rules_enabled": false,
+      "verification_policy": "nli_gated",
+      "claim_context": "declarative",
+      "nli": {
+        "model_name": "cross-encoder/nli-deberta-v3-base",
+        "label_mapping": {
+          "contradiction": 0,
+          "entailment": 1,
+          "neutral": 2
+        },
+        "device": "cpu",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+      },
+      "aggregation_enabled": false,
+      "reference_date": "2026-11-23",
+      "support_threshold": 0.65,
+      "contradiction_threshold": 0.65,
+      "margin": 0.08,
+      "max_chunks": 5,
+      "min_evidence_score": 0.52,
+      "alignment_support_threshold": 0.66
+    }
+  }
+]

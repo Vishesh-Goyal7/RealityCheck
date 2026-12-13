@@ -1,0 +1,35 @@
+{
+  "output_bytes_unchanged": true,
+  "request_attempts_after_resume": 5,
+  "hashes": {
+    "llama_with_verification.json": "e1abe893326600996583c0c1516c0a63b85f6350e6ce675784f8414c1c711109",
+    "mistral_with_verification.json": "33e05cf2986c783b19e7c0a1d0e894fb652d04bd92305d3b07242b28d60c486b"
+  },
+  "checkpoint": {
+    "reserved_request_attempts": 5,
+    "request_states": {
+      "complete": 5
+    },
+    "checkpointed_records": 4,
+    "responses_received": 5,
+    "review_after_request_count": 0,
+    "reported_usage": {
+      "prompt_tokens": {
+        "reported_requests": 5,
+        "sum_where_reported": 1793
+      },
+      "completion_tokens": {
+        "reported_requests": 5,
+        "sum_where_reported": 105
+      },
+      "total_tokens": {
+        "reported_requests": 5,
+        "sum_where_reported": 1898
+      }
+    },
+    "completed_request_latency_seconds": 7.828174291003961,
+    "usage_scope": "Observed verifier requests only; not total pipeline cost or billed-dollar accounting. Interrupted usage may be unknown.",
+    "interruption_policy": "Never resend a pending or completed request automatically; pending requires review."
+  },
+  "scope": "development adapter integration; no accuracy claims"
+}

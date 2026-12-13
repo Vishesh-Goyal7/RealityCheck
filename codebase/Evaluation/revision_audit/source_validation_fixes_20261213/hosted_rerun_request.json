@@ -1,0 +1,30 @@
+{
+  "status": "skipped_by_user_2026-12-13",
+  "provider": "IBM WatsonX",
+  "destination": "https://us-south.ml.cloud.ibm.com",
+  "authentication_destination": "https://iam.cloud.ibm.com/identity/token",
+  "models": [
+    "meta-llama/llama-3-3-70b-instruct",
+    "mistralai/mistral-medium-2505"
+  ],
+  "maximum_inference_requests": 32,
+  "budget_breakdown": {
+    "RAG": 4,
+    "CoVe": 16,
+    "grounded_verification": 6,
+    "grounded_repair_propose_and_check": 6
+  },
+  "reference_date": "2026-11-23",
+  "payload": "The two public pilot questions (Obama age; Einstein school subjects), saved model draft answers, retrieved Wikipedia passages, intermediate CoVe questions/checks, repair candidates and date metadata. No gold answers, private review judgments, manuscript, CSV databases or decision log in model prompts.",
+  "billing": "Potential charges to configured IBM account. A 32-request cap is not a dollar-cost guarantee; no price estimate or billing limit has been verified.",
+  "artifacts_for_review": [
+    "codebase/Evaluation/experiments/source_validation_fixes_20261213_v4",
+    "codebase/Evaluation/experiments/rag_pilot_20261123",
+    "codebase/Evaluation/experiments/cove_pilot_20261123"
+  ],
+  "local_work_complete": true,
+  "automatic_rejection_reason": "General rerun authorization did not explicitly approve external payload/destination and potentially paid usage.",
+  "user_approval_date": "2026-12-13",
+  "result_file": "hosted_rerun_results.json",
+  "disposition": "User requested plots excluding these trials; no hosted execution requested."
+}

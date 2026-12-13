@@ -1,0 +1,21 @@
+{
+  "inputs": [
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/halueval_grounded_llama_development_screen_v1/paired_analysis.json",
+      "sha256": "a7d1235a7dedd3b42c4ff3d4fe59d4369cf6870b27322af9f300c1c9de2bcc03",
+      "bytes": 11183
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/halueval_grounded_llama_development_validation_v1/paired_analysis.json",
+      "sha256": "82cdcab54bdb4fa4673474ef88df64c32d9acf24952296768a7eb4ff6f8d1571",
+      "bytes": 11071
+    }
+  ],
+  "source": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/compile_revision_results.py",
+    "sha256": "bcdbc7771d34f8963e4bcd38a825aa6357abbd8e41465bb82c92134cec95bbca",
+    "bytes": 5706
+  },
+  "rows": 48,
+  "scope": "Task-specific saved results; not a declaration of final manuscript readiness."
+}

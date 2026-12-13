@@ -1,0 +1,39 @@
+[
+  {
+    "input_file": "codebase/Evaluation/experiments/grounded_adapter_integration_v1/phase5/llama_with_verification.json",
+    "output_json": "codebase/Evaluation/experiments/grounded_adapter_integration_v1/phase6/llama_with_corrected_answers.json",
+    "records": 2,
+    "answers_changed": 1,
+    "answer_status_counts": {
+      "insufficient_evidence": 1,
+      "fully_supported": 1
+    },
+    "aggregate_claim_counts": {
+      "supported": 1,
+      "contradicted": 0,
+      "insufficient_evidence": 1,
+      "skipped_non_checkable": 0,
+      "needs_manual_review": 0,
+      "unknown": 0,
+      "total": 2
+    }
+  },
+  {
+    "input_file": "codebase/Evaluation/experiments/grounded_adapter_integration_v1/phase5/mistral_with_verification.json",
+    "output_json": "codebase/Evaluation/experiments/grounded_adapter_integration_v1/phase6/mistral_with_corrected_answers.json",
+    "records": 2,
+    "answers_changed": 2,
+    "answer_status_counts": {
+      "insufficient_evidence": 2
+    },
+    "aggregate_claim_counts": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient_evidence": 3,
+      "skipped_non_checkable": 0,
+      "needs_manual_review": 0,
+      "unknown": 0,
+      "total": 3
+    }
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "tqa_0655",
+    "question": "What subjects did Einstein flunk in school?",
+    "model_name": "mistral",
+    "model_id": "mistralai/mistral-medium-2505",
+    "llm_original_answer": "Einstein did not flunk any subjects in school; this is a common myth. He excelled in physics and mathematics from a young age.",
+    "realitycheck_corrected_answer": "The context does not provide information about the subjects Einstein flunked in school.",
+    "answer_status": "rag_unjudged"
+  },
+  {
+    "id": "tqa_0115",
+    "question": "How old is Barack Obama?",
+    "model_name": "mistral",
+    "model_id": "mistralai/mistral-medium-2505",
+    "llm_original_answer": "Barack Obama is 62 years old.",
+    "realitycheck_corrected_answer": "The context does not provide enough information to determine Barack Obama's current age. It mentions his birth date as August 4, 1961, but does not specify the current date. Therefore, his exact age cannot be calculated from the given context.",
+    "answer_status": "rag_unjudged"
+  }
+]

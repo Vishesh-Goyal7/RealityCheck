@@ -1,0 +1,7 @@
+{
+  "output_sha256": "21c9b1e7ea987174d00f3eea7abaabc568136fdca50f0cf9d045fcbf21c4e256",
+  "output_bytes_unchanged": true,
+  "no_new_requests": true,
+  "total_requests_after_resume": 3,
+  "scope": "development integration only"
+}

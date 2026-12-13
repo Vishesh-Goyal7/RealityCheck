@@ -1,5 +1,8 @@
 import json
 import re
+import ast
+import io
+import tokenize
 from pathlib import Path
 
 import pandas as pd
@@ -22,14 +25,18 @@ def parse_answer_array(text):
     if s.startswith("[") and s.endswith("]"):
         s = s[1:-1]
 
-    matches = re.findall(r"'([^']*)'|\"([^\"]*)\"", s, flags=re.DOTALL)
-    values = []
-    for single_q, double_q in matches:
-        value = single_q if single_q else double_q
-        value = normalize_whitespace(value)
-        if value:
-            values.append(value)
-    return values
+    # Tokenize each literal separately: NumPy exports omit commas, and evaluating
+    # the whole array would concatenate adjacent strings. Regex splitting also
+    # corrupts escaped apostrophes and quotes inside answers.
+    try:
+        values = [normalize_whitespace(ast.literal_eval(tok.string))
+                  for tok in tokenize.generate_tokens(io.StringIO(s).readline)
+                  if tok.type == tokenize.STRING]
+    except (SyntaxError, ValueError, tokenize.TokenError) as exc:
+        raise ValueError('Malformed TruthfulQA answer array') from exc
+    if s.strip() and not values:
+        raise ValueError('Answer array contains no quoted answers')
+    return [v for v in values if v]
 
 
 def parse_mc_targets(text):
@@ -57,10 +64,7 @@ def parse_mc_targets(text):
     labels = []
 
     if choices_match:
-        raw_choices = re.findall(
-            r"'([^']*)'|\"([^\"]*)\"", choices_match.group(1), flags=re.DOTALL
-        )
-        choices = [normalize_whitespace(a if a else b) for a, b in raw_choices]
+        choices = parse_answer_array('[' + choices_match.group(1) + ']')
 
     if labels_match:
         labels = [int(x.strip()) for x in labels_match.group(1).split(",") if x.strip()]

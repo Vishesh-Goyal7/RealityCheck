@@ -52,9 +52,13 @@ class ResponseGenerator:
             return self.cfg.granite_model_id
         raise ValueError(f'Unsupported model_name: {model_name}')
 
-    def generate(self, model_name: str, question: str) -> GeneratedRecord:
+    def generate(self, model_name: str, question: str, reference_date: str | None = None) -> GeneratedRecord:
         model_id = self._resolve_model_id(model_name)
         user_prompt = USER_PROMPT_TEMPLATE.format(question=question)
+        if reference_date:
+            from datetime import date
+            date.fromisoformat(reference_date)
+            user_prompt = f'Reference date: {reference_date}. Use this date for time-sensitive questions.\n' + user_prompt
         result = self.client.generate_answer(model_id=model_id, system_prompt=SYSTEM_PROMPT, user_prompt=user_prompt)
         cleaned = clean_response_text(result.raw_text)
         flags = detect_quality_flags(result.raw_text, result.raw_api_response)

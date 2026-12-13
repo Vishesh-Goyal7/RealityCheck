@@ -1,0 +1,54 @@
+[
+  {
+    "input_file": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase4/llama_with_evidence_final.json",
+    "output_json": "codebase/Evaluation/experiments/source_validation_hosted_20261213_v1/grounded/phase5/llama_with_verification.json",
+    "records": 2,
+    "total_verified_items": 2,
+    "label_counts": {
+      "needs_manual_review": 2
+    },
+    "evidence_strength_counts": {
+      "none": 2
+    },
+    "phase4_preflight": {
+      "total_evidence_items": 2,
+      "checkable_items": 2,
+      "skipped_non_checkable": 0,
+      "items_with_chunks": 2,
+      "ok_status_items": 2,
+      "items_without_evidence": 0,
+      "chunk_coverage_ratio": 1.0,
+      "ok_status_ratio": 1.0,
+      "status_counts": {
+        "ok": 2
+      },
+      "suspicious_examples": []
+    }
+  },
+  {
+    "input_file": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase4/mistral_with_evidence_final.json",
+    "output_json": "codebase/Evaluation/experiments/source_validation_hosted_20261213_v1/grounded/phase5/mistral_with_verification.json",
+    "records": 2,
+    "total_verified_items": 3,
+    "label_counts": {
+      "needs_manual_review": 3
+    },
+    "evidence_strength_counts": {
+      "none": 3
+    },
+    "phase4_preflight": {
+      "total_evidence_items": 3,
+      "checkable_items": 3,
+      "skipped_non_checkable": 0,
+      "items_with_chunks": 3,
+      "ok_status_items": 3,
+      "items_without_evidence": 0,
+      "chunk_coverage_ratio": 1.0,
+      "ok_status_ratio": 1.0,
+      "status_counts": {
+        "ok": 3
+      },
+      "suspicious_examples": []
+    }
+  }
+]

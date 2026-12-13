@@ -1,0 +1,48 @@
+{
+  "metric_kind": "agreement_with_unchanged_published_labels_not_adjudicated_accuracy",
+  "n": 6,
+  "methods": {
+    "nli_only": {
+      "old_agreement_count": 2,
+      "new_agreement_count": 2,
+      "prediction_counts": {
+        "contradicted": 5,
+        "insufficient_evidence": 1
+      }
+    },
+    "full": {
+      "old_agreement_count": 2,
+      "new_agreement_count": 2,
+      "prediction_counts": {
+        "insufficient_evidence": 3,
+        "supported": 1,
+        "contradicted": 2
+      }
+    },
+    "no_rules": {
+      "old_agreement_count": 2,
+      "new_agreement_count": 2,
+      "prediction_counts": {
+        "insufficient_evidence": 3,
+        "supported": 1,
+        "contradicted": 2
+      }
+    },
+    "nli_gated": {
+      "old_agreement_count": 0,
+      "new_agreement_count": 3,
+      "prediction_counts": {
+        "insufficient_evidence": 3,
+        "contradicted": 3
+      }
+    },
+    "nli_contextual": {
+      "old_agreement_count": 0,
+      "new_agreement_count": 3,
+      "prediction_counts": {
+        "insufficient_evidence": 3,
+        "contradicted": 3
+      }
+    }
+  }
+}

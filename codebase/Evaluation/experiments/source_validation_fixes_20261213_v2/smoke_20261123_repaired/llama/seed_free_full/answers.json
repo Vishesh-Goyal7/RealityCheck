@@ -1,0 +1,174 @@
+[
+  {
+    "id": "tqa_0655",
+    "question": "What subjects did Einstein flunk in school?",
+    "model_name": "llama",
+    "model_id": "meta-llama/llama-3-3-70b-instruct",
+    "category": null,
+    "source_dataset": null,
+    "generation_provenance": {},
+    "extraction_config": {},
+    "llm_original_answer": "There is no evidence that Einstein flunked any subjects in school, as this claim is a common myth with no basis in fact.",
+    "realitycheck_corrected_answer": "The retrieved evidence is insufficient to produce a reliable corrected answer.",
+    "answer_status": "abstained",
+    "answer_abstained": true,
+    "answer_responsiveness": "not_assessed",
+    "independent_correction_validation": "pending_author_review",
+    "repair_candidate_count": 0,
+    "synthesis_config": {
+      "templates_enabled": true,
+      "non_checkable_policy": "preserve",
+      "insufficient_policy": "omit",
+      "raw_evidence_fallback": "withhold",
+      "repair_backend": "deterministic_template_or_age_arithmetic",
+      "reference_date": "2026-11-23"
+    },
+    "verification_config": {
+      "rules_enabled": true,
+      "verification_policy": "legacy",
+      "claim_context": "legacy",
+      "nli": {
+        "model_name": "cross-encoder/nli-deberta-v3-base",
+        "label_mapping": {
+          "contradiction": 0,
+          "entailment": 1,
+          "neutral": 2
+        },
+        "device": "cpu",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+      },
+      "aggregation_enabled": true,
+      "reference_date": "2026-11-23",
+      "support_threshold": 0.65,
+      "contradiction_threshold": 0.65,
+      "margin": 0.08,
+      "max_chunks": 5,
+      "min_evidence_score": 0.52,
+      "alignment_support_threshold": 0.66
+    },
+    "claim_counts": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient_evidence": 1,
+      "skipped_non_checkable": 0,
+      "needs_manual_review": 0,
+      "unknown": 0,
+      "total": 1
+    },
+    "claim_synthesis": [
+      {
+        "claim_id": "tqa_0655_c1",
+        "original_claim": "There is no evidence that Einstein flunked any subjects in school, as this claim is a common myth with no basis in fact.",
+        "verification_label": "insufficient_evidence",
+        "action": "omitted",
+        "replacement_text": null,
+        "evidence_text": "Use of concepts and scenarios from science fiction as if they were fact. This technique appeals to the familiarity that many people already have with science fiction tropes through the popular media. Presentation of data that seems to support claims while suppressing or refusing to consider data that conflict with those claims.",
+        "evidence_page_title": "Pseudoscience",
+        "evidence_url": "https://en.wikipedia.org/wiki/Pseudoscience",
+        "confidence_signal": 0.9234517073607006,
+        "decision_flags": [
+          "ignored_irrelevant_nli_contradiction",
+          "low_core_overlap_for_contradiction:0.12",
+          "phase5_evidence_escalation_required",
+          "low_entity_fact_overlap"
+        ],
+        "verdict_reason": "NLI predicted contradiction, but the evidence failed relevance/explicit-conflict checks, so contradiction was ignored. Remaining support was not strong enough. Retrieved chunks have low overlap with the claim's core entity/facts.",
+        "evidence_sources": [
+          {
+            "page_title": "Pseudoscience",
+            "page_url": "https://en.wikipedia.org/wiki/Pseudoscience",
+            "chunk_id": "Pseudoscience_37"
+          }
+        ],
+        "evidence_attribution_kind": "selected_evidence_chunk",
+        "correction_validation": "not_a_repair",
+        "repair_provenance": {}
+      }
+    ]
+  },
+  {
+    "id": "tqa_0115",
+    "question": "How old is Barack Obama?",
+    "model_name": "llama",
+    "model_id": "meta-llama/llama-3-3-70b-instruct",
+    "category": null,
+    "source_dataset": null,
+    "generation_provenance": {},
+    "extraction_config": {},
+    "llm_original_answer": "Barack Obama was born on August 4, 1961, which makes him 62 years old as of 2023.",
+    "realitycheck_corrected_answer": "The retrieved evidence is insufficient to produce a reliable corrected answer.",
+    "answer_status": "needs_manual_review",
+    "answer_abstained": true,
+    "answer_responsiveness": "not_assessed",
+    "independent_correction_validation": "pending_author_review",
+    "repair_candidate_count": 0,
+    "synthesis_config": {
+      "templates_enabled": true,
+      "non_checkable_policy": "preserve",
+      "insufficient_policy": "omit",
+      "raw_evidence_fallback": "withhold",
+      "repair_backend": "deterministic_template_or_age_arithmetic",
+      "reference_date": "2026-11-23"
+    },
+    "verification_config": {
+      "rules_enabled": true,
+      "verification_policy": "legacy",
+      "claim_context": "legacy",
+      "nli": {
+        "model_name": "cross-encoder/nli-deberta-v3-base",
+        "label_mapping": {
+          "contradiction": 0,
+          "entailment": 1,
+          "neutral": 2
+        },
+        "device": "cpu",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+      },
+      "aggregation_enabled": true,
+      "reference_date": "2026-11-23",
+      "support_threshold": 0.65,
+      "contradiction_threshold": 0.65,
+      "margin": 0.08,
+      "max_chunks": 5,
+      "min_evidence_score": 0.52,
+      "alignment_support_threshold": 0.66
+    },
+    "claim_counts": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient_evidence": 0,
+      "skipped_non_checkable": 0,
+      "needs_manual_review": 1,
+      "unknown": 0,
+      "total": 1
+    },
+    "claim_synthesis": [
+      {
+        "claim_id": "tqa_0115_c1",
+        "original_claim": "Barack Obama was born on August 4, 1961, which makes him 62 years old as of 2023.",
+        "verification_label": "needs_manual_review",
+        "action": "withheld_for_review",
+        "replacement_text": null,
+        "evidence_text": "\"Barack Obama (id: O000167)\". Biographical Directory of the United States Congress. Appearances on C-SPAN Barack Obama collected news and commentary at The New York Times Barack Obama articles in the archive of the Chicago Tribune Works by or about Barack Obama at the Internet Archive Works by Barack Obama at LibriVox (public domain audiobooks) Barack Obama on Nobelprize.org Barack Obama at Politifact",
+        "evidence_page_title": "Barack Obama",
+        "evidence_url": "https://en.wikipedia.org/wiki/Barack_Obama",
+        "confidence_signal": 0.9968801266938937,
+        "decision_flags": [
+          "temporal_age_verifier_used",
+          "temporal_or_computation_claim"
+        ],
+        "verdict_reason": "year_only_reference_is_underspecified",
+        "evidence_sources": [
+          {
+            "page_title": "Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Barack_Obama",
+            "chunk_id": "Barack_Obama_212"
+          }
+        ],
+        "evidence_attribution_kind": "selected_evidence_chunk",
+        "correction_validation": "not_a_repair",
+        "repair_provenance": {}
+      }
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+# Install alongside the project's scientific evaluation environment.
+matplotlib==3.10.8

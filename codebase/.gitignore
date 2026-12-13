@@ -4,6 +4,39 @@ venv
 *.json
 *.jsonl
 *.zip
+__pycache__/
+*.py[cod]
+# Revision audit and frozen experiment manifests are research artifacts.
+!Evaluation/revision_audit/*.json
+!Evaluation/revision_audit/**/*.json
+!Evaluation/experiments/**/run_manifest.json
+!Evaluation/experiments/**/truthfulqa_reference.json
+!Evaluation/experiments/**/phase2/*.json
+!Evaluation/experiments/**/phase3/*.json
+!Evaluation/experiments/**/phase4/*.json
+!Evaluation/experiments/**/phase5/*.json
+!Evaluation/experiments/**/phase6/*.json
+!Evaluation/experiments/**/manifest.json
+!Evaluation/experiments/**/answers.json
+!Evaluation/experiments/**/trace.json
+!Evaluation/experiments/**/summary.json
+!Evaluation/experiments/**/detailed_results.json
+!Evaluation/experiments/**/source_snapshot.zip
+!Evaluation/environment_snapshot.json
+!Evaluation/experiments/**/resume_validation.json
+!Evaluation/experiments/**/pipeline_validation.json
+!Evaluation/experiments/**/corrected_answers.json
+!Evaluation/experiments/**/review_manifest.json
+!Evaluation/experiments/**/*_fever_predictions.json
+# Durable request ledgers and blinded-review keys remain local during review.
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+**/*PRIVATE*
+**/.grounded_run.lock
+**/.run.lock
+Evaluation/release_staging/
 
 # ENV skeleton 
 # WATSONX_URL

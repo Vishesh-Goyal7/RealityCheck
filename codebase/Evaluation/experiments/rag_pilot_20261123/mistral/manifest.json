@@ -1,0 +1,39 @@
+{
+  "method": "question_only_simple_rag",
+  "input": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase2/mistral.json",
+    "sha256": "447bd1b8587991af333a005105b127b6fd402c1af4c908ac1c7eaa34ee25c3ff",
+    "bytes": 6563
+  },
+  "source": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/run_rag_baseline.py",
+    "sha256": "2f9cc7b4a7f3a5b88f78d1b4b414e06fbdb7addc22a3fed9f489e238565a19f6",
+    "bytes": 4086
+  },
+  "runtime": {
+    "python": "3.10.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "torch": "2.14.1",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.20.2",
+      "scipy": "1.15.3"
+    }
+  },
+  "embedding": {
+    "model_name": "sentence-transformers/multi-qa-MiniLM-L6-dot-v1",
+    "revision": null,
+    "normalize_embeddings": true,
+    "similarity": "dot_product"
+  },
+  "local_seed_enabled": false,
+  "gold_sources_enabled": false,
+  "generation": {
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "max_completion_tokens": 80
+  },
+  "status": "complete_unannotated"
+}

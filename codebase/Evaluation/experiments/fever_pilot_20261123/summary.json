@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "nli_only": {
+      "n": 6,
+      "correct_count": 2,
+      "label_accuracy": 0.3333333333333333,
+      "accuracy_wilson_95ci_descriptive": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "positive_class": "contradicted",
+      "positive_recall": 1.0,
+      "positive_precision": 0.4,
+      "prediction_counts": {
+        "contradicted": 5,
+        "insufficient_evidence": 1
+      }
+    },
+    "full": {
+      "n": 6,
+      "correct_count": 2,
+      "label_accuracy": 0.3333333333333333,
+      "accuracy_wilson_95ci_descriptive": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "positive_class": "contradicted",
+      "positive_recall": 0.5,
+      "positive_precision": 0.5,
+      "prediction_counts": {
+        "insufficient_evidence": 3,
+        "supported": 1,
+        "contradicted": 2
+      }
+    },
+    "no_rules": {
+      "n": 6,
+      "correct_count": 2,
+      "label_accuracy": 0.3333333333333333,
+      "accuracy_wilson_95ci_descriptive": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "positive_class": "contradicted",
+      "positive_recall": 0.5,
+      "positive_precision": 0.5,
+      "prediction_counts": {
+        "insufficient_evidence": 3,
+        "supported": 1,
+        "contradicted": 2
+      }
+    }
+  },
+  "limitations": "Small transfer pilot. HaluEval answer pairs are correlated; no claim of significance, correction quality, or official FEVER score."
+}

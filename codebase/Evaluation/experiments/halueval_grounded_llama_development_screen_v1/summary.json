@@ -1,0 +1,90 @@
+{
+  "selective": {
+    "grounded_llm": {
+      "n": 80,
+      "correct_count": 56,
+      "accuracy": 0.7,
+      "invalid_or_abstained": 10,
+      "hallucination_recall": 0.45
+    },
+    "nli_only": {
+      "n": 80,
+      "correct_count": 35,
+      "accuracy": 0.4375,
+      "invalid_or_abstained": 26,
+      "hallucination_recall": 0.375
+    },
+    "full": {
+      "n": 80,
+      "correct_count": 31,
+      "accuracy": 0.3875,
+      "invalid_or_abstained": 22,
+      "hallucination_recall": 0.125
+    },
+    "no_rules": {
+      "n": 80,
+      "correct_count": 30,
+      "accuracy": 0.375,
+      "invalid_or_abstained": 30,
+      "hallucination_recall": 0.125
+    },
+    "nli_gated": {
+      "n": 80,
+      "correct_count": 33,
+      "accuracy": 0.4125,
+      "invalid_or_abstained": 28,
+      "hallucination_recall": 0.325
+    },
+    "nli_contextual": {
+      "n": 80,
+      "correct_count": 35,
+      "accuracy": 0.4375,
+      "invalid_or_abstained": 25,
+      "hallucination_recall": 0.325
+    }
+  },
+  "binary_faithfulness": {
+    "grounded_llm": {
+      "n": 80,
+      "correct_count": 65,
+      "accuracy": 0.8125,
+      "invalid_or_abstained": 0,
+      "hallucination_recall": 0.675
+    },
+    "nli_only": {
+      "n": 80,
+      "correct_count": 49,
+      "accuracy": 0.6125,
+      "invalid_or_abstained": 0,
+      "hallucination_recall": 0.725
+    },
+    "full": {
+      "n": 80,
+      "correct_count": 42,
+      "accuracy": 0.525,
+      "invalid_or_abstained": 0,
+      "hallucination_recall": 0.4
+    },
+    "no_rules": {
+      "n": 80,
+      "correct_count": 47,
+      "accuracy": 0.5875,
+      "invalid_or_abstained": 0,
+      "hallucination_recall": 0.55
+    },
+    "nli_gated": {
+      "n": 80,
+      "correct_count": 49,
+      "accuracy": 0.6125,
+      "invalid_or_abstained": 0,
+      "hallucination_recall": 0.725
+    },
+    "nli_contextual": {
+      "n": 80,
+      "correct_count": 51,
+      "accuracy": 0.6375,
+      "invalid_or_abstained": 0,
+      "hallucination_recall": 0.725
+    }
+  }
+}

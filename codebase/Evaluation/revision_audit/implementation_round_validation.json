@@ -1,0 +1,25 @@
+{
+  "status": "passed_engineering_milestone_not_scientific_completion",
+  "regression_tests": {
+    "passed": 71,
+    "evidence": "unittest discovery completed successfully in the final implementation round"
+  },
+  "python_syntax_files": 101,
+  "archive_verified_files": 108,
+  "archive": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/release_staging/realitycheck_source_revision_20261123.zip",
+    "bytes": 214930,
+    "sha256": "25bdcbb8b5f8bdee5103b49854c16fdb2e353ebd3ab5787ae652941969d64559"
+  },
+  "fever_primary_scorer_parity_cases": 60,
+  "compiled_development_rows": 48,
+  "figure_accuracy_and_interval_matches": 28,
+  "heldout_model_evaluation_performed": false,
+  "live_runs": [
+    "grounded_adapter_integration_v1",
+    "local_qwen_development_smoke_v1",
+    "local_qwen_grounded_repair_smoke_v1",
+    "local_qwen_grounded_repair_smoke_v2"
+  ],
+  "scope_note": "Live integration and zero-new-call resume passed. Repair smokes withheld candidates; independent correction gains remain unestablished."
+}

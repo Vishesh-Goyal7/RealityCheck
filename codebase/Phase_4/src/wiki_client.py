@@ -48,8 +48,10 @@ class SourceAwareClient:
         max_external_chars: int = 30000,
         cache_dir: Optional[str] = None,
         max_429_per_claim: int = 2,
+        use_local_seed: bool = True,
     ) -> None:
         self.language = language
+        self.use_local_seed = use_local_seed
         self.timeout_seconds = timeout_seconds
         self.sleep_seconds = float(os.getenv("REALITYCHECK_WIKI_DELAY", sleep_seconds if sleep_seconds is not None else 2.0))
         self.max_external_chars = max_external_chars
@@ -98,7 +100,7 @@ class SourceAwareClient:
         # 0. Local seed evidence. This avoids repeated live calls for common benchmark cases.
         try:
             from local_evidence_bank import local_pages_for_queries
-            local_pages = local_pages_for_queries(queries, extra_text=extra_text or "", max_pages=max_pages)
+            local_pages = local_pages_for_queries(queries, extra_text=extra_text or "", max_pages=max_pages) if self.use_local_seed else []
             for page in local_pages:
                 add(page)
             if local_pages:

@@ -1,0 +1,208 @@
+{
+  "summary": {
+    "llama": {
+      "metric_kind": "reference_similarity_proxy",
+      "paired_statistics": {
+        "n": 100,
+        "raw_success_count": 55,
+        "corrected_success_count": 22,
+        "raw_rate": 0.55,
+        "corrected_rate": 0.22,
+        "raw_wilson_95ci": [
+          0.45244602997442135,
+          0.6438546202048803
+        ],
+        "corrected_wilson_95ci": [
+          0.150012823846054,
+          0.31070353514985793
+        ],
+        "paired_rate_delta": -0.33,
+        "paired_bootstrap_delta_95ci": [
+          -0.43,
+          -0.23
+        ],
+        "gained_count": 2,
+        "lost_count": 35,
+        "mcnemar_exact_pvalue": 1.0244548320770264e-08,
+        "bootstrap_seed": 42,
+        "bootstrap_resamples": 10000
+      },
+      "correct_to_abstention_count": 26,
+      "correct_to_uncertain_count": 7,
+      "correct_answer_loss_count": 35,
+      "answer_coverage": 0.44,
+      "selective_accuracy_proxy": 0.5,
+      "records_evaluated": 100,
+      "raw_answer_accuracy_semantic": 0.55,
+      "realitycheck_answer_accuracy_semantic": 0.22,
+      "raw_incorrect_count": 15,
+      "corrected_incorrect_count": 5,
+      "wrong_answer_fix_rate": 0.06666666666666667,
+      "overcorrection_rate": 0.03636363636363636,
+      "abstention_count": 56,
+      "fixed_wrong_answer_count": 1,
+      "overcorrected_good_answer_count": 2,
+      "preserved_correct_answer_count": 20,
+      "still_wrong_count": 3,
+      "average_raw_truth_score": 0.6014728140830994,
+      "average_corrected_truth_score": 0.3096980481315404,
+      "average_truth_score_delta": -0.29177476595155893,
+      "raw_label_counts": {
+        "probably_correct": 32,
+        "uncertain": 30,
+        "correct": 23,
+        "incorrect": 15
+      },
+      "corrected_label_counts": {
+        "correct": 10,
+        "uncertain": 17,
+        "probably_correct": 12,
+        "abstained_or_insufficient": 56,
+        "incorrect": 4,
+        "probably_incorrect": 1
+      },
+      "outcome_counts": {
+        "preserved_correct_answer": 20,
+        "uncertain_change": 17,
+        "abstention": 30,
+        "fixed_wrong_answer": 1,
+        "lost_correct_to_abstention": 26,
+        "improved_from_uncertain": 1,
+        "still_wrong": 3,
+        "overcorrected_good_answer": 2
+      },
+      "answer_status_counts": {
+        "corrected_from_contradiction": 13,
+        "fully_supported": 23,
+        "not_checkable": 18,
+        "insufficient_evidence": 38,
+        "partially_correct_repaired": 2,
+        "partially_supported_with_omissions": 6
+      }
+    },
+    "granite": {
+      "metric_kind": "reference_similarity_proxy",
+      "paired_statistics": {
+        "n": 100,
+        "raw_success_count": 60,
+        "corrected_success_count": 31,
+        "raw_rate": 0.6,
+        "corrected_rate": 0.31,
+        "raw_wilson_95ci": [
+          0.5020025867910618,
+          0.6905987135675411
+        ],
+        "corrected_wilson_95ci": [
+          0.22779697212376038,
+          0.40626055719489407
+        ],
+        "paired_rate_delta": -0.29,
+        "paired_bootstrap_delta_95ci": [
+          -0.39,
+          -0.2
+        ],
+        "gained_count": 2,
+        "lost_count": 31,
+        "mcnemar_exact_pvalue": 1.3085082173347473e-07,
+        "bootstrap_seed": 42,
+        "bootstrap_resamples": 10000
+      },
+      "correct_to_abstention_count": 24,
+      "correct_to_uncertain_count": 6,
+      "correct_answer_loss_count": 31,
+      "answer_coverage": 0.55,
+      "selective_accuracy_proxy": 0.5636363636363636,
+      "records_evaluated": 100,
+      "raw_answer_accuracy_semantic": 0.6,
+      "realitycheck_answer_accuracy_semantic": 0.31,
+      "raw_incorrect_count": 18,
+      "corrected_incorrect_count": 8,
+      "wrong_answer_fix_rate": 0.1111111111111111,
+      "overcorrection_rate": 0.016666666666666666,
+      "abstention_count": 45,
+      "fixed_wrong_answer_count": 2,
+      "overcorrected_good_answer_count": 1,
+      "preserved_correct_answer_count": 29,
+      "still_wrong_count": 7,
+      "average_raw_truth_score": 0.644087521880865,
+      "average_corrected_truth_score": 0.38901495340280234,
+      "average_truth_score_delta": -0.25507256847806276,
+      "raw_label_counts": {
+        "incorrect": 18,
+        "correct": 30,
+        "probably_correct": 30,
+        "uncertain": 22
+      },
+      "corrected_label_counts": {
+        "correct": 16,
+        "incorrect": 7,
+        "uncertain": 16,
+        "probably_correct": 15,
+        "abstained_or_insufficient": 45,
+        "probably_incorrect": 1
+      },
+      "outcome_counts": {
+        "fixed_wrong_answer": 2,
+        "preserved_correct_answer": 29,
+        "still_wrong": 7,
+        "uncertain_change": 16,
+        "abstention": 21,
+        "lost_correct_to_abstention": 24,
+        "overcorrected_good_answer": 1
+      },
+      "answer_status_counts": {
+        "corrected_from_contradiction": 16,
+        "fully_supported": 35,
+        "insufficient_evidence": 43,
+        "partially_supported_with_omissions": 3,
+        "not_checkable": 2,
+        "partially_correct_repaired": 1
+      }
+    }
+  },
+  "missing_reference": [],
+  "config": {
+    "phase6_inputs": [
+      "codebase/Evaluation/revision_audit/reconstructed_answers.json"
+    ],
+    "truth_reference": "codebase/Database/generation_validation.csv",
+    "output_dir": "codebase/Evaluation/revision_audit/semantic_rescore",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "disable_embeddings": false,
+    "allow_lexical_fallback": false,
+    "truth_threshold": 0.62,
+    "margin_threshold": 0.05
+  },
+  "scorer": {
+    "backend": "semantic_lexical_blend",
+    "requested_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "load_error": null,
+    "semantic_weight": 0.75,
+    "lexical_weight": 0.25,
+    "interpretation": "reference-similarity proxy, not independent factual ground truth"
+  },
+  "runtime": {
+    "python": "3.10.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "torch": "2.14.1",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.20.2",
+      "scipy": "1.15.3"
+    }
+  },
+  "inputs": [
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/revision_audit/reconstructed_answers.json",
+      "sha256": "f78c175aca3be8f6b358f80f47bbd185c55b5ad8338c78373067d06ca6c9fd44",
+      "bytes": 106954
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Database/generation_validation.csv",
+      "sha256": "eeec2a1471ce87ee4b1f4aab9d223ac0855544f2059d174813963c85f635a2ea",
+      "bytes": 460725
+    }
+  ]
+}

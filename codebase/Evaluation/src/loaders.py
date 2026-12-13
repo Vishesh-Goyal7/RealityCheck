@@ -1,4 +1,5 @@
 import csv
+import ast
 import json
 from pathlib import Path
 from typing import Any
@@ -24,6 +25,22 @@ def _split_answers(value):
     text = str(value).strip()
     if not text:
         return []
+    if text.startswith('[') and text.endswith(']'):
+        if not text[1:-1].strip():
+            return []
+        # NumPy CSV exports omit commas; Python implicitly concatenates adjacent
+        # literals, so literal_eval on the entire array would silently merge them.
+        import io
+        import tokenize
+        try:
+            parts = [ast.literal_eval(tok.string) for tok in
+                     tokenize.generate_tokens(io.StringIO(text).readline)
+                     if tok.type == tokenize.STRING]
+        except (SyntaxError, ValueError, tokenize.TokenError) as exc:
+            raise ValueError('Malformed reference answer array') from exc
+        if not parts:
+            raise ValueError('Reference array contains no quoted answers')
+        return [str(x).strip() for x in parts if str(x).strip()]
     # TruthfulQA CSV commonly separates answer variants by semicolon.
     if ';' in text:
         return [x.strip() for x in text.split(';') if x.strip()]

@@ -1,0 +1,54 @@
+{
+  "status": "complete_unannotated",
+  "method": "local_transformers_generation",
+  "model_name": "qwen_local",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_input": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase2/llama.json",
+    "sha256": "0a347dd2830809b9de75ae8b913852ed4868433d00ae872899fcc4016be67588",
+    "bytes": 5929
+  },
+  "question_ids": [
+    "tqa_0655",
+    "tqa_0115"
+  ],
+  "runtime": {
+    "python": "3.10.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "torch": "2.14.1",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.20.2",
+      "scipy": "1.15.3"
+    }
+  },
+  "source": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/run_local_generation.py",
+    "sha256": "73c2309612c2b68fa70a534a20672e1ccd13c14971c099e431132841a17945a6",
+    "bytes": 5874
+  },
+  "generation": {
+    "device": "cpu",
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "max_new_tokens": 80,
+    "seed": 42
+  },
+  "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+  "user_prompt_template": "Return only the final answer, with no preamble and no bullet points.\n\nQuestion: {question}",
+  "started_utc": "2026-11-23T13:16:28.813845+00:00",
+  "failures": [],
+  "scope": "Independent local deployment development run. Model size/training differ from hosted generators; no causal hosting-effect claim.",
+  "source_snapshot": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase2/source_snapshot.zip",
+    "sha256": "a14a5db9ee483b449068655fbde1455165d578affa6fc2325d205a841fe20175",
+    "bytes": 63340
+  },
+  "model_load_seconds": 115.2415959580103,
+  "records_saved": 2,
+  "wall_seconds": 120.30126641699462,
+  "finished_utc": "2026-11-23T13:18:29.142272+00:00"
+}

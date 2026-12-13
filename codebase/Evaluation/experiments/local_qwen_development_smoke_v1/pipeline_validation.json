@@ -1,0 +1,79 @@
+{
+  "scope": "development local deployment smoke; no independent accuracy labels",
+  "commands": [
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "codebase/Phase_3/src/phase3_runner.py",
+        "--input",
+        "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase2/qwen_local.json",
+        "--output",
+        "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase3/qwen_local.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.032707749982364476
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "codebase/Phase_4/src/phase4_runner.py",
+        "--inputs",
+        "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase3/qwen_local.json",
+        "--output-dir",
+        "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase4",
+        "--disable-local-seed"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 132.67119512500358
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "codebase/Phase_5/src/phase5_runner.py",
+        "--inputs",
+        "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase4/qwen_local_with_evidence_final.json",
+        "--output-dir",
+        "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase5",
+        "--verification-policy",
+        "nli_gated",
+        "--claim-context",
+        "declarative",
+        "--nli-device",
+        "cpu",
+        "--no-strict-preflight",
+        "--reference-date",
+        "2026-11-23"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.190734833013266
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "codebase/Phase_6/src/phase6_runner.py",
+        "--inputs",
+        "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase5/qwen_local_with_verification.json",
+        "--output-dir",
+        "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase6",
+        "--disable-templates"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.039813916984712705
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "codebase/Evaluation/src/export_correction_annotations.py",
+        "--phase6-inputs",
+        "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase6/qwen_local_with_corrected_answers.json",
+        "--condition",
+        "local_qwen_seed_free_gated_context_no_templates",
+        "--output-dir",
+        "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/correction_review"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.05016854198765941
+    }
+  ],
+  "status": "complete_unannotated"
+}

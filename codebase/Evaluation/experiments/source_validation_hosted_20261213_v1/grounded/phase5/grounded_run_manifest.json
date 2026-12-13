@@ -1,0 +1,123 @@
+{
+  "identity": {
+    "schema_version": 1,
+    "model_id": "meta-llama/llama-3-3-70b-instruct",
+    "config": {
+      "nli_model": "cross-encoder/nli-deberta-v3-base",
+      "nli_revision": null,
+      "nli_device": null,
+      "support_threshold": 0.65,
+      "contradiction_threshold": 0.65,
+      "margin": 0.08,
+      "reference_date": "2026-11-23",
+      "max_chunks": 5,
+      "min_evidence_score": 0.52,
+      "min_input_evidence_coverage": 0.5,
+      "review_margin": 0.2,
+      "no_strict_preflight": true,
+      "limit_records": null,
+      "disable_rules": false,
+      "disable_aggregation": false,
+      "verification_policy": "legacy",
+      "claim_context": "legacy",
+      "backend": "grounded",
+      "grounded_model": "llama",
+      "max_llm_calls": 6
+    },
+    "client_config": {
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "timeout_seconds": 120,
+      "max_completion_tokens": 160,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "time_limit_ms": 120000,
+      "use_chat_api": true,
+      "chat_api_version": "2024-10-08",
+      "text_api_version": "2024-10-10"
+    },
+    "inputs": [
+      {
+        "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase4/llama_with_evidence_final.json",
+        "sha256": "9a1c523324573143e5f4c55d278f1ad2ea990e48041afcc971b1a5832f3e6a11"
+      },
+      {
+        "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase4/mistral_with_evidence_final.json",
+        "sha256": "881048d040717573c7b1577ca0c497a7238b07997f4fdec3d49f365097f44a2a"
+      }
+    ],
+    "source_sha256": {
+      "checkpoint.py": "36e87cd786515dd5259b1396d3e3f0658958b91470ae0ceff18506ff4990f353",
+      "claim_verifier.py": "f8dc3388be6bd41be9e2ed8e49c8e20ba8e007dd7fbc6907dca78a68318185b1",
+      "evidence_filter.py": "61cc6286ca488d5a53905deb50d34cb29723951bb0b0f2f45e26299e99c76c40",
+      "grounded_policy.py": "47a257df757701f3b79868f40ee8171a682fe1b88a1956580d185e5b51ff9ea8",
+      "grounded_verifier.py": "f4a651c1fb3e256b0b458de605027a24e7e6901bc8ccc3b4b418b4a8d4012600",
+      "io_utils.py": "4443c42d8850184c42d7bc1bd7f6c35fca5b14938717bbd3a01c5a8f93623737",
+      "nli_policy.py": "c58326bd1d7bec685049687e8566c2655eea13fb651ffb3646a8c5110b312945",
+      "nli_verifier.py": "b434b1e69845e427097d4653c502474f68e3156962da7db961b4db729c6e5bd9",
+      "phase5_runner.py": "53ad6c853c55abebab751fad67b7487f12d8bf20ed324bb2ccb9900606c95ecd",
+      "preflight.py": "76f45cc4fa8fcfd4c6084a704cabe84c7b53fcbc3b86e96168e39c20fd9078a8",
+      "qa_context.py": "61a3327e12848f7c8b3adb3bae3dfb63ba2b8f82d30182906abc8b70d5aa3fb3",
+      "temporal_verifier.py": "b92c6556661dc47a0a7e8359b53acf409b5db55a1f95c6b61af5a330364238d4",
+      "verification_io.py": "c6d8da57e0f7ab2ef817ab4fee3f246fddebd02d28782582819ea3706bd3cf97"
+    },
+    "client_source_sha256": {
+      "Phase_2/src/config.py": "66de75b52ad459264b28a414b3cdbe91105ff669e8d789e56d83a5504915ba0b",
+      "Phase_2/src/dataset_loader.py": "04e2432b9a5e7f75cadc536def2de9b94b5c403dc3a5a6e509433d3bb412e4ef",
+      "Phase_2/src/experiment_runner.py": "6cab3365a4f96bc7820716b40c224392763284d9ffbbf316b30e97332922434d",
+      "Phase_2/src/model_clients/local_transformers_client.py": "a30c7d1af6953b43766fd5df80a336dbfdb491620dde316131f58c06c4f601f7",
+      "Phase_2/src/model_clients/watsonx_client.py": "78a82fad2ab2faf0b7c461e5e6799cf87fbfc85da1402a49c3ae6e4dfe76d190",
+      "Phase_2/src/output_cleaner.py": "976a0a39b9b19f371042715fccebb9fe5468890692bf836bb78d43f0f9d19559",
+      "Phase_2/src/response_generator.py": "8d0640d25e7a3c0b84c0d409a15cd2bb2524ae6770697dfefff9fdb26d78fc3e"
+    },
+    "python": "3.10.18 (main, Jun  3 2025, 18:23:41) [Clang 17.0.0 (clang-1700.0.13.3)]",
+    "packages": {
+      "requests": "2.34.2",
+      "python-dotenv": "1.2.4",
+      "ibm-watsonx-ai": "1.3.42"
+    }
+  },
+  "sessions": [
+    {
+      "resume": false,
+      "wall_seconds": 2.9227535420068307
+    }
+  ],
+  "source_snapshot_sha256": "a72731b7ab38da10f0d0b10bc80a5aae45040dfe317e98d9598efd3e04a57f44",
+  "status": "complete_with_explicit_review_outcomes",
+  "checkpoint": {
+    "reserved_request_attempts": 5,
+    "request_states": {
+      "complete": 5
+    },
+    "checkpointed_records": 4,
+    "responses_received": 0,
+    "review_after_request_count": 5,
+    "reported_usage": {
+      "prompt_tokens": {
+        "reported_requests": 0,
+        "sum_where_reported": 0
+      },
+      "completion_tokens": {
+        "reported_requests": 0,
+        "sum_where_reported": 0
+      },
+      "total_tokens": {
+        "reported_requests": 0,
+        "sum_where_reported": 0
+      }
+    },
+    "completed_request_latency_seconds": 2.8488505850109505,
+    "usage_scope": "Observed verifier requests only; not total pipeline cost or billed-dollar accounting. Interrupted usage may be unknown.",
+    "interruption_policy": "Never resend a pending or completed request automatically; pending requires review."
+  },
+  "outputs": [
+    {
+      "path": "codebase/Evaluation/experiments/source_validation_hosted_20261213_v1/grounded/phase5/llama_with_verification.json",
+      "sha256": "fdef623a9f184597b713051ca4f09b36cfb724127e73a61f1bf407c396da5ed2"
+    },
+    {
+      "path": "codebase/Evaluation/experiments/source_validation_hosted_20261213_v1/grounded/phase5/mistral_with_verification.json",
+      "sha256": "69b55c8c8c71c9c5cce25e0530d10b027f5bcf36d3e1639e2d494a8832c843cf"
+    }
+  ]
+}

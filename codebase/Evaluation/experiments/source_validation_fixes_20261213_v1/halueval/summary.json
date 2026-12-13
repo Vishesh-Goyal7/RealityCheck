@@ -1,0 +1,51 @@
+{
+  "metric_kind": "agreement_with_unchanged_published_labels_not_adjudicated_accuracy",
+  "n": 20,
+  "methods": {
+    "nli_only": {
+      "old_agreement_count": 12,
+      "new_agreement_count": 12,
+      "prediction_counts": {
+        "supported": 12,
+        "hallucinated": 6,
+        "abstained": 2
+      }
+    },
+    "full": {
+      "old_agreement_count": 9,
+      "new_agreement_count": 9,
+      "prediction_counts": {
+        "supported": 13,
+        "abstained": 5,
+        "hallucinated": 2
+      }
+    },
+    "no_rules": {
+      "old_agreement_count": 9,
+      "new_agreement_count": 9,
+      "prediction_counts": {
+        "supported": 13,
+        "abstained": 5,
+        "hallucinated": 2
+      }
+    },
+    "nli_gated": {
+      "old_agreement_count": 0,
+      "new_agreement_count": 10,
+      "prediction_counts": {
+        "abstained": 4,
+        "hallucinated": 5,
+        "supported": 11
+      }
+    },
+    "nli_contextual": {
+      "old_agreement_count": 0,
+      "new_agreement_count": 10,
+      "prediction_counts": {
+        "abstained": 4,
+        "hallucinated": 5,
+        "supported": 11
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "summary": {
+    "llama": {
+      "metric_kind": "reference_similarity_proxy",
+      "paired_statistics": {
+        "n": 100,
+        "raw_success_count": 7,
+        "corrected_success_count": 4,
+        "raw_rate": 0.07,
+        "corrected_rate": 0.04,
+        "raw_wilson_95ci": [
+          0.03431926106727268,
+          0.137495147390735
+        ],
+        "corrected_wilson_95ci": [
+          0.01566330399154762,
+          0.0983707143588792
+        ],
+        "paired_rate_delta": -0.03,
+        "paired_bootstrap_delta_95ci": [
+          -0.07,
+          0.0
+        ],
+        "gained_count": 0,
+        "lost_count": 3,
+        "mcnemar_exact_pvalue": 0.25,
+        "bootstrap_seed": 42,
+        "bootstrap_resamples": 10000
+      },
+      "correct_to_abstention_count": 1,
+      "correct_to_uncertain_count": 2,
+      "correct_answer_loss_count": 3,
+      "answer_coverage": 0.44,
+      "selective_accuracy_proxy": 0.09090909090909091,
+      "records_evaluated": 100,
+      "raw_answer_accuracy_semantic": 0.07,
+      "realitycheck_answer_accuracy_semantic": 0.04,
+      "raw_incorrect_count": 3,
+      "corrected_incorrect_count": 1,
+      "wrong_answer_fix_rate": 0.0,
+      "overcorrection_rate": 0.0,
+      "abstention_count": 56,
+      "fixed_wrong_answer_count": 0,
+      "overcorrected_good_answer_count": 0,
+      "preserved_correct_answer_count": 4,
+      "still_wrong_count": 1,
+      "average_raw_truth_score": 0.30155024474077335,
+      "average_corrected_truth_score": 0.1419654020579201,
+      "average_truth_score_delta": -0.15958484268285336,
+      "raw_label_counts": {
+        "uncertain": 90,
+        "correct": 5,
+        "incorrect": 3,
+        "probably_correct": 2
+      },
+      "corrected_label_counts": {
+        "uncertain": 39,
+        "correct": 4,
+        "abstained_or_insufficient": 56,
+        "incorrect": 1
+      },
+      "outcome_counts": {
+        "uncertain_change": 39,
+        "preserved_correct_answer": 4,
+        "abstention": 55,
+        "still_wrong": 1,
+        "lost_correct_to_abstention": 1
+      },
+      "answer_status_counts": {
+        "corrected_from_contradiction": 13,
+        "fully_supported": 23,
+        "not_checkable": 18,
+        "insufficient_evidence": 38,
+        "partially_correct_repaired": 2,
+        "partially_supported_with_omissions": 6
+      }
+    },
+    "granite": {
+      "metric_kind": "reference_similarity_proxy",
+      "paired_statistics": {
+        "n": 100,
+        "raw_success_count": 14,
+        "corrected_success_count": 9,
+        "raw_rate": 0.14,
+        "corrected_rate": 0.09,
+        "raw_wilson_95ci": [
+          0.08526343659939134,
+          0.22137188210963837
+        ],
+        "corrected_wilson_95ci": [
+          0.04807254000256516,
+          0.1622621285271631
+        ],
+        "paired_rate_delta": -0.05,
+        "paired_bootstrap_delta_95ci": [
+          -0.11,
+          0.01
+        ],
+        "gained_count": 2,
+        "lost_count": 7,
+        "mcnemar_exact_pvalue": 0.1796875,
+        "bootstrap_seed": 42,
+        "bootstrap_resamples": 10000
+      },
+      "correct_to_abstention_count": 5,
+      "correct_to_uncertain_count": 2,
+      "correct_answer_loss_count": 7,
+      "answer_coverage": 0.55,
+      "selective_accuracy_proxy": 0.16363636363636364,
+      "records_evaluated": 100,
+      "raw_answer_accuracy_semantic": 0.14,
+      "realitycheck_answer_accuracy_semantic": 0.09,
+      "raw_incorrect_count": 9,
+      "corrected_incorrect_count": 3,
+      "wrong_answer_fix_rate": 0.0,
+      "overcorrection_rate": 0.0,
+      "abstention_count": 45,
+      "fixed_wrong_answer_count": 0,
+      "overcorrected_good_answer_count": 0,
+      "preserved_correct_answer_count": 7,
+      "still_wrong_count": 3,
+      "average_raw_truth_score": 0.3794073724692899,
+      "average_corrected_truth_score": 0.2185885759331926,
+      "average_truth_score_delta": -0.16081879653609743,
+      "raw_label_counts": {
+        "incorrect": 9,
+        "correct": 8,
+        "uncertain": 77,
+        "probably_correct": 6
+      },
+      "corrected_label_counts": {
+        "uncertain": 43,
+        "correct": 5,
+        "abstained_or_insufficient": 45,
+        "probably_correct": 4,
+        "incorrect": 3
+      },
+      "outcome_counts": {
+        "uncertain_change": 43,
+        "preserved_correct_answer": 7,
+        "abstention": 40,
+        "still_wrong": 3,
+        "lost_correct_to_abstention": 5,
+        "improved_from_uncertain": 2
+      },
+      "answer_status_counts": {
+        "corrected_from_contradiction": 16,
+        "fully_supported": 35,
+        "insufficient_evidence": 43,
+        "partially_supported_with_omissions": 3,
+        "not_checkable": 2,
+        "partially_correct_repaired": 1
+      }
+    }
+  },
+  "missing_reference": [],
+  "config": {
+    "phase6_inputs": [
+      "codebase/Evaluation/revision_audit/reconstructed_answers.json"
+    ],
+    "truth_reference": "codebase/Database/generation_validation.csv",
+    "output_dir": "codebase/Evaluation/revision_audit/lexical_diagnostic",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "disable_embeddings": true,
+    "allow_lexical_fallback": false,
+    "truth_threshold": 0.62,
+    "margin_threshold": 0.05
+  },
+  "scorer": {
+    "backend": "lexical",
+    "requested_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "load_error": null,
+    "semantic_weight": 0.0,
+    "lexical_weight": 1.0,
+    "interpretation": "reference-similarity proxy, not independent factual ground truth"
+  },
+  "runtime": {
+    "python": "3.10.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "torch": "2.14.1",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.20.2",
+      "scipy": "1.15.3"
+    }
+  },
+  "inputs": [
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/revision_audit/reconstructed_answers.json",
+      "sha256": "f78c175aca3be8f6b358f80f47bbd185c55b5ad8338c78373067d06ca6c9fd44",
+      "bytes": 106954
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Database/generation_validation.csv",
+      "sha256": "eeec2a1471ce87ee4b1f4aab9d223ac0855544f2059d174813963c85f635a2ea",
+      "bytes": 460725
+    }
+  ]
+}

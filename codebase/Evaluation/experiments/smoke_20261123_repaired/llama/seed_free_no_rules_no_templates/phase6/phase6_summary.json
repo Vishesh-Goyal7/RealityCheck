@@ -1,0 +1,19 @@
+[
+  {
+    "input_file": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_rules_no_templates/phase5/llama_with_verification.json",
+    "output_json": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_rules_no_templates/phase6/llama_with_corrected_answers.json",
+    "records": 2,
+    "answers_changed": 1,
+    "answer_status_counts": {
+      "insufficient_evidence": 1,
+      "fully_supported": 1
+    },
+    "aggregate_claim_counts": {
+      "supported": 1,
+      "contradicted": 0,
+      "insufficient_evidence": 1,
+      "skipped_non_checkable": 0,
+      "total": 2
+    }
+  }
+]

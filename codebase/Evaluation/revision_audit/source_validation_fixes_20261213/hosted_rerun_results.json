@@ -1,0 +1,31 @@
+{
+  "status": "blocked_ibm_account",
+  "valid_for_scientific_scoring": false,
+  "provider": "IBM WatsonX",
+  "endpoint": "https://us-south.ml.cloud.ibm.com",
+  "authorization_date": "2026-12-13",
+  "authorized_inference_attempt_cap": 32,
+  "durable_request_reservations": 11,
+  "reservation_counts_by_stage": {
+    "rag": 2,
+    "cove": 2,
+    "grounded": 5,
+    "repair": 2
+  },
+  "successful_model_responses": 0,
+  "model_inference_requests_reached": 0,
+  "authentication": {
+    "http_status": 400,
+    "error_code": "BXNIM0434E",
+    "sanitized_message": "Cannot log in to the account because it is blocked.",
+    "diagnosis": "IBM IAM authentication failed before chat/generation POST. Read-only catalog diagnosis also stopped at IAM; no catalog was retrieved."
+  },
+  "remaining_reservations_conservative": 21,
+  "reported_model_token_usage": 0,
+  "billing": "No generation usage reported; invoice charges not independently checked.",
+  "interpretation": "Baseline files are empty. Grounded and repair files contain technical-failure/review artifacts, not valid detector judgments or successful experimental reruns. Do not score these artifacts as model abstentions or replace earlier valid results.",
+  "saved_inputs_unchanged": true,
+  "source_snapshot_preserved": true,
+  "next_action": "Author must resolve the IBM account block. Existing approval persists; any continuation must account for all 11 reservations and stay within the total 32 cap.",
+  "runner_followup": "Added fail-fast handling for IAM authentication failure to avoid additional provider requests after the first authentication rejection; no rerun executed after this code change."
+}

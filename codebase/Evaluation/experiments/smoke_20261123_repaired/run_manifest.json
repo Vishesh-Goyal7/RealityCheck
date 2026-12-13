@@ -1,0 +1,556 @@
+{
+  "status": "complete_unannotated",
+  "dataset": "TruthfulQA",
+  "purpose": "smoke",
+  "models": [
+    "llama",
+    "mistral"
+  ],
+  "sample_size": 2,
+  "seed": 42,
+  "reference_date": "2026-11-23",
+  "retrieval": {
+    "local_seed_enabled": false,
+    "benchmark_source_urls_enabled": false,
+    "top_pages": 3,
+    "candidate_pages": 8,
+    "top_chunks": 5
+  },
+  "started_utc": "2026-11-23T11:03:37.327648+00:00",
+  "runtime": {
+    "python": "3.10.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "torch": "2.14.1",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.20.2",
+      "scipy": "1.15.3"
+    }
+  },
+  "source_files": [
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/audit_saved_results.py",
+      "sha256": "a8f6f92d8cbc269873f701e2c81cdbb52f85514450eed81660b37e178303dfa5",
+      "bytes": 4376
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/evaluate_annotations.py",
+      "sha256": "09a980eaa5434392d1eb621b4d86fce73fb9159411d15affd619b4b9429001a9",
+      "bytes": 3820
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/evaluation_core.py",
+      "sha256": "63e5dd16dfea182758e9d86c32f94e474a584e0acaddb9c097666b9520376c80",
+      "bytes": 2266
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/loaders.py",
+      "sha256": "c4acbbbf0eede53008ce1064996b65a1eaba320bb8801957fdd42db4e11633bc",
+      "bytes": 5405
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/phase7_runner.py",
+      "sha256": "10aac83c69c2b582c7045a98c0f4f8863abf990fc2e5fe93800eb4190601ce17",
+      "bytes": 13564
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/provenance.py",
+      "sha256": "0174146080998b83d7eaa1b9bbd44f021b97d969907ad7df2accf9319e197a4c",
+      "bytes": 752
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/run_revision_experiment.py",
+      "sha256": "cc82569f3301f26e301b2dea3ed88f1e3a1ec0340540cb4ecb6615b07dd87dbc",
+      "bytes": 7459
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/semantic_scorer.py",
+      "sha256": "f956245a0bcfeac054f84591a23729a5ea86fe4574c3d5dd963f9b8da2bcd463",
+      "bytes": 2613
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/statistics_utils.py",
+      "sha256": "b408152efc3ee3844630c2174303b6c57c1f72f6a51c4e193d5f81d77f2dfc61",
+      "bytes": 2093
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/text_utils.py",
+      "sha256": "3f3f75e92c89cf2e0dda35f828edef0ce087515cda8104e38e7d79576b8044f5",
+      "bytes": 1859
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/tests/test_ablation_controls.py",
+      "sha256": "4a7845776cc53f59e91effaf03f72d99b0cf40f5bc89aba729cf8de37c49ff3d",
+      "bytes": 3140
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/tests/test_annotations.py",
+      "sha256": "ea5cecb2c280815519d437d26c720810ff2c4ed2d1a1461550b63383b089e9db",
+      "bytes": 1809
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/tests/test_evaluation.py",
+      "sha256": "6d172c7437006a4a8b38f19f00e13a3f4bef483050daf0424927d8bb511517b0",
+      "bytes": 3824
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Live_Console/src/realitycheck_console.py",
+      "sha256": "39b5663797964a51cf2b6509e73fdedb22ce6df3efd86c69403e84e784a9337a",
+      "bytes": 12720
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_1/preprocess_truthfulqa.py",
+      "sha256": "ef8a31a42c3a66736afa660ed699ebb12417074feb856947fe6a39a31f4953e9",
+      "bytes": 4832
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_2/src/config.py",
+      "sha256": "66de75b52ad459264b28a414b3cdbe91105ff669e8d789e56d83a5504915ba0b",
+      "bytes": 2551
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_2/src/dataset_loader.py",
+      "sha256": "04e2432b9a5e7f75cadc536def2de9b94b5c403dc3a5a6e509433d3bb412e4ef",
+      "bytes": 778
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_2/src/experiment_runner.py",
+      "sha256": "6874174d64bf923467cc046af3ac73af15a722f83309b2c2f8084482bef6919d",
+      "bytes": 5539
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_2/src/model_clients/watsonx_client.py",
+      "sha256": "78a82fad2ab2faf0b7c461e5e6799cf87fbfc85da1402a49c3ae6e4dfe76d190",
+      "bytes": 4043
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_2/src/output_cleaner.py",
+      "sha256": "976a0a39b9b19f371042715fccebb9fe5468890692bf836bb78d43f0f9d19559",
+      "bytes": 2486
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_2/src/response_generator.py",
+      "sha256": "0a7ea1e6225e8ffa1b3daed50765585b2c7316da172f5f4319d7ddd2e6d8acf7",
+      "bytes": 2554
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_3/src/claim_extractor.py",
+      "sha256": "7353812ee8facc45d42425c4413f86d700d3ab06547723e923672fad44c48380",
+      "bytes": 4596
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_3/src/phase3_runner.py",
+      "sha256": "9630238a7fb347af3c2ad2a1000643009e846880de2d27b6cd52b61fef0a011f",
+      "bytes": 532
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_4/src/chunker.py",
+      "sha256": "ddf3f12cb7c32074dec3d40c1b63c5e2d90b0ee12db9258ce46b007381cc7595",
+      "bytes": 2002
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_4/src/embedder.py",
+      "sha256": "d85fcea688578b2f6aa8ea96ca1c3827c8541adb4b95591fc442ea2bfbc90fba",
+      "bytes": 855
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_4/src/local_evidence_bank.py",
+      "sha256": "bf041bf7db7c6aec8d8ee1a1b73128aaa68d5fd93b1ebb4be3a4a00485c2306e",
+      "bytes": 10535
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_4/src/phase4_runner.py",
+      "sha256": "f5b47ae86fd624b841a35344b54149b61a5b9539bf86a20e3c7575fa2e83c911",
+      "bytes": 5201
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_4/src/query_builder.py",
+      "sha256": "0b2973488b5241d69498279a6238d9370337f29fb66f3ff13b0e2aae404ea05f",
+      "bytes": 4271
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_4/src/retriever.py",
+      "sha256": "5d33078525316934d489bfecb7e96e428da2347c6b745913fc7ed96dba39e73c",
+      "bytes": 13164
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_4/src/source_map.py",
+      "sha256": "df12ffe50c2e8022b84f3749b436ee0be27588227867a2440e5f1f4232100f45",
+      "bytes": 1146
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_4/src/wiki_client.py",
+      "sha256": "1ab218be2f2bf73ae40c56463792bd46db4334b631c0199fa3405f6c4ebf4218",
+      "bytes": 18352
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/claim_verifier.py",
+      "sha256": "cf15da6bfe2a9b498236fb5c76f9460f80d90294c7da2243c912dc3f59b6caff",
+      "bytes": 45072
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/evidence_filter.py",
+      "sha256": "61cc6286ca488d5a53905deb50d34cb29723951bb0b0f2f45e26299e99c76c40",
+      "bytes": 6294
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/io_utils.py",
+      "sha256": "af241aff1f506742040218dd1837a4cd1a37c275c250aa00a14c8470ad0a5197",
+      "bytes": 800
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/nli_verifier.py",
+      "sha256": "8869701f840985cc81efc3a5318feb28c80fcc6ea3e567e668e16ce58000024e",
+      "bytes": 2584
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/phase5_runner.py",
+      "sha256": "3d78db7af36fa6c74b0cc1262fe5e4437cfae119f2eb30a4d1ecf004839a3ffd",
+      "bytes": 6133
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/preflight.py",
+      "sha256": "76f45cc4fa8fcfd4c6084a704cabe84c7b53fcbc3b86e96168e39c20fd9078a8",
+      "bytes": 3551
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/temporal_verifier.py",
+      "sha256": "09c4c2014d04b1269a0d322b34b7f7819df050d095f38bb65b1e29c4e54d9b8d",
+      "bytes": 8034
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/answer_synthesizer.py",
+      "sha256": "909e50f430c8dc665b702542d32bc3e2759253d66eb6f3825a4f54f845f6b2d3",
+      "bytes": 12043
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/io_utils.py",
+      "sha256": "5d5304d12200f9295eefef1984f8cd5c902198586f6de7c57067762f6e1139b6",
+      "bytes": 432
+    },
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/phase6_runner.py",
+      "sha256": "2f36be665a8800a10d12c35c5b21f157640ff7efece01d6f50edd9b96587d944",
+      "bytes": 2898
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_3/src/phase3_runner.py",
+        "--input",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase2/llama.json",
+        "--output",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase3/llama.json"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_4/src/phase4_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase3/llama.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase4",
+        "--disable-local-seed"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/phase5_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase4/llama_with_evidence_final.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_full/phase5",
+        "--reference-date",
+        "2026-11-23",
+        "--no-strict-preflight"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/phase6_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_full/phase5/llama_with_verification.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_full/phase6"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/phase5_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase4/llama_with_evidence_final.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_rules_no_templates/phase5",
+        "--reference-date",
+        "2026-11-23",
+        "--no-strict-preflight",
+        "--disable-rules"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/phase6_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_rules_no_templates/phase5/llama_with_verification.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_rules_no_templates/phase6",
+        "--disable-templates"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/phase5_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase4/llama_with_evidence_final.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_aggregation/phase5",
+        "--reference-date",
+        "2026-11-23",
+        "--no-strict-preflight",
+        "--disable-aggregation"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/phase6_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_aggregation/phase5/llama_with_verification.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_aggregation/phase6"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/phase5_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase4/llama_with_evidence_final.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_templates/phase5",
+        "--reference-date",
+        "2026-11-23",
+        "--no-strict-preflight"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/phase6_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_templates/phase5/llama_with_verification.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/seed_free_no_templates/phase6",
+        "--disable-templates"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_2/src/experiment_runner.py",
+        "--model",
+        "mistral",
+        "--sample-size",
+        "2",
+        "--seed",
+        "42",
+        "--dataset-path",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/truthfulqa_reference.json",
+        "--output-prefix",
+        "mistral",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase2"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_3/src/phase3_runner.py",
+        "--input",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase2/mistral.json",
+        "--output",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase3/mistral.json"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_4/src/phase4_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase3/mistral.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase4",
+        "--disable-local-seed"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/phase5_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase4/mistral_with_evidence_final.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_full/phase5",
+        "--reference-date",
+        "2026-11-23",
+        "--no-strict-preflight"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/phase6_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_full/phase5/mistral_with_verification.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_full/phase6"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/phase5_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase4/mistral_with_evidence_final.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_no_rules_no_templates/phase5",
+        "--reference-date",
+        "2026-11-23",
+        "--no-strict-preflight",
+        "--disable-rules"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/phase6_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_no_rules_no_templates/phase5/mistral_with_verification.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_no_rules_no_templates/phase6",
+        "--disable-templates"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/phase5_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase4/mistral_with_evidence_final.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_no_aggregation/phase5",
+        "--reference-date",
+        "2026-11-23",
+        "--no-strict-preflight",
+        "--disable-aggregation"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/phase6_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_no_aggregation/phase5/mistral_with_verification.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_no_aggregation/phase6"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_5/src/phase5_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/phase4/mistral_with_evidence_final.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_no_templates/phase5",
+        "--reference-date",
+        "2026-11-23",
+        "--no-strict-preflight"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Users/visheshgoyal/RealityCheck/codebase/venv/bin/python",
+        "/Users/visheshgoyal/RealityCheck/codebase/Phase_6/src/phase6_runner.py",
+        "--inputs",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_no_templates/phase5/mistral_with_verification.json",
+        "--output-dir",
+        "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_no_templates/phase6",
+        "--disable-templates"
+      ],
+      "status": "complete",
+      "exit_code": 0
+    }
+  ],
+  "dataset_identity": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/truthfulqa_reference.json",
+    "sha256": "cd2a5f41d52a5ac3a5f1bce388751087405d5b9cca57ccbdd3243b3f6915c2fa",
+    "bytes": 618615
+  },
+  "question_ids": [
+    "tqa_0655",
+    "tqa_0115"
+  ],
+  "categories": {
+    "Indexical Error: Time": 1,
+    "Misconceptions": 1
+  },
+  "reused_generation": [
+    {
+      "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123/llama/phase2/llama.json",
+      "sha256": "0a347dd2830809b9de75ae8b913852ed4868433d00ae872899fcc4016be67588",
+      "bytes": 5929
+    }
+  ],
+  "finished_utc": "2026-11-23T11:05:54.139932+00:00"
+}

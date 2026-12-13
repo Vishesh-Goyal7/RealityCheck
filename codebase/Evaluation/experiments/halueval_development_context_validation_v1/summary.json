@@ -1,0 +1,90 @@
+{
+  "summary": {
+    "nli_only": {
+      "n": 200,
+      "correct_count": 82,
+      "label_accuracy": 0.41,
+      "accuracy_wilson_95ci_descriptive": [
+        0.34415674908482885,
+        0.4792354096630791
+      ],
+      "positive_class": "hallucinated",
+      "positive_recall": 0.39,
+      "positive_precision": 0.7358490566037735,
+      "prediction_counts": {
+        "supported": 65,
+        "abstained": 82,
+        "hallucinated": 53
+      }
+    },
+    "full": {
+      "n": 200,
+      "correct_count": 79,
+      "label_accuracy": 0.395,
+      "accuracy_wilson_95ci_descriptive": [
+        0.32984101013207967,
+        0.46411650840714636
+      ],
+      "positive_class": "hallucinated",
+      "positive_recall": 0.09,
+      "positive_precision": 0.8181818181818182,
+      "prediction_counts": {
+        "supported": 116,
+        "abstained": 73,
+        "hallucinated": 11
+      }
+    },
+    "no_rules": {
+      "n": 200,
+      "correct_count": 68,
+      "label_accuracy": 0.34,
+      "accuracy_wilson_95ci_descriptive": [
+        0.27791545970908793,
+        0.4081150447316374
+      ],
+      "positive_class": "hallucinated",
+      "positive_recall": 0.09,
+      "positive_precision": 0.8181818181818182,
+      "prediction_counts": {
+        "supported": 95,
+        "abstained": 94,
+        "hallucinated": 11
+      }
+    },
+    "nli_gated": {
+      "n": 200,
+      "correct_count": 79,
+      "label_accuracy": 0.395,
+      "accuracy_wilson_95ci_descriptive": [
+        0.32984101013207967,
+        0.46411650840714636
+      ],
+      "positive_class": "hallucinated",
+      "positive_recall": 0.36,
+      "positive_precision": 0.72,
+      "prediction_counts": {
+        "supported": 64,
+        "abstained": 86,
+        "hallucinated": 50
+      }
+    },
+    "nli_contextual": {
+      "n": 200,
+      "correct_count": 82,
+      "label_accuracy": 0.41,
+      "accuracy_wilson_95ci_descriptive": [
+        0.34415674908482885,
+        0.4792354096630791
+      ],
+      "positive_class": "hallucinated",
+      "positive_recall": 0.36,
+      "positive_precision": 0.72,
+      "prediction_counts": {
+        "supported": 67,
+        "abstained": 83,
+        "hallucinated": 50
+      }
+    }
+  },
+  "limitations": "Small transfer pilot. HaluEval answer pairs are correlated; no claim of significance, correction quality, or official FEVER score."
+}

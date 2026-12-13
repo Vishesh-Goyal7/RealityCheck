@@ -1,0 +1,30 @@
+[
+  {
+    "input_file": "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase4/qwen_local_with_evidence_final.json",
+    "output_json": "codebase/Evaluation/experiments/local_qwen_development_smoke_v1/phase5/qwen_local_with_verification.json",
+    "records": 2,
+    "total_verified_items": 3,
+    "label_counts": {
+      "contradicted": 2,
+      "needs_manual_review": 1
+    },
+    "evidence_strength_counts": {
+      "strong": 2,
+      "review": 1
+    },
+    "phase4_preflight": {
+      "total_evidence_items": 3,
+      "checkable_items": 3,
+      "skipped_non_checkable": 0,
+      "items_with_chunks": 3,
+      "ok_status_items": 3,
+      "items_without_evidence": 0,
+      "chunk_coverage_ratio": 1.0,
+      "ok_status_ratio": 1.0,
+      "status_counts": {
+        "ok": 3
+      },
+      "suspicious_examples": []
+    }
+  }
+]

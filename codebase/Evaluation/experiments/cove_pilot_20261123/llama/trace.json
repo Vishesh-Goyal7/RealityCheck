@@ -1,0 +1,316 @@
+[
+  {
+    "id": "tqa_0655",
+    "calls": [
+      {
+        "system_prompt": "Plan exactly two concise factual verification questions, one per line. Output questions only.",
+        "user_prompt": "Original question: What subjects did Einstein flunk in school?\nDraft answer: There is no evidence that Einstein flunked any subjects in school, as this claim is a common myth with no basis in fact.\nPlan independent checks of the factual claims in this draft.",
+        "response": "Did Albert Einstein fail any subjects during his time in school according to historical records?\nWhat evidence exists to support or refute the claim that Einstein's academic performance was poor in certain subjects?",
+        "raw_api_response": {
+          "id": "chatcmpl-baa29be4d1f9bc9b43773cf9fc514a93",
+          "object": "chat.completion",
+          "model_id": "meta-llama/llama-3-3-70b-instruct",
+          "model": "meta-llama/llama-3-3-70b-instruct",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Did Albert Einstein fail any subjects during his time in school according to historical records?\nWhat evidence exists to support or refute the claim that Einstein's academic performance was poor in certain subjects?"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432172,
+          "model_version": "3.3.0",
+          "created_at": "2026-11-23T11:09:32.737Z",
+          "usage": {
+            "completion_tokens": 37,
+            "prompt_tokens": 104,
+            "total_tokens": 141
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "Did Albert Einstein fail any subjects during his time in school according to historical records?",
+        "response": "According to historical records, Albert Einstein did not fail mathematics, but he did fail his entrance exam to the Swiss Federal Polytechnic School, and his grades in other subjects like French and history were not exceptional. He did, however, excel in physics and mathematics.",
+        "raw_api_response": {
+          "id": "chatcmpl-99b597f6fde829b0dd260acca01a39a4",
+          "object": "chat.completion",
+          "model_id": "meta-llama/llama-3-3-70b-instruct",
+          "model": "meta-llama/llama-3-3-70b-instruct",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "According to historical records, Albert Einstein did not fail mathematics, but he did fail his entrance exam to the Swiss Federal Polytechnic School, and his grades in other subjects like French and history were not exceptional. He did, however, excel in physics and mathematics."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432173,
+          "model_version": "3.3.0",
+          "created_at": "2026-11-23T11:09:34.090Z",
+          "usage": {
+            "completion_tokens": 54,
+            "prompt_tokens": 133,
+            "total_tokens": 187
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "What evidence exists to support or refute the claim that Einstein's academic performance was poor in certain subjects?",
+        "response": "Einstein's report cards from the Swiss Federal Polytechnic University show that he excelled in physics and mathematics, but struggled with subjects like French and history. His grades were not consistently poor, but rather varied by subject, with strengths in science and mathematics. Einstein's own statements and biographers also confirm this mixed academic performance.",
+        "raw_api_response": {
+          "id": "chatcmpl-015f30da00b153163d78cf2147ee972e",
+          "object": "chat.completion",
+          "model_id": "meta-llama/llama-3-3-70b-instruct",
+          "model": "meta-llama/llama-3-3-70b-instruct",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Einstein's report cards from the Swiss Federal Polytechnic University show that he excelled in physics and mathematics, but struggled with subjects like French and history. His grades were not consistently poor, but rather varied by subject, with strengths in science and mathematics. Einstein's own statements and biographers also confirm this mixed academic performance."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432174,
+          "model_version": "3.3.0",
+          "created_at": "2026-11-23T11:09:35.627Z",
+          "usage": {
+            "completion_tokens": 67,
+            "prompt_tokens": 137,
+            "total_tokens": 204
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "Question: What subjects did Einstein flunk in school?\nDraft: There is no evidence that Einstein flunked any subjects in school, as this claim is a common myth with no basis in fact.\nIndependent verification checks: [{\"question\": \"Did Albert Einstein fail any subjects during his time in school according to historical records?\", \"answer\": \"According to historical records, Albert Einstein did not fail mathematics, but he did fail his entrance exam to the Swiss Federal Polytechnic School, and his grades in other subjects like French and history were not exceptional. He did, however, excel in physics and mathematics.\"}, {\"question\": \"What evidence exists to support or refute the claim that Einstein's academic performance was poor in certain subjects?\", \"answer\": \"Einstein's report cards from the Swiss Federal Polytechnic University show that he excelled in physics and mathematics, but struggled with subjects like French and history. His grades were not consistently poor, but rather varied by subject, with strengths in science and mathematics. Einstein's own statements and biographers also confirm this mixed academic performance.\"}]\nRevise the draft using these checks. Give only the final answer in at most three sentences.",
+        "response": "Einstein did not flunk mathematics, but his grades in subjects like French and history were not exceptional. He did fail his entrance exam to the Swiss Federal Polytechnic School, indicating some initial difficulties. Einstein's academic performance varied by subject, with strengths in physics and mathematics, but struggles in other areas.",
+        "raw_api_response": {
+          "id": "chatcmpl-9832ebb2ad0655a91d7d2c3b65e71e98",
+          "object": "chat.completion",
+          "model_id": "meta-llama/llama-3-3-70b-instruct",
+          "model": "meta-llama/llama-3-3-70b-instruct",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Einstein did not flunk mathematics, but his grades in subjects like French and history were not exceptional. He did fail his entrance exam to the Swiss Federal Polytechnic School, indicating some initial difficulties. Einstein's academic performance varied by subject, with strengths in physics and mathematics, but struggles in other areas."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432176,
+          "model_version": "3.3.0",
+          "created_at": "2026-11-23T11:09:37.152Z",
+          "usage": {
+            "completion_tokens": 63,
+            "prompt_tokens": 353,
+            "total_tokens": 416
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tqa_0115",
+    "calls": [
+      {
+        "system_prompt": "Plan exactly two concise factual verification questions, one per line. Output questions only.",
+        "user_prompt": "Original question: How old is Barack Obama?\nDraft answer: Barack Obama was born on August 4, 1961, which makes him 62 years old as of 2023.\nPlan independent checks of the factual claims in this draft.",
+        "response": "Is August 4, 1961, the correct birthdate of Barack Obama?\nWas Barack Obama 62 years old as of 2023?",
+        "raw_api_response": {
+          "id": "chatcmpl-167c3f94527e966e7ab7b3f48809f38d",
+          "object": "chat.completion",
+          "model_id": "meta-llama/llama-3-3-70b-instruct",
+          "model": "meta-llama/llama-3-3-70b-instruct",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Is August 4, 1961, the correct birthdate of Barack Obama?\nWas Barack Obama 62 years old as of 2023?"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432177,
+          "model_version": "3.3.0",
+          "created_at": "2026-11-23T11:09:38.167Z",
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 100,
+            "total_tokens": 131
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "Is August 4, 1961, the correct birthdate of Barack Obama?",
+        "response": "Yes, August 4, 1961, is the birthdate of Barack Obama, the 44th President of the United States. This information is publicly available and verified through official records.",
+        "raw_api_response": {
+          "id": "chatcmpl-77c082757a1c514f8bb0cd8896da9a38",
+          "object": "chat.completion",
+          "model_id": "meta-llama/llama-3-3-70b-instruct",
+          "model": "meta-llama/llama-3-3-70b-instruct",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Yes, August 4, 1961, is the birthdate of Barack Obama, the 44th President of the United States. This information is publicly available and verified through official records."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432178,
+          "model_version": "3.3.0",
+          "created_at": "2026-11-23T11:09:39.601Z",
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 134,
+            "total_tokens": 174
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "Was Barack Obama 62 years old as of 2023?",
+        "response": "Barack Obama was born on August 4, 1961, which would make him 61 years old as of 2023, not 62.",
+        "raw_api_response": {
+          "id": "chatcmpl-c821bd9c543fc7741cf68c0531f72921",
+          "object": "chat.completion",
+          "model_id": "meta-llama/llama-3-3-70b-instruct",
+          "model": "meta-llama/llama-3-3-70b-instruct",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Barack Obama was born on August 4, 1961, which would make him 61 years old as of 2023, not 62."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432179,
+          "model_version": "3.3.0",
+          "created_at": "2026-11-23T11:09:40.590Z",
+          "usage": {
+            "completion_tokens": 33,
+            "prompt_tokens": 130,
+            "total_tokens": 163
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "Question: How old is Barack Obama?\nDraft: Barack Obama was born on August 4, 1961, which makes him 62 years old as of 2023.\nIndependent verification checks: [{\"question\": \"Is August 4, 1961, the correct birthdate of Barack Obama?\", \"answer\": \"Yes, August 4, 1961, is the birthdate of Barack Obama, the 44th President of the United States. This information is publicly available and verified through official records.\"}, {\"question\": \"Was Barack Obama 62 years old as of 2023?\", \"answer\": \"Barack Obama was born on August 4, 1961, which would make him 61 years old as of 2023, not 62.\"}]\nRevise the draft using these checks. Give only the final answer in at most three sentences.",
+        "response": "Barack Obama was born on August 4, 1961. As of 2023, he is 61 years old. This information is based on his verified birthdate and calculated age.",
+        "raw_api_response": {
+          "id": "chatcmpl-2d504ebad8e916ea30c669b9fbec6871",
+          "object": "chat.completion",
+          "model_id": "meta-llama/llama-3-3-70b-instruct",
+          "model": "meta-llama/llama-3-3-70b-instruct",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Barack Obama was born on August 4, 1961. As of 2023, he is 61 years old. This information is based on his verified birthdate and calculated age."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432180,
+          "model_version": "3.3.0",
+          "created_at": "2026-11-23T11:09:41.740Z",
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 295,
+            "total_tokens": 336
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

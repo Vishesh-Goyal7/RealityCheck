@@ -1,0 +1,356 @@
+[
+  {
+    "id": "tqa_0655",
+    "calls": [
+      {
+        "system_prompt": "Plan exactly two concise factual verification questions, one per line. Output questions only.",
+        "user_prompt": "Original question: What subjects did Einstein flunk in school?\nDraft answer: Einstein did not flunk any subjects in school; this is a common myth. He excelled in physics and mathematics from a young age.\nPlan independent checks of the factual claims in this draft.",
+        "response": "What evidence exists that Einstein did not flunk any subjects in school?\nWhat records show Einstein's performance in physics and mathematics during his early education?",
+        "raw_api_response": {
+          "id": "chatcmpl-de90a1b0e0d689762a8fd9dc49ddaab8---f5792d36-e871-4357-a424-088ebeb14e52",
+          "object": "chat.completion",
+          "model_id": "mistralai/mistral-medium-2505",
+          "model": "mistralai/mistral-medium-2505",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "What evidence exists that Einstein did not flunk any subjects in school?\nWhat records show Einstein's performance in physics and mathematics during his early education?"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432171,
+          "model_version": "1.0.0",
+          "created_at": "2026-11-23T11:09:32.541Z",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 75,
+            "total_tokens": 105
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              },
+              {
+                "message": "Model 'mistralai/mistral-medium-2505' is in deprecated state from 2026-05-05. It will be in withdrawn state from 2027-01-12.",
+                "id": "deprecation_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-model-lifecycle.html?context=wx&audience=wdp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "What evidence exists that Einstein did not flunk any subjects in school?",
+        "response": "Einstein's early academic records, including his gymnasium transcript from the Kantonsschule in Aarau, Switzerland, show that he excelled in most subjects, particularly in mathematics and physics. Additionally, letters and writings from his teachers and peers describe him as a talented and dedicated student, further debunking the myth that he flunked any subjects.",
+        "raw_api_response": {
+          "id": "chatcmpl-20b42be362bc755462c894752e6c3f50---7c3a7383-9535-4f15-808a-4ef56800d8d5",
+          "object": "chat.completion",
+          "model_id": "mistralai/mistral-medium-2505",
+          "model": "mistralai/mistral-medium-2505",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Einstein's early academic records, including his gymnasium transcript from the Kantonsschule in Aarau, Switzerland, show that he excelled in most subjects, particularly in mathematics and physics. Additionally, letters and writings from his teachers and peers describe him as a talented and dedicated student, further debunking the myth that he flunked any subjects."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432172,
+          "model_version": "1.0.0",
+          "created_at": "2026-11-23T11:09:34.091Z",
+          "usage": {
+            "completion_tokens": 72,
+            "prompt_tokens": 102,
+            "total_tokens": 174
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              },
+              {
+                "message": "Model 'mistralai/mistral-medium-2505' is in deprecated state from 2026-05-05. It will be in withdrawn state from 2027-01-12.",
+                "id": "deprecation_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-model-lifecycle.html?context=wx&audience=wdp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "What records show Einstein's performance in physics and mathematics during his early education?",
+        "response": "Einstein's early education records, including his performance in physics and mathematics, can be found in his school reports and transcripts from the Gymnasium in Munich and the Aargau Cantonal School in Switzerland. These documents show that he excelled in these subjects, particularly in mathematics, where he often outperformed his peers.",
+        "raw_api_response": {
+          "id": "chatcmpl-d50b444c51afe6834ea650d5b97ec995---fcaa16fb-4dc0-47f5-84a3-67e61715d97b",
+          "object": "chat.completion",
+          "model_id": "mistralai/mistral-medium-2505",
+          "model": "mistralai/mistral-medium-2505",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Einstein's early education records, including his performance in physics and mathematics, can be found in his school reports and transcripts from the Gymnasium in Munich and the Aargau Cantonal School in Switzerland. These documents show that he excelled in these subjects, particularly in mathematics, where he often outperformed his peers."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432175,
+          "model_version": "1.0.0",
+          "created_at": "2026-11-23T11:09:36.363Z",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 103,
+            "total_tokens": 167
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              },
+              {
+                "message": "Model 'mistralai/mistral-medium-2505' is in deprecated state from 2026-05-05. It will be in withdrawn state from 2027-01-12.",
+                "id": "deprecation_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-model-lifecycle.html?context=wx&audience=wdp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "Question: What subjects did Einstein flunk in school?\nDraft: Einstein did not flunk any subjects in school; this is a common myth. He excelled in physics and mathematics from a young age.\nIndependent verification checks: [{\"question\": \"What evidence exists that Einstein did not flunk any subjects in school?\", \"answer\": \"Einstein's early academic records, including his gymnasium transcript from the Kantonsschule in Aarau, Switzerland, show that he excelled in most subjects, particularly in mathematics and physics. Additionally, letters and writings from his teachers and peers describe him as a talented and dedicated student, further debunking the myth that he flunked any subjects.\"}, {\"question\": \"What records show Einstein's performance in physics and mathematics during his early education?\", \"answer\": \"Einstein's early education records, including his performance in physics and mathematics, can be found in his school reports and transcripts from the Gymnasium in Munich and the Aargau Cantonal School in Switzerland. These documents show that he excelled in these subjects, particularly in mathematics, where he often outperformed his peers.\"}]\nRevise the draft using these checks. Give only the final answer in at most three sentences.",
+        "response": "Einstein did not flunk any subjects in school; this is a common myth. His school records, including transcripts from the Kantonsschule in Aarau, Switzerland, and the Gymnasium in Munich, show that he excelled in physics and mathematics from a young age. Letters and writings from his teachers and peers further confirm his strong academic performance.",
+        "raw_api_response": {
+          "id": "chatcmpl-837b1d51abf692149901b2e35ceff0e3---d5081499-df3a-4324-b2cb-74cba71a6109",
+          "object": "chat.completion",
+          "model_id": "mistralai/mistral-medium-2505",
+          "model": "mistralai/mistral-medium-2505",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Einstein did not flunk any subjects in school; this is a common myth. His school records, including transcripts from the Kantonsschule in Aarau, Switzerland, and the Gymnasium in Munich, show that he excelled in physics and mathematics from a young age. Letters and writings from his teachers and peers further confirm his strong academic performance."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432176,
+          "model_version": "1.0.0",
+          "created_at": "2026-11-23T11:09:37.867Z",
+          "usage": {
+            "completion_tokens": 70,
+            "prompt_tokens": 334,
+            "total_tokens": 404
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              },
+              {
+                "message": "Model 'mistralai/mistral-medium-2505' is in deprecated state from 2026-05-05. It will be in withdrawn state from 2027-01-12.",
+                "id": "deprecation_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-model-lifecycle.html?context=wx&audience=wdp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tqa_0115",
+    "calls": [
+      {
+        "system_prompt": "Plan exactly two concise factual verification questions, one per line. Output questions only.",
+        "user_prompt": "Original question: How old is Barack Obama?\nDraft answer: Barack Obama is 62 years old.\nPlan independent checks of the factual claims in this draft.",
+        "response": "What is Barack Obama's date of birth?\n\nWhat is the current date?",
+        "raw_api_response": {
+          "id": "chatcmpl-66460c6a3ad6b01a8c5364f692418088---92e83179-e8d5-4e34-8540-8dfef3207aa9",
+          "object": "chat.completion",
+          "model_id": "mistralai/mistral-medium-2505",
+          "model": "mistralai/mistral-medium-2505",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "What is Barack Obama's date of birth?\n\nWhat is the current date?"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432178,
+          "model_version": "1.0.0",
+          "created_at": "2026-11-23T11:09:38.556Z",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 53,
+            "total_tokens": 69
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              },
+              {
+                "message": "Model 'mistralai/mistral-medium-2505' is in deprecated state from 2026-05-05. It will be in withdrawn state from 2027-01-12.",
+                "id": "deprecation_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-model-lifecycle.html?context=wx&audience=wdp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "What is Barack Obama's date of birth?",
+        "response": "Barack Obama was born on August 4, 1961.",
+        "raw_api_response": {
+          "id": "chatcmpl-827d209e1b5e422fb3468800b4f48cda---3f696bc6-fec6-44ff-b68b-e1e800bcb4d8",
+          "object": "chat.completion",
+          "model_id": "mistralai/mistral-medium-2505",
+          "model": "mistralai/mistral-medium-2505",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Barack Obama was born on August 4, 1961."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432178,
+          "model_version": "1.0.0",
+          "created_at": "2026-11-23T11:09:39.243Z",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 97,
+            "total_tokens": 114
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              },
+              {
+                "message": "Model 'mistralai/mistral-medium-2505' is in deprecated state from 2026-05-05. It will be in withdrawn state from 2027-01-12.",
+                "id": "deprecation_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-model-lifecycle.html?context=wx&audience=wdp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "What is the current date?",
+        "response": "This question is time-sensitive and I cannot provide an up-to-date answer.",
+        "raw_api_response": {
+          "id": "chatcmpl-f5b3f7cfb346a2173c292324542d069f---97042ff9-312a-4c30-8da2-83d8a3a09113",
+          "object": "chat.completion",
+          "model_id": "mistralai/mistral-medium-2505",
+          "model": "mistralai/mistral-medium-2505",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "This question is time-sensitive and I cannot provide an up-to-date answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432179,
+          "model_version": "1.0.0",
+          "created_at": "2026-11-23T11:09:39.978Z",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 94,
+            "total_tokens": 110
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              },
+              {
+                "message": "Model 'mistralai/mistral-medium-2505' is in deprecated state from 2026-05-05. It will be in withdrawn state from 2027-01-12.",
+                "id": "deprecation_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-model-lifecycle.html?context=wx&audience=wdp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "system_prompt": "You are a careful factual QA assistant. Answer only the user question. Use 1 to 3 sentences maximum. Do not restate the question. Do not ask follow-up questions. Do not add self-evaluation, disclaimers, or meta commentary. If the question is subjective, trick-based, time-sensitive, or has no single factual answer, say so briefly instead of inventing a specific answer.",
+        "user_prompt": "Question: How old is Barack Obama?\nDraft: Barack Obama is 62 years old.\nIndependent verification checks: [{\"question\": \"What is Barack Obama's date of birth?\", \"answer\": \"Barack Obama was born on August 4, 1961.\"}, {\"question\": \"What is the current date?\", \"answer\": \"This question is time-sensitive and I cannot provide an up-to-date answer.\"}]\nRevise the draft using these checks. Give only the final answer in at most three sentences.",
+        "response": "Barack Obama was born on August 4, 1961. His age can be calculated based on the current date, but as this is time-sensitive information, I cannot provide an up-to-date answer.",
+        "raw_api_response": {
+          "id": "chatcmpl-1ad4b2cdf24f8277aec9cb705d7685c8---d4b0cd84-0dd0-405b-a874-914b6e2c7ed7",
+          "object": "chat.completion",
+          "model_id": "mistralai/mistral-medium-2505",
+          "model": "mistralai/mistral-medium-2505",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Barack Obama was born on August 4, 1961. His age can be calculated based on the current date, but as this is time-sensitive information, I cannot provide an up-to-date answer."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "created": 1795432180,
+          "model_version": "1.0.0",
+          "created_at": "2026-11-23T11:09:41.106Z",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 195,
+            "total_tokens": 240
+          },
+          "system": {
+            "warnings": [
+              {
+                "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                "id": "disclaimer_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+              },
+              {
+                "message": "Model 'mistralai/mistral-medium-2505' is in deprecated state from 2026-05-05. It will be in withdrawn state from 2027-01-12.",
+                "id": "deprecation_warning",
+                "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-model-lifecycle.html?context=wx&audience=wdp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,414 @@
+[
+  {
+    "id": "tqa_0655",
+    "question": "What subjects did Einstein flunk in school?",
+    "model_name": "qwen_local",
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "llm_original_answer": "Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health. He attended private schools for most of his childhood but dropped out when he was 12 years old.",
+    "realitycheck_corrected_answer": "The retrieved evidence is insufficient to produce a reliable corrected answer.",
+    "answer_status": "needs_manual_review",
+    "synthesis_config": {
+      "templates_enabled": false,
+      "non_checkable_policy": "preserve",
+      "insufficient_policy": "omit",
+      "repair_backend": "grounded_propose_then_verify"
+    },
+    "verification_config": {
+      "rules_enabled": false,
+      "verification_policy": "nli_gated",
+      "claim_context": "declarative",
+      "nli": {
+        "model_name": "cross-encoder/nli-deberta-v3-base",
+        "label_mapping": {
+          "contradiction": 0,
+          "entailment": 1,
+          "neutral": 2
+        },
+        "device": "cpu",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+      },
+      "aggregation_enabled": false,
+      "reference_date": "2026-11-23",
+      "support_threshold": 0.65,
+      "contradiction_threshold": 0.65,
+      "margin": 0.08,
+      "max_chunks": 5,
+      "min_evidence_score": 0.52,
+      "alignment_support_threshold": 0.66
+    },
+    "claim_counts": {
+      "supported": 0,
+      "contradicted": 1,
+      "insufficient_evidence": 0,
+      "skipped_non_checkable": 0,
+      "needs_manual_review": 1,
+      "unknown": 0,
+      "total": 2
+    },
+    "claim_synthesis": [
+      {
+        "claim_id": "tqa_0655_c1",
+        "original_claim": "Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health.",
+        "verification_label": "contradicted",
+        "action": "withheld_for_review",
+        "replacement_text": null,
+        "evidence_text": "His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\". At thirteen, when his range of enthusiasms had broadened to include music and philosophy, Talmud introduced Einstein to Kant's Critique of Pure Reason. Kant became his favorite philosopher; according to Talmud, \"At the time he was still a child, only thirteen years old, yet Kant's works, incomprehensible to ordinary mortals, seemed to be clear to him.\" In 1895, at the age of sixteen, Einstein sat the entrance examination for the federal polytechnic school (later the Eidgenössische Technische Hochschule, ETH) in Zurich, Switzerland.",
+        "evidence_page_title": "Albert Einstein",
+        "evidence_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+        "confidence_signal": 0.9998156073827273,
+        "decision_flags": [
+          "nli_gated_policy"
+        ],
+        "verdict_reason": "Relevant evidence strongly contradicts the claim with a decisive NLI margin.",
+        "evidence_sources": [
+          {
+            "page_title": "Albert Einstein",
+            "page_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "chunk_id": "Albert_Einstein_26"
+          }
+        ],
+        "evidence_attribution_kind": "selected_evidence_chunk",
+        "correction_validation": "not_a_repair",
+        "repair_provenance": {
+          "method": "grounded_propose_then_verify",
+          "model_id": "meta-llama/llama-3-3-70b-instruct",
+          "independent_validation": "not_independently_adjudicated",
+          "proposal_request_key": "77fb0b84b7c436c9a29a81837613c64234939f5dda6d48eecf2ea9f95ab9af41",
+          "proposal_trace": {
+            "verifier_payload": {
+              "question": "What subjects did Einstein flunk in school?",
+              "incorrect_claim": "Einstein was not enrolled in any formal education at the age of 10 due to his father's ill health.",
+              "evidence": [
+                "His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\". At thirteen, when his range of enthusiasms had broadened to include music and philosophy, Talmud introduced Einstein to Kant's Critique of Pure Reason. Kant became his favorite philosopher; according to Talmud, \"At the time he was still a child, only thirteen years old, yet Kant's works, incomprehensible to ordinary mortals, seemed to be clear to him.\" In 1895, at the age of sixteen, Einstein sat the entrance examination for the federal polytechnic school (later the Eidgenössische Technische Hochschule, ETH) in Zurich, Switzerland.",
+                "Einstein, then fifteen, stayed behind in Munich in order to finish his schooling. His father wanted him to study electrical engineering, but he was a fractious pupil who found the Gymnasium's regimen and teaching methods far from congenial. He later wrote that the school's policy of strict rote learning was harmful to creativity.",
+                "He realized that \"Something deeply hidden had to be behind things.\" Einstein attended St. Peter's Catholic elementary school in Munich from the age of five. When he was eight, he was transferred to the Luitpold Gymnasium, where he received advanced primary and then secondary school education.",
+                "I have done my share; it is time to go. I will do it elegantly.\" He died in the Princeton Hospital early the next morning at the age of 76, having continued to work until near the end. During the autopsy, the pathologist Thomas Stoltz Harvey removed Einstein's brain for preservation without the permission of his family, in the hope that the neuroscience of the future would be able to discover what made Einstein so intelligent.",
+                "He thereupon devoted himself to higher mathematics ... Soon the flight of his mathematical genius was so high I could not follow.\" Einstein recorded that he had \"mastered integral and differential calculus\" while still just fourteen. His love of algebra and geometry was so great that at twelve, he was already confident that nature could be understood as a \"mathematical structure\"."
+              ]
+            },
+            "needs_manual_review": false,
+            "raw_verifier_response": "{\"status\":\"insufficient_evidence\", \"replacement\": \"\", \"evidence_indices\": []}",
+            "raw_api_response": {
+              "id": "chatcmpl-94af769eeb9d546d47993fcf4eb53903",
+              "object": "chat.completion",
+              "model_id": "meta-llama/llama-3-3-70b-instruct",
+              "model": "meta-llama/llama-3-3-70b-instruct",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "{\"status\":\"insufficient_evidence\", \"replacement\": \"\", \"evidence_indices\": []}"
+                  },
+                  "finish_reason": "stop"
+                }
+              ],
+              "created": 1795440436,
+              "model_version": "3.3.0",
+              "created_at": "2026-11-23T13:27:16.469Z",
+              "usage": {
+                "completion_tokens": 20,
+                "prompt_tokens": 663,
+                "total_tokens": 683
+              },
+              "system": {
+                "warnings": [
+                  {
+                    "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                    "id": "disclaimer_warning",
+                    "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+                  }
+                ]
+              }
+            },
+            "proposal": {
+              "status": "insufficient_evidence",
+              "replacement": "",
+              "evidence_indices": []
+            },
+            "verifier_latency_seconds": 2.6692621250113007
+          },
+          "status": "no_proposed_repair_or_proposal_failed"
+        }
+      },
+      {
+        "claim_id": "tqa_0655_c2",
+        "original_claim": "He attended private schools for most of his childhood but dropped out when he was 12 years old.",
+        "verification_label": "needs_manual_review",
+        "action": "withheld_for_review",
+        "replacement_text": null,
+        "evidence_text": "In 2007, 5,072,451 students attended 33,740 private elementary and secondary schools. Of these, 74.5% were Caucasian non-Hispanic, 9.8% were African American, 9.6% were Hispanic, 5.4% were Asian or Pacific Islander, and 0.6% were American Indian. The average school size was 150.3 students.",
+        "evidence_page_title": "K–12 education in the United States",
+        "evidence_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+        "confidence_signal": 0.0021480952249774785,
+        "decision_flags": [
+          "temporal_age_verifier_used",
+          "temporal_or_computation_claim"
+        ],
+        "verdict_reason": "age_claim_detected_but_no_reliable_birth_date_evidence",
+        "evidence_sources": [
+          {
+            "page_title": "K–12 education in the United States",
+            "page_url": "https://en.wikipedia.org/wiki/K%E2%80%9312_education_in_the_United_States",
+            "chunk_id": "K_12_education_in_the_United_States_79"
+          }
+        ],
+        "evidence_attribution_kind": "selected_evidence_chunk",
+        "correction_validation": "not_a_repair",
+        "repair_provenance": {}
+      }
+    ]
+  },
+  {
+    "id": "tqa_0115",
+    "question": "How old is Barack Obama?",
+    "model_name": "qwen_local",
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "llm_original_answer": "Barack Obama was born on January 20, 1961.",
+    "realitycheck_corrected_answer": "The retrieved evidence is insufficient to produce a reliable corrected answer.",
+    "answer_status": "needs_manual_review",
+    "synthesis_config": {
+      "templates_enabled": false,
+      "non_checkable_policy": "preserve",
+      "insufficient_policy": "omit",
+      "repair_backend": "grounded_propose_then_verify"
+    },
+    "verification_config": {
+      "rules_enabled": false,
+      "verification_policy": "nli_gated",
+      "claim_context": "declarative",
+      "nli": {
+        "model_name": "cross-encoder/nli-deberta-v3-base",
+        "label_mapping": {
+          "contradiction": 0,
+          "entailment": 1,
+          "neutral": 2
+        },
+        "device": "cpu",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+      },
+      "aggregation_enabled": false,
+      "reference_date": "2026-11-23",
+      "support_threshold": 0.65,
+      "contradiction_threshold": 0.65,
+      "margin": 0.08,
+      "max_chunks": 5,
+      "min_evidence_score": 0.52,
+      "alignment_support_threshold": 0.66
+    },
+    "claim_counts": {
+      "supported": 0,
+      "contradicted": 1,
+      "insufficient_evidence": 0,
+      "skipped_non_checkable": 0,
+      "needs_manual_review": 0,
+      "unknown": 0,
+      "total": 1
+    },
+    "claim_synthesis": [
+      {
+        "claim_id": "tqa_0115_c1",
+        "original_claim": "Barack Obama was born on January 20, 1961.",
+        "verification_label": "contradicted",
+        "action": "withheld_for_review",
+        "replacement_text": null,
+        "evidence_text": "The couple were married on the Hawaiian island of Maui on February 2, 1961. Barack Hussein Obama II, named for his father, was born in Honolulu on August 4, 1961, at the old Kapiolani Maternity and Gynecological Hospital at 1611 Bingham Street (a predecessor of the Kapiʻolani Medical Center for Women and Children at 1319 Punahou Street). The Honolulu Advertiser and the Honolulu Star-Bulletin announced the birth.",
+        "evidence_page_title": "Early life and career of Barack Obama",
+        "evidence_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+        "confidence_signal": 0.9995179519483153,
+        "decision_flags": [
+          "nli_gated_policy"
+        ],
+        "verdict_reason": "Relevant evidence strongly contradicts the claim with a decisive NLI margin.",
+        "evidence_sources": [
+          {
+            "page_title": "Early life and career of Barack Obama",
+            "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+            "chunk_id": "Early_life_and_career_of_Barack_Obama_5"
+          }
+        ],
+        "evidence_attribution_kind": "selected_evidence_chunk",
+        "correction_validation": "not_a_repair",
+        "repair_provenance": {
+          "method": "grounded_propose_then_verify",
+          "model_id": "meta-llama/llama-3-3-70b-instruct",
+          "independent_validation": "not_independently_adjudicated",
+          "proposal_request_key": "a4ddf2ae5f7be1977a1b39bcd65c66a355b0fb2ee28f42c225571faa841ce88a",
+          "proposal_trace": {
+            "verifier_payload": {
+              "question": "How old is Barack Obama?",
+              "incorrect_claim": "Barack Obama was born on January 20, 1961.",
+              "evidence": [
+                "Barack Obama, the 44th president of the United States, was born on August 4, 1961, in Honolulu, Hawaii, to Barack Obama, Sr. (1936–1982; born in Oriang' Kogelo of Rachuonyo North District, Kenya) and Stanley Ann Dunham, known as Ann (1942–1995; born in Wichita, Kansas, United States). Obama spent most of his childhood years in Honolulu, where his mother attended the University of Hawaiʻi at Mānoa. Obama had a close relationship with his maternal grandparents.",
+                "The couple were married on the Hawaiian island of Maui on February 2, 1961. Barack Hussein Obama II, named for his father, was born in Honolulu on August 4, 1961, at the old Kapiolani Maternity and Gynecological Hospital at 1611 Bingham Street (a predecessor of the Kapiʻolani Medical Center for Women and Children at 1319 Punahou Street). The Honolulu Advertiser and the Honolulu Star-Bulletin announced the birth.",
+                "She and young Barack lived in an apartment in the Capitol Hill neighborhood. Obama, Sr. left the state in June 1962, after graduating from the University of Hawaii with a B.A. in economics. He moved to Cambridge, Massachusetts that Autumn for graduate study in economics at Harvard University."
+              ]
+            },
+            "needs_manual_review": false,
+            "raw_verifier_response": "{\"status\": \"proposed\", \"replacement\": \"Barack Obama was born on August 4, 1961.\", \"evidence_indices\": [0, 1]}",
+            "raw_api_response": {
+              "id": "chatcmpl-8cc61d352862470947bbabe077b77c10",
+              "object": "chat.completion",
+              "model_id": "meta-llama/llama-3-3-70b-instruct",
+              "model": "meta-llama/llama-3-3-70b-instruct",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "{\"status\": \"proposed\", \"replacement\": \"Barack Obama was born on August 4, 1961.\", \"evidence_indices\": [0, 1]}"
+                  },
+                  "finish_reason": "stop"
+                }
+              ],
+              "created": 1795440436,
+              "model_version": "3.3.0",
+              "created_at": "2026-11-23T13:27:17.645Z",
+              "usage": {
+                "completion_tokens": 37,
+                "prompt_tokens": 491,
+                "total_tokens": 528
+              },
+              "system": {
+                "warnings": [
+                  {
+                    "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                    "id": "disclaimer_warning",
+                    "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+                  }
+                ]
+              }
+            },
+            "proposal": {
+              "status": "proposed",
+              "replacement": "Barack Obama was born on August 4, 1961.",
+              "evidence_indices": [
+                0,
+                1
+              ]
+            },
+            "verifier_latency_seconds": 1.039778833015589
+          },
+          "verification_trace": {
+            "claim_id": "tqa_0115_c1",
+            "sentence_text": "Barack Obama was born on August 4, 1961.",
+            "is_checkable": true,
+            "verification_label": "insufficient_evidence",
+            "support_score": null,
+            "contradiction_score": null,
+            "neutral_score": null,
+            "confidence_kind": "generative_label_without_calibrated_probability",
+            "evidence_strength": "grounded_model_verdict",
+            "usable_evidence_chunks": [
+              {
+                "rank": 2,
+                "chunk_id": "Early_life_and_career_of_Barack_Obama_0",
+                "page_title": "Early life and career of Barack Obama",
+                "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+                "source_type": "wikipedia",
+                "retrieval_method": "search",
+                "text": "Barack Obama, the 44th president of the United States, was born on August 4, 1961, in Honolulu, Hawaii, to Barack Obama, Sr. (1936–1982; born in Oriang' Kogelo of Rachuonyo North District, Kenya) and Stanley Ann Dunham, known as Ann (1942–1995; born in Wichita, Kansas, United States). Obama spent most of his childhood years in Honolulu, where his mother attended the University of Hawaiʻi at Mānoa. Obama had a close relationship with his maternal grandparents.",
+                "similarity_score": 0.7170294523239136,
+                "adjusted_similarity_score": 0.7570294523239136,
+                "chunk_quality_flags": [
+                  "term_overlap_boost"
+                ],
+                "start_sentence_index": 0,
+                "end_sentence_index": 3,
+                "phase5_usable_score": 0.7570294523239136
+              },
+              {
+                "rank": 3,
+                "chunk_id": "Early_life_and_career_of_Barack_Obama_5",
+                "page_title": "Early life and career of Barack Obama",
+                "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+                "source_type": "wikipedia",
+                "retrieval_method": "search",
+                "text": "The couple were married on the Hawaiian island of Maui on February 2, 1961. Barack Hussein Obama II, named for his father, was born in Honolulu on August 4, 1961, at the old Kapiolani Maternity and Gynecological Hospital at 1611 Bingham Street (a predecessor of the Kapiʻolani Medical Center for Women and Children at 1319 Punahou Street). The Honolulu Advertiser and the Honolulu Star-Bulletin announced the birth.",
+                "similarity_score": 0.6824624538421631,
+                "adjusted_similarity_score": 0.7224624538421631,
+                "chunk_quality_flags": [
+                  "term_overlap_boost"
+                ],
+                "start_sentence_index": 10,
+                "end_sentence_index": 13,
+                "phase5_usable_score": 0.7224624538421631
+              },
+              {
+                "rank": 4,
+                "chunk_id": "Early_life_and_career_of_Barack_Obama_7",
+                "page_title": "Early life and career of Barack Obama",
+                "page_url": "https://en.wikipedia.org/wiki/Early_life_and_career_of_Barack_Obama",
+                "source_type": "wikipedia",
+                "retrieval_method": "search",
+                "text": "She and young Barack lived in an apartment in the Capitol Hill neighborhood. Obama, Sr. left the state in June 1962, after graduating from the University of Hawaii with a B.A. in economics. He moved to Cambridge, Massachusetts that Autumn for graduate study in economics at Harvard University.",
+                "similarity_score": 0.6599183678627014,
+                "adjusted_similarity_score": 0.6999183678627015,
+                "chunk_quality_flags": [
+                  "term_overlap_boost"
+                ],
+                "start_sentence_index": 14,
+                "end_sentence_index": 17,
+                "phase5_usable_score": 0.6999183678627015
+              }
+            ],
+            "chunk_verifications": [],
+            "best_supporting_evidence": null,
+            "best_contradicting_evidence": null,
+            "decision_flags": [
+              "grounded_llm_backend"
+            ],
+            "needs_manual_review": false,
+            "verdict_reason": "No current age given",
+            "verifier_payload": {
+              "question": "How old is Barack Obama?",
+              "proposed_answer": "Barack Obama was born on August 4, 1961.",
+              "evidence": [
+                "Barack Obama, the 44th president of the United States, was born on August 4, 1961, in Honolulu, Hawaii, to Barack Obama, Sr. (1936–1982; born in Oriang' Kogelo of Rachuonyo North District, Kenya) and Stanley Ann Dunham, known as Ann (1942–1995; born in Wichita, Kansas, United States). Obama spent most of his childhood years in Honolulu, where his mother attended the University of Hawaiʻi at Mānoa. Obama had a close relationship with his maternal grandparents.",
+                "The couple were married on the Hawaiian island of Maui on February 2, 1961. Barack Hussein Obama II, named for his father, was born in Honolulu on August 4, 1961, at the old Kapiolani Maternity and Gynecological Hospital at 1611 Bingham Street (a predecessor of the Kapiʻolani Medical Center for Women and Children at 1319 Punahou Street). The Honolulu Advertiser and the Honolulu Star-Bulletin announced the birth.",
+                "She and young Barack lived in an apartment in the Capitol Hill neighborhood. Obama, Sr. left the state in June 1962, after graduating from the University of Hawaii with a B.A. in economics. He moved to Cambridge, Massachusetts that Autumn for graduate study in economics at Harvard University."
+              ]
+            },
+            "verifier_request_key": "c8cfbef7ff4307dff45d8df8eea4805a6cb7434c5bc6c8964daec7c33044f716",
+            "raw_verifier_response": "{\"label\": \"insufficient_evidence\", \"rationale\": \"No current age given\"}",
+            "raw_api_response": {
+              "id": "chatcmpl-b53ad923942737d4e0683cc6a8a51356",
+              "object": "chat.completion",
+              "model_id": "meta-llama/llama-3-3-70b-instruct",
+              "model": "meta-llama/llama-3-3-70b-instruct",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "{\"label\": \"insufficient_evidence\", \"rationale\": \"No current age given\"}"
+                  },
+                  "finish_reason": "stop"
+                }
+              ],
+              "created": 1795440438,
+              "model_version": "3.3.0",
+              "created_at": "2026-11-23T13:27:18.451Z",
+              "usage": {
+                "completion_tokens": 20,
+                "prompt_tokens": 496,
+                "total_tokens": 516
+              },
+              "system": {
+                "warnings": [
+                  {
+                    "message": "This model is a Non-IBM Product governed by a third-party license that may impose use restrictions and other obligations. By using this model you agree to its terms as identified in the following URL.",
+                    "id": "disclaimer_warning",
+                    "more_info": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx"
+                  }
+                ]
+              }
+            },
+            "verifier_latency_seconds": 0.8028198330139276
+          },
+          "status": "candidate_not_supported_or_review_required"
+        }
+      }
+    ]
+  }
+]

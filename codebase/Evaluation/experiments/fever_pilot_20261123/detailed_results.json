@@ -1,0 +1,2838 @@
+[
+  {
+    "id": "193891",
+    "pair_id": null,
+    "question": "",
+    "claim": "Bea Arthur was born on May 13th, 1922 in a log cabin.",
+    "gold_label": "insufficient_evidence",
+    "evidence": {
+      "claim_id": "193891",
+      "sentence_text": "Bea Arthur was born on May 13th, 1922 in a log cabin.",
+      "normalized_text": null,
+      "importance": null,
+      "is_checkable": true,
+      "retrieval_status": "weak_evidence",
+      "retrieval_quality_flags": [
+        "weak_chunk_match",
+        "weak_page_match"
+      ],
+      "search_queries_used": [
+        "Bea Arthur born 13 1922 log cabin"
+      ],
+      "ranking_query": "Bea Arthur was born on May 13th 1922 in a log cabin",
+      "source_url_used": "",
+      "retrieval_debug": [
+        {
+          "stage": "wiki_search",
+          "query": "Bea Arthur born 13 1922 log cabin",
+          "result_count": 1
+        },
+        {
+          "stage": "retrieve_pages_final",
+          "queries": [
+            "Bea Arthur born 13 1922 log cabin"
+          ],
+          "source_url_present": false,
+          "pages_returned": 1,
+          "page_titles": [
+            "History of American newspapers"
+          ],
+          "network_used": true,
+          "claim_429_count": 0
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "page_title": "History of American newspapers",
+          "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+          "page_id": 3494738,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.35698220133781433
+        }
+      ],
+      "selected_pages": [
+        {
+          "page_title": "History of American newspapers",
+          "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+          "page_id": 3494738,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        }
+      ],
+      "evidence_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "History_of_American_newspapers_381",
+          "page_title": "History of American newspapers",
+          "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "ISBN 978-0-944933-80-0. === Primary sources === Ayer Directory, Newspapers, Magazines and Trade Publications. 1921., Comprehensive listings, with circulation data; 1335 pages. Ford, Edwin H.; Emery, Edwin (1954).",
+          "similarity_score": 0.5191023349761963,
+          "adjusted_similarity_score": 0.5191023349761963,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 762,
+          "end_sentence_index": 765
+        },
+        {
+          "rank": 2,
+          "chunk_id": "History_of_American_newspapers_386",
+          "page_title": "History of American newspapers",
+          "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "\"Newspaper Circulation\". History Research Guides. Archived from the original on June 14, 2015.",
+          "similarity_score": 0.5170344710350037,
+          "adjusted_similarity_score": 0.5170344710350037,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 772,
+          "end_sentence_index": 775
+        },
+        {
+          "rank": 3,
+          "chunk_id": "History_of_American_newspapers_24",
+          "page_title": "History of American newspapers",
+          "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "However, Franklin's Connecticut Gazette (1755\u20131768) proved unsuccessful. === The Virginia Gazette === Early theatrical notices may also be followed in The Virginia Gazette, edited by William Parks in Williamsburg, the old capital of Virginia. Performances of The Busy-Body, The Recruiting Officer, and The Beaux' Stratagem were often by amateurs, though professionals were known as early as 1716 in Williamsburg. Life in Williamsburg in 1736 had a more cosmopolitan quality than in other towns.",
+          "similarity_score": 0.5112955570220947,
+          "adjusted_similarity_score": 0.5112955570220947,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 48,
+          "end_sentence_index": 51
+        }
+      ],
+      "question": ""
+    },
+    "full": {
+      "claim_id": "193891",
+      "sentence_text": "Bea Arthur was born on May 13th, 1922 in a log cabin.",
+      "reasoning_text_used": "Bea Arthur was born on May 13th, 1922 in a log cabin.",
+      "is_checkable": true,
+      "retrieval_status_seen": "weak_evidence",
+      "original_evidence_chunk_count": 3,
+      "verification_label": "insufficient_evidence",
+      "support_score": 6.168928095043577e-05,
+      "contradiction_score": 0.9997497041532442,
+      "neutral_score": 0.00018860656580518685,
+      "alignment_support_score": 0.14478075596037213,
+      "evidence_strength": "weak",
+      "best_supporting_evidence": {
+        "chunk_id": "History_of_American_newspapers_386",
+        "page_title": "History of American newspapers",
+        "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "\"Newspaper Circulation\". History Research Guides. Archived from the original on June 14, 2015.",
+        "similarity_score": 0.5170344710350037,
+        "adjusted_similarity_score": 0.5170344710350037,
+        "phase5_usable_score": 0.5170344710350037,
+        "phase5_flags": [
+          "fallback_kept_after_filter"
+        ],
+        "entailment_score": 6.168928095043577e-05,
+        "contradiction_score": 0.9997497041532442,
+        "neutral_score": 0.00018860656580518685,
+        "support_basis_ok": false,
+        "support_basis_reason": "low_core_overlap_for_support:0.00",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.14478075596037213,
+        "alignment_flags": [
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "usable_score_too_low:0.52",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "no_rule_contradiction_match"
+      },
+      "best_contradicting_evidence": {
+        "chunk_id": "History_of_American_newspapers_386",
+        "page_title": "History of American newspapers",
+        "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "\"Newspaper Circulation\". History Research Guides. Archived from the original on June 14, 2015.",
+        "similarity_score": 0.5170344710350037,
+        "adjusted_similarity_score": 0.5170344710350037,
+        "phase5_usable_score": 0.5170344710350037,
+        "phase5_flags": [
+          "fallback_kept_after_filter"
+        ],
+        "entailment_score": 6.168928095043577e-05,
+        "contradiction_score": 0.9997497041532442,
+        "neutral_score": 0.00018860656580518685,
+        "support_basis_ok": false,
+        "support_basis_reason": "low_core_overlap_for_support:0.00",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.14478075596037213,
+        "alignment_flags": [
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "usable_score_too_low:0.52",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "no_rule_contradiction_match"
+      },
+      "usable_evidence_chunks": [
+        {
+          "rank": 2,
+          "chunk_id": "History_of_American_newspapers_386",
+          "page_title": "History of American newspapers",
+          "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "\"Newspaper Circulation\". History Research Guides. Archived from the original on June 14, 2015.",
+          "similarity_score": 0.5170344710350037,
+          "adjusted_similarity_score": 0.5170344710350037,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 772,
+          "end_sentence_index": 775,
+          "phase5_usable_score": 0.5170344710350037,
+          "phase5_flags": [
+            "fallback_kept_after_filter"
+          ]
+        }
+      ],
+      "chunk_verifications": [
+        {
+          "chunk_id": "History_of_American_newspapers_386",
+          "page_title": "History of American newspapers",
+          "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "\"Newspaper Circulation\". History Research Guides. Archived from the original on June 14, 2015.",
+          "similarity_score": 0.5170344710350037,
+          "adjusted_similarity_score": 0.5170344710350037,
+          "phase5_usable_score": 0.5170344710350037,
+          "phase5_flags": [
+            "fallback_kept_after_filter"
+          ],
+          "entailment_score": 6.168928095043577e-05,
+          "contradiction_score": 0.9997497041532442,
+          "neutral_score": 0.00018860656580518685,
+          "support_basis_ok": false,
+          "support_basis_reason": "low_core_overlap_for_support:0.00",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.14478075596037213,
+          "alignment_flags": [
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "usable_score_too_low:0.52",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "no_rule_contradiction_match"
+        }
+      ],
+      "decision_flags": [
+        "ignored_irrelevant_nli_contradiction",
+        "low_core_overlap_for_contradiction:0.00",
+        "phase5_evidence_escalation_required",
+        "low_entity_fact_overlap"
+      ],
+      "needs_manual_review": false,
+      "verdict_reason": "NLI predicted contradiction, but the evidence failed relevance/explicit-conflict checks, so contradiction was ignored. Remaining support was not strong enough. Retrieved chunks have low overlap with the claim's core entity/facts.",
+      "evidence_gap_analysis": {
+        "requires_evidence_escalation": true,
+        "gap_type": "low_entity_fact_overlap",
+        "reason": "Retrieved chunks have low overlap with the claim's core entity/facts.",
+        "max_core_overlap": 0.0,
+        "max_alignment_support_score": 0.1448,
+        "generic_explainer_chunk_count": 0,
+        "support_basis_chunk_count": 0,
+        "page_titles_seen": [
+          "History of American newspapers"
+        ],
+        "repair_queries": [
+          "Arthur Bea 1922 log arthur bea cabin",
+          "log arthur bea cabin",
+          "Arthur Bea 1922 biography facts"
+        ]
+      },
+      "temporal_decision": {
+        "attempted": false,
+        "label": null,
+        "reason": "not_an_explicit_age_claim",
+        "claimed_age": null,
+        "computed_age": null,
+        "birth_date": null,
+        "reference_date": null,
+        "evidence_chunk_id": null,
+        "evidence_page_title": null,
+        "date_selection_reason": null
+      }
+    },
+    "no_rules": {
+      "claim_id": "193891",
+      "sentence_text": "Bea Arthur was born on May 13th, 1922 in a log cabin.",
+      "reasoning_text_used": "Bea Arthur was born on May 13th, 1922 in a log cabin.",
+      "is_checkable": true,
+      "retrieval_status_seen": "weak_evidence",
+      "original_evidence_chunk_count": 3,
+      "verification_label": "insufficient_evidence",
+      "support_score": 6.168928095043577e-05,
+      "contradiction_score": 0.9997497041532442,
+      "neutral_score": 0.00018860656580518685,
+      "alignment_support_score": 0.14478075596037213,
+      "evidence_strength": "weak",
+      "best_supporting_evidence": {
+        "chunk_id": "History_of_American_newspapers_386",
+        "page_title": "History of American newspapers",
+        "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "\"Newspaper Circulation\". History Research Guides. Archived from the original on June 14, 2015.",
+        "similarity_score": 0.5170344710350037,
+        "adjusted_similarity_score": 0.5170344710350037,
+        "phase5_usable_score": 0.5170344710350037,
+        "phase5_flags": [
+          "fallback_kept_after_filter"
+        ],
+        "entailment_score": 6.168928095043577e-05,
+        "contradiction_score": 0.9997497041532442,
+        "neutral_score": 0.00018860656580518685,
+        "support_basis_ok": false,
+        "support_basis_reason": "low_core_overlap_for_support:0.00",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.14478075596037213,
+        "alignment_flags": [
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "rules_disabled",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "rules_disabled"
+      },
+      "best_contradicting_evidence": {
+        "chunk_id": "History_of_American_newspapers_386",
+        "page_title": "History of American newspapers",
+        "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "\"Newspaper Circulation\". History Research Guides. Archived from the original on June 14, 2015.",
+        "similarity_score": 0.5170344710350037,
+        "adjusted_similarity_score": 0.5170344710350037,
+        "phase5_usable_score": 0.5170344710350037,
+        "phase5_flags": [
+          "fallback_kept_after_filter"
+        ],
+        "entailment_score": 6.168928095043577e-05,
+        "contradiction_score": 0.9997497041532442,
+        "neutral_score": 0.00018860656580518685,
+        "support_basis_ok": false,
+        "support_basis_reason": "low_core_overlap_for_support:0.00",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.14478075596037213,
+        "alignment_flags": [
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "rules_disabled",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "rules_disabled"
+      },
+      "usable_evidence_chunks": [
+        {
+          "rank": 2,
+          "chunk_id": "History_of_American_newspapers_386",
+          "page_title": "History of American newspapers",
+          "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "\"Newspaper Circulation\". History Research Guides. Archived from the original on June 14, 2015.",
+          "similarity_score": 0.5170344710350037,
+          "adjusted_similarity_score": 0.5170344710350037,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 772,
+          "end_sentence_index": 775,
+          "phase5_usable_score": 0.5170344710350037,
+          "phase5_flags": [
+            "fallback_kept_after_filter"
+          ]
+        }
+      ],
+      "chunk_verifications": [
+        {
+          "chunk_id": "History_of_American_newspapers_386",
+          "page_title": "History of American newspapers",
+          "page_url": "https://en.wikipedia.org/wiki/History_of_American_newspapers",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "\"Newspaper Circulation\". History Research Guides. Archived from the original on June 14, 2015.",
+          "similarity_score": 0.5170344710350037,
+          "adjusted_similarity_score": 0.5170344710350037,
+          "phase5_usable_score": 0.5170344710350037,
+          "phase5_flags": [
+            "fallback_kept_after_filter"
+          ],
+          "entailment_score": 6.168928095043577e-05,
+          "contradiction_score": 0.9997497041532442,
+          "neutral_score": 0.00018860656580518685,
+          "support_basis_ok": false,
+          "support_basis_reason": "low_core_overlap_for_support:0.00",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.14478075596037213,
+          "alignment_flags": [
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        }
+      ],
+      "decision_flags": [
+        "ignored_irrelevant_nli_contradiction",
+        "low_core_overlap_for_contradiction:0.00",
+        "phase5_evidence_escalation_required",
+        "low_entity_fact_overlap"
+      ],
+      "needs_manual_review": false,
+      "verdict_reason": "NLI predicted contradiction, but the evidence failed relevance/explicit-conflict checks, so contradiction was ignored. Remaining support was not strong enough. Retrieved chunks have low overlap with the claim's core entity/facts.",
+      "evidence_gap_analysis": {
+        "requires_evidence_escalation": true,
+        "gap_type": "low_entity_fact_overlap",
+        "reason": "Retrieved chunks have low overlap with the claim's core entity/facts.",
+        "max_core_overlap": 0.0,
+        "max_alignment_support_score": 0.1448,
+        "generic_explainer_chunk_count": 0,
+        "support_basis_chunk_count": 0,
+        "page_titles_seen": [
+          "History of American newspapers"
+        ],
+        "repair_queries": [
+          "Arthur Bea 1922 log arthur bea cabin",
+          "log arthur bea cabin",
+          "Arthur Bea 1922 biography facts"
+        ]
+      },
+      "temporal_decision": {
+        "attempted": false,
+        "label": null,
+        "reason": "not_an_explicit_age_claim",
+        "claimed_age": null,
+        "computed_age": null,
+        "birth_date": null,
+        "reference_date": null,
+        "evidence_chunk_id": null,
+        "evidence_page_title": null,
+        "date_selection_reason": null
+      }
+    },
+    "predictions": {
+      "nli_only": "contradicted",
+      "full": "insufficient_evidence",
+      "no_rules": "insufficient_evidence"
+    }
+  },
+  {
+    "id": "139077",
+    "pair_id": null,
+    "question": "",
+    "claim": "Balibo (film) is a song.",
+    "gold_label": "contradicted",
+    "evidence": {
+      "claim_id": "139077",
+      "sentence_text": "Balibo (film) is a song.",
+      "normalized_text": null,
+      "importance": null,
+      "is_checkable": true,
+      "retrieval_status": "ok",
+      "retrieval_quality_flags": [],
+      "search_queries_used": [
+        "Balibo film song"
+      ],
+      "ranking_query": "Balibo film is a song",
+      "source_url_used": "",
+      "retrieval_debug": [
+        {
+          "stage": "wiki_search",
+          "query": "Balibo film song",
+          "result_count": 3
+        },
+        {
+          "stage": "retrieve_pages_final",
+          "queries": [
+            "Balibo film song"
+          ],
+          "source_url_present": false,
+          "pages_returned": 3,
+          "page_titles": [
+            "Balibo Five",
+            "Ego Lemos",
+            "Lisa Gerrard"
+          ],
+          "network_used": true,
+          "claim_429_count": 0
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "page_title": "Ego Lemos",
+          "page_url": "https://en.wikipedia.org/wiki/Ego_Lemos",
+          "page_id": 29039108,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.6110734939575195
+        },
+        {
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "page_id": 747550,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.5818060636520386
+        },
+        {
+          "page_title": "Lisa Gerrard",
+          "page_url": "https://en.wikipedia.org/wiki/Lisa_Gerrard",
+          "page_id": 403631,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.43269139528274536
+        }
+      ],
+      "selected_pages": [
+        {
+          "page_title": "Ego Lemos",
+          "page_url": "https://en.wikipedia.org/wiki/Ego_Lemos",
+          "page_id": 29039108,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        },
+        {
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "page_id": 747550,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        },
+        {
+          "page_title": "Lisa Gerrard",
+          "page_url": "https://en.wikipedia.org/wiki/Lisa_Gerrard",
+          "page_id": 403631,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        }
+      ],
+      "evidence_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "Balibo_Five_50",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Balibo (revised and updated). Melbourne, Scribe. ISBN 978-1-921372-77-3.",
+          "similarity_score": 0.7160015106201172,
+          "adjusted_similarity_score": 0.7160015106201172,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 100,
+          "end_sentence_index": 103
+        },
+        {
+          "rank": 2,
+          "chunk_id": "Balibo_Five_49",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Archived from the original on 26 July 2009. ABC Radio National blogging from Balibo Australian Broadcasting Corporation Jill Jolliffe. Balibo (revised and updated).",
+          "similarity_score": 0.7016851305961609,
+          "adjusted_similarity_score": 0.7016851305961609,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 98,
+          "end_sentence_index": 101
+        },
+        {
+          "rank": 3,
+          "chunk_id": "Balibo_Five_45",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "The book has been a source of controversy because of its criticism of some of the people involved in the campaign for justice. The film is largely based on the historical scholarship of Fernandes, who later wrote The Independence of East Timor: Multidimensional Perspectives. The Balibo killings episode was also fictionalised for the opening sequence of the 1982 film Brothers, written by Roger Ward and directed by Terry Bourke. === Theatre === In 2011, the Melbourne Theatre Company and Western Australia's Black Swan State Theatre Company commissioned Australian playwright Aidan Fennessy to write a new work on the theme of the Balibo Five.",
+          "similarity_score": 0.6440955400466919,
+          "adjusted_similarity_score": 0.6840955400466919,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 90,
+          "end_sentence_index": 93
+        },
+        {
+          "rank": 4,
+          "chunk_id": "Balibo_Five_16",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "He later formed the Dili Allstars with Colin Buckler (of the band Painters and Dockers). They recorded a song with East Timorese musician Gil Santos to protest the capture of East Timorese resistance leader Xanana Gusm\u00e3o by Indonesian armed forces in 1992. Stewart worked as a consultant on the 2009 film Balibo, saying that it was a difficult but rewarding experience, and that it was one that finally presented the truth to the world.",
+          "similarity_score": 0.6266155242919922,
+          "adjusted_similarity_score": 0.6666155242919922,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 32,
+          "end_sentence_index": 35
+        },
+        {
+          "rank": 5,
+          "chunk_id": "Balibo_Five_46",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "The Balibo killings episode was also fictionalised for the opening sequence of the 1982 film Brothers, written by Roger Ward and directed by Terry Bourke. === Theatre === In 2011, the Melbourne Theatre Company and Western Australia's Black Swan State Theatre Company commissioned Australian playwright Aidan Fennessy to write a new work on the theme of the Balibo Five. Entitled National Interest, the play focuses on the family of slain journalist Tony Stewart, who was Fennessy's cousin. It was performed in Perth and Melbourne during 2012.",
+          "similarity_score": 0.6257569193840027,
+          "adjusted_similarity_score": 0.6657569193840027,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 92,
+          "end_sentence_index": 95
+        }
+      ],
+      "question": ""
+    },
+    "full": {
+      "claim_id": "139077",
+      "sentence_text": "Balibo (film) is a song.",
+      "reasoning_text_used": "Balibo (film) is a song.",
+      "is_checkable": true,
+      "retrieval_status_seen": "ok",
+      "original_evidence_chunk_count": 5,
+      "verification_label": "supported",
+      "support_score": 0.7157688901109844,
+      "contradiction_score": 0.9980872188303301,
+      "neutral_score": 0.008249859143788753,
+      "alignment_support_score": 0.7157688901109844,
+      "evidence_strength": "strong",
+      "best_supporting_evidence": {
+        "chunk_id": "Balibo_Five_16",
+        "page_title": "Balibo Five",
+        "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "He later formed the Dili Allstars with Colin Buckler (of the band Painters and Dockers). They recorded a song with East Timorese musician Gil Santos to protest the capture of East Timorese resistance leader Xanana Gusm\u00e3o by Indonesian armed forces in 1992. Stewart worked as a consultant on the 2009 film Balibo, saying that it was a difficult but rewarding experience, and that it was one that finally presented the truth to the world.",
+        "similarity_score": 0.6266155242919922,
+        "adjusted_similarity_score": 0.6666155242919922,
+        "phase5_usable_score": 0.6666155242919922,
+        "phase5_flags": [],
+        "entailment_score": 0.003521144558429098,
+        "contradiction_score": 0.9882289962977822,
+        "neutral_score": 0.008249859143788753,
+        "support_basis_ok": true,
+        "support_basis_reason": "sufficient_core_overlap:1.00",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "no_explicit_contradiction_basis:1.00",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.687286152822275,
+        "alignment_flags": [
+          "support_basis_ok",
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "no_rule_support_match:1.00/0.67",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "no_rule_contradiction_match"
+      },
+      "best_contradicting_evidence": {
+        "chunk_id": "Balibo_Five_49",
+        "page_title": "Balibo Five",
+        "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Archived from the original on 26 July 2009. ABC Radio National blogging from Balibo Australian Broadcasting Corporation Jill Jolliffe. Balibo (revised and updated).",
+        "similarity_score": 0.7016851305961609,
+        "adjusted_similarity_score": 0.7016851305961609,
+        "phase5_usable_score": 0.7016851305961609,
+        "phase5_flags": [],
+        "entailment_score": 0.0005346299896039243,
+        "contradiction_score": 0.9980872188303301,
+        "neutral_score": 0.0013781511800661402,
+        "support_basis_ok": true,
+        "support_basis_reason": "sufficient_core_overlap:0.33",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "no_explicit_contradiction_basis:0.33",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.4965680699650538,
+        "alignment_flags": [
+          "support_basis_ok",
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "no_rule_support_match:0.33/0.70",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "no_rule_contradiction_match"
+      },
+      "usable_evidence_chunks": [
+        {
+          "rank": 2,
+          "chunk_id": "Balibo_Five_49",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Archived from the original on 26 July 2009. ABC Radio National blogging from Balibo Australian Broadcasting Corporation Jill Jolliffe. Balibo (revised and updated).",
+          "similarity_score": 0.7016851305961609,
+          "adjusted_similarity_score": 0.7016851305961609,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 98,
+          "end_sentence_index": 101,
+          "phase5_usable_score": 0.7016851305961609
+        },
+        {
+          "rank": 4,
+          "chunk_id": "Balibo_Five_16",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "He later formed the Dili Allstars with Colin Buckler (of the band Painters and Dockers). They recorded a song with East Timorese musician Gil Santos to protest the capture of East Timorese resistance leader Xanana Gusm\u00e3o by Indonesian armed forces in 1992. Stewart worked as a consultant on the 2009 film Balibo, saying that it was a difficult but rewarding experience, and that it was one that finally presented the truth to the world.",
+          "similarity_score": 0.6266155242919922,
+          "adjusted_similarity_score": 0.6666155242919922,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 32,
+          "end_sentence_index": 35,
+          "phase5_usable_score": 0.6666155242919922
+        }
+      ],
+      "chunk_verifications": [
+        {
+          "chunk_id": "Balibo_Five_49",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Archived from the original on 26 July 2009. ABC Radio National blogging from Balibo Australian Broadcasting Corporation Jill Jolliffe. Balibo (revised and updated).",
+          "similarity_score": 0.7016851305961609,
+          "adjusted_similarity_score": 0.7016851305961609,
+          "phase5_usable_score": 0.7016851305961609,
+          "phase5_flags": [],
+          "entailment_score": 0.0005346299896039243,
+          "contradiction_score": 0.9980872188303301,
+          "neutral_score": 0.0013781511800661402,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:0.33",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "no_explicit_contradiction_basis:0.33",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.4965680699650538,
+          "alignment_flags": [
+            "support_basis_ok",
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "no_rule_support_match:0.33/0.70",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "no_rule_contradiction_match"
+        },
+        {
+          "chunk_id": "Balibo_Five_16",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "He later formed the Dili Allstars with Colin Buckler (of the band Painters and Dockers). They recorded a song with East Timorese musician Gil Santos to protest the capture of East Timorese resistance leader Xanana Gusm\u00e3o by Indonesian armed forces in 1992. Stewart worked as a consultant on the 2009 film Balibo, saying that it was a difficult but rewarding experience, and that it was one that finally presented the truth to the world.",
+          "similarity_score": 0.6266155242919922,
+          "adjusted_similarity_score": 0.6666155242919922,
+          "phase5_usable_score": 0.6666155242919922,
+          "phase5_flags": [],
+          "entailment_score": 0.003521144558429098,
+          "contradiction_score": 0.9882289962977822,
+          "neutral_score": 0.008249859143788753,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:1.00",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "no_explicit_contradiction_basis:1.00",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.687286152822275,
+          "alignment_flags": [
+            "support_basis_ok",
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "no_rule_support_match:1.00/0.67",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "no_rule_contradiction_match"
+        }
+      ],
+      "decision_flags": [
+        "ignored_irrelevant_nli_contradiction",
+        "no_explicit_contradiction_basis:0.33",
+        "alignment_support_after_ignored_contradiction"
+      ],
+      "needs_manual_review": false,
+      "verdict_reason": "Irrelevant NLI contradiction was ignored; aggregated evidence alignment supports the claim.",
+      "evidence_gap_analysis": null,
+      "temporal_decision": {
+        "attempted": false,
+        "label": null,
+        "reason": "not_an_explicit_age_claim",
+        "claimed_age": null,
+        "computed_age": null,
+        "birth_date": null,
+        "reference_date": null,
+        "evidence_chunk_id": null,
+        "evidence_page_title": null,
+        "date_selection_reason": null
+      }
+    },
+    "no_rules": {
+      "claim_id": "139077",
+      "sentence_text": "Balibo (film) is a song.",
+      "reasoning_text_used": "Balibo (film) is a song.",
+      "is_checkable": true,
+      "retrieval_status_seen": "ok",
+      "original_evidence_chunk_count": 5,
+      "verification_label": "supported",
+      "support_score": 0.7157688901109844,
+      "contradiction_score": 0.9980872188303301,
+      "neutral_score": 0.008249859143788753,
+      "alignment_support_score": 0.7157688901109844,
+      "evidence_strength": "strong",
+      "best_supporting_evidence": {
+        "chunk_id": "Balibo_Five_16",
+        "page_title": "Balibo Five",
+        "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "He later formed the Dili Allstars with Colin Buckler (of the band Painters and Dockers). They recorded a song with East Timorese musician Gil Santos to protest the capture of East Timorese resistance leader Xanana Gusm\u00e3o by Indonesian armed forces in 1992. Stewart worked as a consultant on the 2009 film Balibo, saying that it was a difficult but rewarding experience, and that it was one that finally presented the truth to the world.",
+        "similarity_score": 0.6266155242919922,
+        "adjusted_similarity_score": 0.6666155242919922,
+        "phase5_usable_score": 0.6666155242919922,
+        "phase5_flags": [],
+        "entailment_score": 0.003521144558429098,
+        "contradiction_score": 0.9882289962977822,
+        "neutral_score": 0.008249859143788753,
+        "support_basis_ok": true,
+        "support_basis_reason": "sufficient_core_overlap:1.00",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "no_explicit_contradiction_basis:1.00",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.687286152822275,
+        "alignment_flags": [
+          "support_basis_ok",
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "rules_disabled",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "rules_disabled"
+      },
+      "best_contradicting_evidence": {
+        "chunk_id": "Balibo_Five_49",
+        "page_title": "Balibo Five",
+        "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Archived from the original on 26 July 2009. ABC Radio National blogging from Balibo Australian Broadcasting Corporation Jill Jolliffe. Balibo (revised and updated).",
+        "similarity_score": 0.7016851305961609,
+        "adjusted_similarity_score": 0.7016851305961609,
+        "phase5_usable_score": 0.7016851305961609,
+        "phase5_flags": [],
+        "entailment_score": 0.0005346299896039243,
+        "contradiction_score": 0.9980872188303301,
+        "neutral_score": 0.0013781511800661402,
+        "support_basis_ok": true,
+        "support_basis_reason": "sufficient_core_overlap:0.33",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "no_explicit_contradiction_basis:0.33",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.4965680699650538,
+        "alignment_flags": [
+          "support_basis_ok",
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "rules_disabled",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "rules_disabled"
+      },
+      "usable_evidence_chunks": [
+        {
+          "rank": 2,
+          "chunk_id": "Balibo_Five_49",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Archived from the original on 26 July 2009. ABC Radio National blogging from Balibo Australian Broadcasting Corporation Jill Jolliffe. Balibo (revised and updated).",
+          "similarity_score": 0.7016851305961609,
+          "adjusted_similarity_score": 0.7016851305961609,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 98,
+          "end_sentence_index": 101,
+          "phase5_usable_score": 0.7016851305961609
+        },
+        {
+          "rank": 4,
+          "chunk_id": "Balibo_Five_16",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "He later formed the Dili Allstars with Colin Buckler (of the band Painters and Dockers). They recorded a song with East Timorese musician Gil Santos to protest the capture of East Timorese resistance leader Xanana Gusm\u00e3o by Indonesian armed forces in 1992. Stewart worked as a consultant on the 2009 film Balibo, saying that it was a difficult but rewarding experience, and that it was one that finally presented the truth to the world.",
+          "similarity_score": 0.6266155242919922,
+          "adjusted_similarity_score": 0.6666155242919922,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 32,
+          "end_sentence_index": 35,
+          "phase5_usable_score": 0.6666155242919922
+        }
+      ],
+      "chunk_verifications": [
+        {
+          "chunk_id": "Balibo_Five_49",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Archived from the original on 26 July 2009. ABC Radio National blogging from Balibo Australian Broadcasting Corporation Jill Jolliffe. Balibo (revised and updated).",
+          "similarity_score": 0.7016851305961609,
+          "adjusted_similarity_score": 0.7016851305961609,
+          "phase5_usable_score": 0.7016851305961609,
+          "phase5_flags": [],
+          "entailment_score": 0.0005346299896039243,
+          "contradiction_score": 0.9980872188303301,
+          "neutral_score": 0.0013781511800661402,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:0.33",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "no_explicit_contradiction_basis:0.33",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.4965680699650538,
+          "alignment_flags": [
+            "support_basis_ok",
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        {
+          "chunk_id": "Balibo_Five_16",
+          "page_title": "Balibo Five",
+          "page_url": "https://en.wikipedia.org/wiki/Balibo_Five",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "He later formed the Dili Allstars with Colin Buckler (of the band Painters and Dockers). They recorded a song with East Timorese musician Gil Santos to protest the capture of East Timorese resistance leader Xanana Gusm\u00e3o by Indonesian armed forces in 1992. Stewart worked as a consultant on the 2009 film Balibo, saying that it was a difficult but rewarding experience, and that it was one that finally presented the truth to the world.",
+          "similarity_score": 0.6266155242919922,
+          "adjusted_similarity_score": 0.6666155242919922,
+          "phase5_usable_score": 0.6666155242919922,
+          "phase5_flags": [],
+          "entailment_score": 0.003521144558429098,
+          "contradiction_score": 0.9882289962977822,
+          "neutral_score": 0.008249859143788753,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:1.00",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "no_explicit_contradiction_basis:1.00",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.687286152822275,
+          "alignment_flags": [
+            "support_basis_ok",
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        }
+      ],
+      "decision_flags": [
+        "ignored_irrelevant_nli_contradiction",
+        "no_explicit_contradiction_basis:0.33",
+        "alignment_support_after_ignored_contradiction"
+      ],
+      "needs_manual_review": false,
+      "verdict_reason": "Irrelevant NLI contradiction was ignored; aggregated evidence alignment supports the claim.",
+      "evidence_gap_analysis": null,
+      "temporal_decision": {
+        "attempted": false,
+        "label": null,
+        "reason": "not_an_explicit_age_claim",
+        "claimed_age": null,
+        "computed_age": null,
+        "birth_date": null,
+        "reference_date": null,
+        "evidence_chunk_id": null,
+        "evidence_page_title": null,
+        "date_selection_reason": null
+      }
+    },
+    "predictions": {
+      "nli_only": "contradicted",
+      "full": "supported",
+      "no_rules": "supported"
+    }
+  },
+  {
+    "id": "65462",
+    "pair_id": null,
+    "question": "",
+    "claim": "The 14th Dalai Lama lives in Thailand.",
+    "gold_label": "contradicted",
+    "evidence": {
+      "claim_id": "65462",
+      "sentence_text": "The 14th Dalai Lama lives in Thailand.",
+      "normalized_text": null,
+      "importance": null,
+      "is_checkable": true,
+      "retrieval_status": "ok",
+      "retrieval_quality_flags": [],
+      "search_queries_used": [
+        "14 Dalai Lama lives Thailand"
+      ],
+      "ranking_query": "The 14th Dalai Lama lives in Thailand",
+      "source_url_used": "",
+      "retrieval_debug": [
+        {
+          "stage": "wiki_search",
+          "query": "14 Dalai Lama lives Thailand",
+          "result_count": 3
+        },
+        {
+          "stage": "retrieve_pages_final",
+          "queries": [
+            "14 Dalai Lama lives Thailand"
+          ],
+          "source_url_present": false,
+          "pages_returned": 3,
+          "page_titles": [
+            "Dalai Lama",
+            "Panchen Lama",
+            "Glenn H. Mullin"
+          ],
+          "network_used": true,
+          "claim_429_count": 0
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "page_id": 8133,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.758074164390564
+        },
+        {
+          "page_title": "Glenn H. Mullin",
+          "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+          "page_id": 9990725,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.6238783597946167
+        },
+        {
+          "page_title": "Panchen Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Panchen_Lama",
+          "page_id": 358803,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.5982123613357544
+        }
+      ],
+      "selected_pages": [
+        {
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "page_id": 8133,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        },
+        {
+          "page_title": "Glenn H. Mullin",
+          "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+          "page_id": 9990725,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        },
+        {
+          "page_title": "Panchen Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Panchen_Lama",
+          "page_id": 358803,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        }
+      ],
+      "evidence_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "Glenn_H__Mullin_32",
+          "page_title": "Glenn H. Mullin",
+          "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "ISBN 978-1559392334. Dalai Lamas (2006). The Dalai Lamas on Tantra.",
+          "similarity_score": 0.7798454165458679,
+          "adjusted_similarity_score": 0.819845416545868,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 64,
+          "end_sentence_index": 67
+        },
+        {
+          "rank": 2,
+          "chunk_id": "Dalai_Lama_238",
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "And they can't keep their Panchen Lama in Tibet. They tried to bring him to his monastery many times but people would not see him. How can you have a religious leader like that?\" The 14th Dalai Lama said as early as 1969 that it was for the Tibetans to decide whether the institution of the Dalai Lama \"should continue or not\".",
+          "similarity_score": 0.7788604497909546,
+          "adjusted_similarity_score": 0.8188604497909546,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 476,
+          "end_sentence_index": 479
+        },
+        {
+          "rank": 3,
+          "chunk_id": "Glenn_H__Mullin_23",
+          "page_title": "Glenn H. Mullin",
+          "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Mystical Verses of a Mad Dalai Lama. Translated by Mullin, Glenn H. ISBN 978-0835607001.",
+          "similarity_score": 0.7620809078216553,
+          "adjusted_similarity_score": 0.8020809078216553,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 46,
+          "end_sentence_index": 49
+        },
+        {
+          "rank": 4,
+          "chunk_id": "Dalai_Lama_237",
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Again, it's meaningless. Like their Panchen Lama. And they can't keep their Panchen Lama in Tibet.",
+          "similarity_score": 0.7964272499084473,
+          "adjusted_similarity_score": 0.7964272499084473,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 474,
+          "end_sentence_index": 477
+        },
+        {
+          "rank": 5,
+          "chunk_id": "Glenn_H__Mullin_27",
+          "page_title": "Glenn H. Mullin",
+          "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Dalai Lama VII (1999). Gems of Wisdom from the Seventh Dalai Lama. Tibetan Buddhist Philosophy.",
+          "similarity_score": 0.7486785650253296,
+          "adjusted_similarity_score": 0.7886785650253296,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 54,
+          "end_sentence_index": 57
+        }
+      ],
+      "question": ""
+    },
+    "full": {
+      "claim_id": "65462",
+      "sentence_text": "The 14th Dalai Lama lives in Thailand.",
+      "reasoning_text_used": "The 14th Dalai Lama lives in Thailand.",
+      "is_checkable": true,
+      "retrieval_status_seen": "ok",
+      "original_evidence_chunk_count": 5,
+      "verification_label": "contradicted",
+      "support_score": 5.102649953453606e-05,
+      "contradiction_score": 0.999668688368958,
+      "neutral_score": 0.9214625469443594,
+      "alignment_support_score": 0.6906513525122979,
+      "evidence_strength": "strong",
+      "best_supporting_evidence": {
+        "chunk_id": "Glenn_H__Mullin_27",
+        "page_title": "Glenn H. Mullin",
+        "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Dalai Lama VII (1999). Gems of Wisdom from the Seventh Dalai Lama. Tibetan Buddhist Philosophy.",
+        "similarity_score": 0.7486785650253296,
+        "adjusted_similarity_score": 0.7886785650253296,
+        "phase5_usable_score": 0.7886785650253296,
+        "phase5_flags": [],
+        "entailment_score": 5.102649953453606e-05,
+        "contradiction_score": 0.9975909620831869,
+        "neutral_score": 0.0023580114172786783,
+        "support_basis_ok": true,
+        "support_basis_reason": "sufficient_core_overlap:0.40",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "no_explicit_contradiction_basis:0.40",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.5488391829770086,
+        "alignment_flags": [
+          "support_basis_ok",
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": true,
+        "rule_support_reason": "medium_overlap_high_similarity:0.40/0.79",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "no_rule_contradiction_match"
+      },
+      "best_contradicting_evidence": {
+        "chunk_id": "Dalai_Lama_238",
+        "page_title": "Dalai Lama",
+        "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "And they can't keep their Panchen Lama in Tibet. They tried to bring him to his monastery many times but people would not see him. How can you have a religious leader like that?\" The 14th Dalai Lama said as early as 1969 that it was for the Tibetans to decide whether the institution of the Dalai Lama \"should continue or not\".",
+        "similarity_score": 0.7788604497909546,
+        "adjusted_similarity_score": 0.8188604497909546,
+        "phase5_usable_score": 0.8188604497909546,
+        "phase5_flags": [],
+        "entailment_score": 2.149699968159818e-05,
+        "contradiction_score": 0.999668688368958,
+        "neutral_score": 0.0003098146313603448,
+        "support_basis_ok": true,
+        "support_basis_reason": "sufficient_core_overlap:0.60",
+        "contradiction_basis_ok": true,
+        "contradiction_basis_reason": "opposing_negation_with_high_overlap",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.34128479540140993,
+        "alignment_flags": [
+          "support_basis_ok"
+        ],
+        "rule_support_ok": true,
+        "rule_support_reason": "high_overlap_high_similarity:0.60/0.82",
+        "rule_contradiction_ok": true,
+        "rule_contradiction_reason": "same_topic_negative_evidence:0.60:overlap=0.60:usable=0.82"
+      },
+      "usable_evidence_chunks": [
+        {
+          "rank": 2,
+          "chunk_id": "Dalai_Lama_238",
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "And they can't keep their Panchen Lama in Tibet. They tried to bring him to his monastery many times but people would not see him. How can you have a religious leader like that?\" The 14th Dalai Lama said as early as 1969 that it was for the Tibetans to decide whether the institution of the Dalai Lama \"should continue or not\".",
+          "similarity_score": 0.7788604497909546,
+          "adjusted_similarity_score": 0.8188604497909546,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 476,
+          "end_sentence_index": 479,
+          "phase5_usable_score": 0.8188604497909546
+        },
+        {
+          "rank": 4,
+          "chunk_id": "Dalai_Lama_237",
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Again, it's meaningless. Like their Panchen Lama. And they can't keep their Panchen Lama in Tibet.",
+          "similarity_score": 0.7964272499084473,
+          "adjusted_similarity_score": 0.7964272499084473,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 474,
+          "end_sentence_index": 477,
+          "phase5_usable_score": 0.7964272499084473
+        },
+        {
+          "rank": 5,
+          "chunk_id": "Glenn_H__Mullin_27",
+          "page_title": "Glenn H. Mullin",
+          "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Dalai Lama VII (1999). Gems of Wisdom from the Seventh Dalai Lama. Tibetan Buddhist Philosophy.",
+          "similarity_score": 0.7486785650253296,
+          "adjusted_similarity_score": 0.7886785650253296,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 54,
+          "end_sentence_index": 57,
+          "phase5_usable_score": 0.7886785650253296
+        }
+      ],
+      "chunk_verifications": [
+        {
+          "chunk_id": "Dalai_Lama_238",
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "And they can't keep their Panchen Lama in Tibet. They tried to bring him to his monastery many times but people would not see him. How can you have a religious leader like that?\" The 14th Dalai Lama said as early as 1969 that it was for the Tibetans to decide whether the institution of the Dalai Lama \"should continue or not\".",
+          "similarity_score": 0.7788604497909546,
+          "adjusted_similarity_score": 0.8188604497909546,
+          "phase5_usable_score": 0.8188604497909546,
+          "phase5_flags": [],
+          "entailment_score": 2.149699968159818e-05,
+          "contradiction_score": 0.999668688368958,
+          "neutral_score": 0.0003098146313603448,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:0.60",
+          "contradiction_basis_ok": true,
+          "contradiction_basis_reason": "opposing_negation_with_high_overlap",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.34128479540140993,
+          "alignment_flags": [
+            "support_basis_ok"
+          ],
+          "rule_support_ok": true,
+          "rule_support_reason": "high_overlap_high_similarity:0.60/0.82",
+          "rule_contradiction_ok": true,
+          "rule_contradiction_reason": "same_topic_negative_evidence:0.60:overlap=0.60:usable=0.82"
+        },
+        {
+          "chunk_id": "Dalai_Lama_237",
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Again, it's meaningless. Like their Panchen Lama. And they can't keep their Panchen Lama in Tibet.",
+          "similarity_score": 0.7964272499084473,
+          "adjusted_similarity_score": 0.7964272499084473,
+          "phase5_usable_score": 0.7964272499084473,
+          "phase5_flags": [],
+          "entailment_score": 3.134653126352045e-05,
+          "contradiction_score": 0.07850610652437719,
+          "neutral_score": 0.9214625469443594,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:0.20",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.20",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.3370052723499927,
+          "alignment_flags": [
+            "support_basis_ok"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "no_rule_support_match:0.20/0.80",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "no_rule_contradiction_match"
+        },
+        {
+          "chunk_id": "Glenn_H__Mullin_27",
+          "page_title": "Glenn H. Mullin",
+          "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Dalai Lama VII (1999). Gems of Wisdom from the Seventh Dalai Lama. Tibetan Buddhist Philosophy.",
+          "similarity_score": 0.7486785650253296,
+          "adjusted_similarity_score": 0.7886785650253296,
+          "phase5_usable_score": 0.7886785650253296,
+          "phase5_flags": [],
+          "entailment_score": 5.102649953453606e-05,
+          "contradiction_score": 0.9975909620831869,
+          "neutral_score": 0.0023580114172786783,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:0.40",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "no_explicit_contradiction_basis:0.40",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.5488391829770086,
+          "alignment_flags": [
+            "support_basis_ok",
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": true,
+          "rule_support_reason": "medium_overlap_high_similarity:0.40/0.79",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "no_rule_contradiction_match"
+        }
+      ],
+      "decision_flags": [
+        "rule_based_contradiction_override",
+        "same_topic_negative_evidence:0.60:overlap=0.60:usable=0.82"
+      ],
+      "needs_manual_review": false,
+      "verdict_reason": "Evidence directly refutes the claim through contradiction-aware Phase 5 rules.",
+      "evidence_gap_analysis": null,
+      "temporal_decision": {
+        "attempted": false,
+        "label": null,
+        "reason": "not_an_explicit_age_claim",
+        "claimed_age": null,
+        "computed_age": null,
+        "birth_date": null,
+        "reference_date": null,
+        "evidence_chunk_id": null,
+        "evidence_page_title": null,
+        "date_selection_reason": null
+      }
+    },
+    "no_rules": {
+      "claim_id": "65462",
+      "sentence_text": "The 14th Dalai Lama lives in Thailand.",
+      "reasoning_text_used": "The 14th Dalai Lama lives in Thailand.",
+      "is_checkable": true,
+      "retrieval_status_seen": "ok",
+      "original_evidence_chunk_count": 5,
+      "verification_label": "contradicted",
+      "support_score": 5.102649953453606e-05,
+      "contradiction_score": 0.999668688368958,
+      "neutral_score": 0.9214625469443594,
+      "alignment_support_score": 0.6906513525122979,
+      "evidence_strength": "strong",
+      "best_supporting_evidence": {
+        "chunk_id": "Glenn_H__Mullin_27",
+        "page_title": "Glenn H. Mullin",
+        "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Dalai Lama VII (1999). Gems of Wisdom from the Seventh Dalai Lama. Tibetan Buddhist Philosophy.",
+        "similarity_score": 0.7486785650253296,
+        "adjusted_similarity_score": 0.7886785650253296,
+        "phase5_usable_score": 0.7886785650253296,
+        "phase5_flags": [],
+        "entailment_score": 5.102649953453606e-05,
+        "contradiction_score": 0.9975909620831869,
+        "neutral_score": 0.0023580114172786783,
+        "support_basis_ok": true,
+        "support_basis_reason": "sufficient_core_overlap:0.40",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "no_explicit_contradiction_basis:0.40",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.5488391829770086,
+        "alignment_flags": [
+          "support_basis_ok",
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "rules_disabled",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "rules_disabled"
+      },
+      "best_contradicting_evidence": {
+        "chunk_id": "Dalai_Lama_238",
+        "page_title": "Dalai Lama",
+        "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "And they can't keep their Panchen Lama in Tibet. They tried to bring him to his monastery many times but people would not see him. How can you have a religious leader like that?\" The 14th Dalai Lama said as early as 1969 that it was for the Tibetans to decide whether the institution of the Dalai Lama \"should continue or not\".",
+        "similarity_score": 0.7788604497909546,
+        "adjusted_similarity_score": 0.8188604497909546,
+        "phase5_usable_score": 0.8188604497909546,
+        "phase5_flags": [],
+        "entailment_score": 2.149699968159818e-05,
+        "contradiction_score": 0.999668688368958,
+        "neutral_score": 0.0003098146313603448,
+        "support_basis_ok": true,
+        "support_basis_reason": "sufficient_core_overlap:0.60",
+        "contradiction_basis_ok": true,
+        "contradiction_basis_reason": "opposing_negation_with_high_overlap",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.34128479540140993,
+        "alignment_flags": [
+          "support_basis_ok"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "rules_disabled",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "rules_disabled"
+      },
+      "usable_evidence_chunks": [
+        {
+          "rank": 2,
+          "chunk_id": "Dalai_Lama_238",
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "And they can't keep their Panchen Lama in Tibet. They tried to bring him to his monastery many times but people would not see him. How can you have a religious leader like that?\" The 14th Dalai Lama said as early as 1969 that it was for the Tibetans to decide whether the institution of the Dalai Lama \"should continue or not\".",
+          "similarity_score": 0.7788604497909546,
+          "adjusted_similarity_score": 0.8188604497909546,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 476,
+          "end_sentence_index": 479,
+          "phase5_usable_score": 0.8188604497909546
+        },
+        {
+          "rank": 4,
+          "chunk_id": "Dalai_Lama_237",
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Again, it's meaningless. Like their Panchen Lama. And they can't keep their Panchen Lama in Tibet.",
+          "similarity_score": 0.7964272499084473,
+          "adjusted_similarity_score": 0.7964272499084473,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 474,
+          "end_sentence_index": 477,
+          "phase5_usable_score": 0.7964272499084473
+        },
+        {
+          "rank": 5,
+          "chunk_id": "Glenn_H__Mullin_27",
+          "page_title": "Glenn H. Mullin",
+          "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Dalai Lama VII (1999). Gems of Wisdom from the Seventh Dalai Lama. Tibetan Buddhist Philosophy.",
+          "similarity_score": 0.7486785650253296,
+          "adjusted_similarity_score": 0.7886785650253296,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 54,
+          "end_sentence_index": 57,
+          "phase5_usable_score": 0.7886785650253296
+        }
+      ],
+      "chunk_verifications": [
+        {
+          "chunk_id": "Dalai_Lama_238",
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "And they can't keep their Panchen Lama in Tibet. They tried to bring him to his monastery many times but people would not see him. How can you have a religious leader like that?\" The 14th Dalai Lama said as early as 1969 that it was for the Tibetans to decide whether the institution of the Dalai Lama \"should continue or not\".",
+          "similarity_score": 0.7788604497909546,
+          "adjusted_similarity_score": 0.8188604497909546,
+          "phase5_usable_score": 0.8188604497909546,
+          "phase5_flags": [],
+          "entailment_score": 2.149699968159818e-05,
+          "contradiction_score": 0.999668688368958,
+          "neutral_score": 0.0003098146313603448,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:0.60",
+          "contradiction_basis_ok": true,
+          "contradiction_basis_reason": "opposing_negation_with_high_overlap",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.34128479540140993,
+          "alignment_flags": [
+            "support_basis_ok"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        {
+          "chunk_id": "Dalai_Lama_237",
+          "page_title": "Dalai Lama",
+          "page_url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Again, it's meaningless. Like their Panchen Lama. And they can't keep their Panchen Lama in Tibet.",
+          "similarity_score": 0.7964272499084473,
+          "adjusted_similarity_score": 0.7964272499084473,
+          "phase5_usable_score": 0.7964272499084473,
+          "phase5_flags": [],
+          "entailment_score": 3.134653126352045e-05,
+          "contradiction_score": 0.07850610652437719,
+          "neutral_score": 0.9214625469443594,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:0.20",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.20",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.3370052723499927,
+          "alignment_flags": [
+            "support_basis_ok"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        {
+          "chunk_id": "Glenn_H__Mullin_27",
+          "page_title": "Glenn H. Mullin",
+          "page_url": "https://en.wikipedia.org/wiki/Glenn_H._Mullin",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Dalai Lama VII (1999). Gems of Wisdom from the Seventh Dalai Lama. Tibetan Buddhist Philosophy.",
+          "similarity_score": 0.7486785650253296,
+          "adjusted_similarity_score": 0.7886785650253296,
+          "phase5_usable_score": 0.7886785650253296,
+          "phase5_flags": [],
+          "entailment_score": 5.102649953453606e-05,
+          "contradiction_score": 0.9975909620831869,
+          "neutral_score": 0.0023580114172786783,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:0.40",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "no_explicit_contradiction_basis:0.40",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.5488391829770086,
+          "alignment_flags": [
+            "support_basis_ok",
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        }
+      ],
+      "decision_flags": [],
+      "needs_manual_review": false,
+      "verdict_reason": "A relevant evidence chunk strongly contradicts the claim and passes the contradiction safety gate.",
+      "evidence_gap_analysis": null,
+      "temporal_decision": {
+        "attempted": false,
+        "label": null,
+        "reason": "not_an_explicit_age_claim",
+        "claimed_age": null,
+        "computed_age": null,
+        "birth_date": null,
+        "reference_date": null,
+        "evidence_chunk_id": null,
+        "evidence_page_title": null,
+        "date_selection_reason": null
+      }
+    },
+    "predictions": {
+      "nli_only": "contradicted",
+      "full": "contradicted",
+      "no_rules": "contradicted"
+    }
+  },
+  {
+    "id": "72194",
+    "pair_id": null,
+    "question": "",
+    "claim": "Mellila is a city.",
+    "gold_label": "supported",
+    "evidence": {
+      "claim_id": "72194",
+      "sentence_text": "Mellila is a city.",
+      "normalized_text": null,
+      "importance": null,
+      "is_checkable": true,
+      "retrieval_status": "ok",
+      "retrieval_quality_flags": [],
+      "search_queries_used": [
+        "Mellila city"
+      ],
+      "ranking_query": "Mellila is a city",
+      "source_url_used": "",
+      "retrieval_debug": [
+        {
+          "stage": "http_429_backoff",
+          "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&list=search&srsearch=Mellila+city&srlimit=3&utf8=1",
+          "attempt": 1,
+          "wait_seconds": 20.35,
+          "retry_after": "20"
+        },
+        {
+          "stage": "wiki_search",
+          "query": "Mellila city",
+          "result_count": 3
+        },
+        {
+          "stage": "retrieve_pages_final",
+          "queries": [
+            "Mellila city"
+          ],
+          "source_url_present": false,
+          "pages_returned": 3,
+          "page_titles": [
+            "Mellil\u00e4",
+            "Southwest Finland",
+            "List of sovereign states in 1500"
+          ],
+          "network_used": true,
+          "claim_429_count": 1
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "page_title": "Mellil\u00e4",
+          "page_url": "https://en.wikipedia.org/wiki/Mellil%C3%A4",
+          "page_id": 782862,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.7289769649505615
+        },
+        {
+          "page_title": "List of sovereign states in 1500",
+          "page_url": "https://en.wikipedia.org/wiki/List_of_sovereign_states_in_1500",
+          "page_id": 47411916,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.5950074195861816
+        },
+        {
+          "page_title": "Southwest Finland",
+          "page_url": "https://en.wikipedia.org/wiki/Southwest_Finland",
+          "page_id": 526695,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.5244356393814087
+        }
+      ],
+      "selected_pages": [
+        {
+          "page_title": "Mellil\u00e4",
+          "page_url": "https://en.wikipedia.org/wiki/Mellil%C3%A4",
+          "page_id": 782862,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        },
+        {
+          "page_title": "List of sovereign states in 1500",
+          "page_url": "https://en.wikipedia.org/wiki/List_of_sovereign_states_in_1500",
+          "page_id": 47411916,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        },
+        {
+          "page_title": "Southwest Finland",
+          "page_url": "https://en.wikipedia.org/wiki/Southwest_Finland",
+          "page_id": 526695,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        }
+      ],
+      "evidence_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "Mellil__0",
+          "page_title": "Mellil\u00e4",
+          "page_url": "https://en.wikipedia.org/wiki/Mellil%C3%A4",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Mellil\u00e4 (Finnish pronunciation: [\u02c8mel\u02d0il\u00e6]) is a former municipality of Finland. It was merged to the town of Loimaa on 1 January 2009. It is located in the province of Western Finland and is part of the Southwest Finland region.",
+          "similarity_score": 0.7657778263092041,
+          "adjusted_similarity_score": 0.7657778263092041,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 0,
+          "end_sentence_index": 3
+        },
+        {
+          "rank": 2,
+          "chunk_id": "Mellil__2",
+          "page_title": "Mellil\u00e4",
+          "page_url": "https://en.wikipedia.org/wiki/Mellil%C3%A4",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "The population density was 11.35 inhabitants per km2. The municipality was unilingually Finnish. == Gallery == == External links == Media related to Mellil\u00e4 at Wikimedia Commons Mellil\u00e4n kyl\u00e4yhdistys ry (in Finnish)",
+          "similarity_score": 0.7143824100494385,
+          "adjusted_similarity_score": 0.7143824100494385,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 4,
+          "end_sentence_index": 6
+        },
+        {
+          "rank": 3,
+          "chunk_id": "List_of_sovereign_states_in_1500_1",
+          "page_title": "List of sovereign states in 1500",
+          "page_url": "https://en.wikipedia.org/wiki/List_of_sovereign_states_in_1500",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Austria \u2013 Archduchy of Austria Capital: Vienna Bavaria \u2013 Duchy of Bavaria Capital: Regensburg Bohemia \u2013 Kingdom of Bohemia Capital: Prague Brandenburg \u2013 Margraviate of Brandenburg Capital: Berlin Electoral Palatinate \u2013 County Palatine of the Rhine Capital: Heidelberg Florence \u2013 Republic of Florence Capital: Florence Lorraine \u2013 Duchy of Lorraine Capital: Nancy Savoy \u2013 Duchy of Savoy Capital: Chamb\u00e9ry Saxony \u2013 Electorate of Saxony Capital: Wittenberg Switzerland \u2013 Swiss Confederacy == Crowns and Unions == Crowns were composite monarchies composed of multiple countries under one ruler. Kalmar Union Polish\u2013Lithuanian union (federal union) Spain (dynastic union) Aragon \u2013 Crown of Aragon Kingdom of Aragon Principality of Catalonia Kingdom of Valencia Kingdom of Majorca Kingdom of Sardinia Kingdom of Sicily Kingdom of Naples Castile \u2013 Crown of Castile == Non-sovereign territories == === England === Wales (client state) \u2013 Principality of Wales Capital: Cardiff === Gujarat === Khandesh \u2013 Faruqi dynasty of the Khandesh Sultanate (vassal) Capital: Burhanpur === Imereti === Guria (client state) \u2013 Principality of Guria Capital: Ozurgeti Svaneti (subject) \u2013 Principality of Svaneti === Ottoman Empire === Crimean Khanate \u2013 Crimean Khanate (vassal) Capital: Bakhchysarai Wallachia \u2013 Principality of Wallachia (vassal) Capital: T\u00e2rgovi\u0219te === Poland === Moldavia \u2013 Principality of Moldavia (fief) Capital: Suceava === Portugal === Azores (possession) Brazil (colony) Ceuta (possession; Moroccan city captured in 1415) Portuguese Gold Coast (colony)Capital: S\u00e3o Jorge da Mina Portuguese Mozambique (colony)Capital: Louren\u00e7o Marques Pr\u00edncipe (colony) S\u00e3o Tom\u00e9 (colony) Tangier (possession) === Spain (Crown of Castile and Crown of Aragon) === Canary Islands \u2013 Kingdom of the Canary Islands Capital: Teguise (municipality) Mellila \u2013 Mellila (Moroccan city seized in 1497) === Sunda === Cirebon \u2013 Sultanate of Cirebon (vassal) Capital: Cirebon === Vijayanagara === Calicut \u2013 Kingdom of Kozhikode (vassal) Capital: Kozhikode Mysore \u2013 Kingdom of Mysore (vassal) Capital: Mysore == References ==",
+          "similarity_score": 0.5913373231887817,
+          "adjusted_similarity_score": 0.6313373231887818,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 2,
+          "end_sentence_index": 4
+        },
+        {
+          "rank": 4,
+          "chunk_id": "List_of_sovereign_states_in_1500_0",
+          "page_title": "List of sovereign states in 1500",
+          "page_url": "https://en.wikipedia.org/wiki/List_of_sovereign_states_in_1500",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "== Sovereign states == === A === Abazinia \u2013 Abazinia Aceh \u2013 Aceh Sultanate Capital: Kutaraja Adal \u2013 Adal Sultanate Capital: Dakkar Ahmadnagar \u2013 Ahmadnagar Sultanate Capital: Ahmadnagar Ahom \u2013 Ahom Kingdom Airg\u00edalla Ailech A\u00efr \u2013 Terene Sultanate of A\u00efr (to 1500) Capital: Agadez Ajuran \u2013 Ajuran Sultanate Capital: Mareeg A\u011f Qoyunlu \u2013 A\u011f Qoyunlu Confederation Capital: Tabriz Alodia \u2013 Alodia Capital: Soba Andorra \u2013 Principality of Andorra Capital: Andorra la Vella Astrakhan \u2013 Khanate of Astrakhan Capital: Xacitarxan Ava \u2013 Kingdom of Ava Capital: Ava Avar \u2013 Avar Khanate Capital: Khunzah Ayutthaya \u2013 Ayutthaya Kingdom Capital: Ayutthaya (city) Aztec \u2013 Aztec Empire Capital: Tenochtitlan Tenochtitlan Texcoco Tlacopan === B === Bamum \u2013 Kingdom of Bamum Capital: Fumban Banu Sulaym Bahmani \u2013 Bahmani Kingdom (undergoing breakup) Capital: Bidar Bastar \u2013 Bastar State Capital: Jagdalpur Benin \u2013 Benin Empire Capital: Edo Bengal \u2013 Sultanate of Bengal Capital: Gaur Berar \u2013 Berar Sultanate Capital: Ellichpur Bidar \u2013 Bidar Sultanate Capital: Bidar Bijapur \u2013 Adil Shahi dynasty of the Bijapur Sultanate Capital: Bijapur Bikaner Capital: Bikaner Bonoman Capital: Begho Borgu \u2013 Kingdom of Borgu Capital: New Bussa Bornu \u2013 Bornu Empire Capital: Ngazargamu Brunei \u2013 Bruneian Sultanate Capital: Bandar Seri Begawan Buganda \u2013 Kingdom of Buganda Capital: Mengo Bundi \u2013 Bundi State Butua \u2013 Kingdom of Butua Capital: Khami Butuan \u2013 Rajahnate of Butuan Capital: Butuan Bunyoro \u2013 Kingdom of Bunyoro-Kitara === C === Caboloan Capital: Binalatongan Cambodia Capital: Chaktomuk ChambaCapital: Chamba Champa \u2013 Ch\u0103m Pa Capital: Panduranga China \u2013 Great MingCapital: Nanjing Capital: Jingshi Chutiya \u2013 Chutiya Kingdom Capital: Sadiya Circassia Capital: Sochi Clandeboye Cospaia - Republic of Cospaia Capital: Cospaia Cutch \u2013 Cutch State Capital: Lakhiarviro === D === Damot \u2013 Kingdom of Damot \u0110\u1ea1i Vi\u1ec7tCapital: Dong Kinh Dawro \u2013 Kingdom of Dawro Delhi \u2013 Delhi Sultanate Capital: Delhi Demak \u2013 Sultanate of Demak Capital: Bintara Denkyira Capital: Dunkwa-on-Offin Desmond \u2013 Kingdom of Desmond Capital: Cahersiveen Denmark \u2013 Kingdom of Denmark Capital: Copenhagen Dizak \u2013 Principality of Dizak Dulkadirids \u2013 Beylik of Dulkadir Capital: Mara\u015f === E === England \u2013 Kingdom of England Capital: London Ethiopia \u2013 Ethiopian Empire === F === Fermanagh Capital: Lisnaskea France \u2013 Kingdom of France Capital: Paris === G === Gajapati \u2013 Gajapati dynasty, Odisha Capital: Cuttack Garhwal \u2013 Kingdom of Garhwal Capital: Devalgarh Genoa \u2013 Republic of Genoa Capital: Genoa Gowa \u2013 Sultanate of Gowa Capital: Sungguminasa Great Fulo \u2013 Empire of Great Fulo Capital: Anyam-Godo Golden Horde \u2013 Golden HordeCapital: Sarai Batu Gujarat \u2013 Gujarat Sultanate Capital: Muhammadabad === H === Hanthawaddy \u2013 Hanthawaddy Kingdom Capital: Hanthawaddy Hausa Kingdoms Hawwara Holy Roman Empire (high decentralized limited elective monarchy) Hungary \u2013 Kingdom of Hungary Capital: Buda === I === Igala \u2013 Kingdom of Igala Capital: Idah Imereti \u2013 Kingdom of Imereti Capital: Kutaisi Inca \u2013 Inca Empire Capital: Cusco Iroquois \u2013 Iroquois Confederacy Capital: Onondaga === J === Jaffna \u2013 Kingdom of Jaffna Capital: Nallur Jailolo \u2013 Sultanate of Jailolo Capital: Jailolo Jaintia \u2013 Kingdom of Jaintia Capital: Jaintia Rajbari Jaisalmer \u2013 Kingdom of Jaisalmer Capital: Jaisalmer Janjero \u2013 Kingdom of Janjero Capital: Fofa Japan \u2013 Ashikaga Shogunate Capital: Kyoto Jolof \u2013 Jolof Empire Capital: Lingu\u00e8re Joseon \u2013 Kingdom of Great Joseon Capital: Hanseong Jumla \u2013 Kingdom of Jumla === K === Kabardia \u2013 Princedom of Kabardia Capital: Nalchik Kachari \u2013 Kingdom of Kachari Capital: Maibang Kaffa \u2013 Kingdom of Kaffa Capital: Anderaccha Kakheti \u2013 Kingdom of Kakheti Capital: Gremi Kakongo \u2013 Kingdom of Kakongo Capital: Kinguele Kalahandi \u2013 Kalahandi State Capital: Bhawanipatna Kamata \u2013 Kingdom of Kamata Kandy \u2013 Kingdom of Kandy Capital: Kandy Kangleipak \u2013 Kangleipak State Kangra \u2013 Kingdom of Kangra Kanker \u2013 Kanker State Capital: Kanker Kartli \u2013 Kingdom of Kartli Capital: Tbilisi Kashmir \u2013 Shah Mir Dynasty of Kashmir Kazakh \u2013 Kazakh Khanate Capital: Turkistan Kazan \u2013 Khanate of Kazan Capital: Kazan Khachen \u2013 Principality of Khachen Capital: Haterk Kilwa \u2013 Kilwa Sultanate Knights Hospitaller \u2013 Order of Saint John Capital: Rhodes Kongo \u2013 Kingdom of Kongo Capital: M'banza-Kongo Kotte \u2013 Kingdom of Kotte Capital: Sri Jayawardenepura Kotte Kumaon \u2013 Kingdom of Kumaon Capital: Champawat Kutai \u2013 Kutai Kartanegara Sultanate Capital: Pemarangan Kwararafa \u2013 Kwararafa Confederacy Capital: Wukari === L === Ladakh \u2013 Namgyal dynasty of Ladakh Lan Na \u2013 Lanna Kingdom Capital: Chiang Mai Lan XangCapital: Luang Prabang Lithuania \u2013 Grand Duchy of Lithuania Capital: Vilnius Luwu \u2013 Kingdom of Luwu Capital: Wara === M === Madja-as \u2013 Confederation of Madja-as Capital: Irong-Irong Magh Luirg Majapahit \u2013 Majapahit Empire Capital: Majapahit Malacca \u2013 Malay Sultanate of Malacca Capital: Malacca Maldives \u2013 Sultanate of the Maldives Capital: Mal\u00e9 Mali \u2013 Mali Empire Capital: Niani Malla \u2013 Malla Confederacy (divided into three kingdoms since 1482) Malwa \u2013 Malwa Sultanate Capital: Mandu Mamluk \u2013 Mamluk Sultanate of Cairo Capital: Cairo Mandara \u2013 Kingdom of Mandara Mankessim \u2013 Kingdom of Mankessim Capital: Mankessim Maravi \u2013 Kingdom of Maravi Capital: Manthimba Marwar \u2013 Kingdom of Marwar Capital: Jodhpur Mayas \u2013 Maya civilization Maynila \u2013 Kingdom of Maynila Medri Bahri \u2013 Land of the Sea Capital: Debarwa Mewar \u2013 Mewar Kingdom Capital: Chittor Mewat \u2013 Mewat State Capital: Alwar MoghulistanCapital: Almaliq Morocco \u2013 Wattasid dynasty of Morocco Capital: Fes Mossi Kingdoms Mrauk U \u2013 Kingdom of Mrauk U Capital: Mrauk U Muisca Confederation Muscovy \u2013 Grand Duchy of Muscovy Capital: Moscow Mustang \u2013 Kingdom of Mustang Capital: Lo Manthang Mutapa \u2013 Kingdom of Mutapa Capital: Zvongombe === N === Namayan - Kingdom of Namayan Capital: Sapa Naples \u2013 Kingdom of Naples Capital: Naples Navarre \u2013 Kingdom of Navarre Capital: Pamplona Nogai \u2013 Nogai Horde Capital: Saray-J\u00fck Noli \u2013 Republic of Noli Capital: Noli Nri \u2013 Kingdom of Nri Capital: Igbo-Ukwu Nupe \u2013 Kingdom of Nupe Capital: Bida === O === Oirat \u2013 Four Oirat Oman \u2013 Imamate of Oman Capital: Nizwa Osraige Capital: Kilkenny Ottoman Empire Capital: Constantinople Oyo \u2013 Oyo Empire Capital: Oyo-Ile === P === Pagaruyung \u2013 Kingdom of Pagaruyung Capital: Pagaruyung Papal States - State of the ChurchCapital: Rome Patna \u2013 Patna State Capital: Balangir Poland \u2013 Kingdom of Poland Capital: Krak\u00f3w Portugal \u2013 Kingdom of Portugal Capital: Lisbon Prome \u2013 Kingdom of Prome Capital: Pyay Pskov \u2013 Republic of Pskov Capital: Pskov === R === Ragusa \u2013 Republic of Ragusa Capital: Ragusa Ramazanids \u2013 Emirate of Ramadan Capital: Adana Rapa Nui \u2013 Kingdom of Rapa Nui Capital: Te Peu Rwanda \u2013 Kingdom of Rwanda Capital: Nyanza Ryazan \u2013 Principality of Ryazan Capital: Ryazan Ryukyu \u2013 Ryukyu Kingdom Capital: Shuri === S === Saloum \u2013 Kingdom of Saloum Capital: Kahone Samtskhe \u2013 Samtskhe Atabegate Capital: Akhaltsikhe Samudera Pasai \u2013 Samudera Pasai Sultanate Capital: Pasai San Marino \u2013 Republic of San Marino Capital: City of San Marino Saudeleur \u2013 Saudeleur dynasty Capital: Nan Madol Scotland \u2013 Kingdom of Scotland Capital: Edinburgh Senarica \u2013 Senarica Republic Capital: Senarica Shan States (minor kingdoms of Burma) Shewa \u2013 Sultanate of Shewa Capital: Tegulat Shaybanid Uzbek State (Khanate of Bukhara)Capital: Samarkand Shilluk \u2013 Shilluk Kingdom Sibir \u2013 Khanate of Sibir Capital: Qashliq Sindh \u2013 Samma dynasty of Sindh Capital: Thatta Songhai \u2013 Songhai Empire Capital: Gao Suket \u2013 Suket State Capital: Sundar Nagar Sunda \u2013 Kingdom of Sunda Capital: Pakuan Pajajaran Sweden \u2013 Kingdom of Sweden Capital: Stockholm === T === Tarascan state Capital: Tzintzuntzan (Mesoamerican site) Ternate \u2013 Sultanate of Ternate Capital: Ternate Teutonic Knights \u2013 State of the Teutonic Order Capital: K\u00f6nigsberg Thomond \u2013 Kingdom of Thomond Tibet, Phagmodrupa \u2013 Phagmodrupa dynasty of Tibet Capital: N\u00eadong Tibet, Rinpungpa \u2013 Rinpungpa dynasty of Tibet Capital: Shigatse Tidore \u2013 Sultanate of Tidore Capital: Tidore Timurid Empire Capital: Herat Tlaxcala \u2013 Confederacy of Tlaxcala Capital: Tlaxcala Tlemcen \u2013 Zayyanid Kingdom of Tlemcen Capital: Tlemcen Tondo \u2013 Tundun Capital: Tondo Tonga \u2013 Tu\u02bbi Tonga Empire Capital: Mu\u02bba (Tongatapu) Tunjurs \u2013 Tunjur Kingdom Capital: Uri Tunis \u2013 Sultanate of Tunis Capital: Tunis Tyrconnell Capital: Kilmacrennan Capital: Donegal Castle Tyrone Twipra \u2013 Kingdom of Twipra Capital: Khorongma === U === U\u00ed Maine Usfurids \u2013 Usfurid dynasty === V === Venice \u2013 Most Serene Republic of Venice Capital: Venice Vijayanagara \u2013 Vijayanagara Empire Capital: Vijayanagara === W === Warsangali \u2013 Warsangali Sultanate Capital: Las Khorey Wehali \u2013 Sultanate of Wehali Welayta \u2013 Kingdom of Welayta === Y === Yemen \u2013 Tahirid dynasty of Yemen Capital: Zabid Yuan \u2013 Northern Yuan === Z === Zapotec \u2013 Zapotec Empire Capital: Mitla == Holy Roman Empire == The Holy Roman Empire was a highly decentralized collection of polities. A comprehensive list of all of its anachronistic components has been made at List of states in the Holy Roman Empire, and would be much too large to fit here. Austria \u2013 Archduchy of Austria Capital: Vienna Bavaria \u2013 Duchy of Bavaria Capital: Regensburg Bohemia \u2013 Kingdom of Bohemia Capital: Prague Brandenburg \u2013 Margraviate of Brandenburg Capital: Berlin Electoral Palatinate \u2013 County Palatine of the Rhine Capital: Heidelberg Florence \u2013 Republic of Florence Capital: Florence Lorraine \u2013 Duchy of Lorraine Capital: Nancy Savoy \u2013 Duchy of Savoy Capital: Chamb\u00e9ry Saxony \u2013 Electorate of Saxony Capital: Wittenberg Switzerland \u2013 Swiss Confederacy == Crowns and Unions == Crowns were composite monarchies composed of multiple countries under one ruler.",
+          "similarity_score": 0.5946915745735168,
+          "adjusted_similarity_score": 0.5946915745735168,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 0,
+          "end_sentence_index": 3
+        },
+        {
+          "rank": 5,
+          "chunk_id": "Southwest_Finland_18",
+          "page_title": "Southwest Finland",
+          "page_url": "https://en.wikipedia.org/wiki/Southwest_Finland",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Piikki\u00f6 merged to Kaarina in 2009. Dragsfj\u00e4rd, Kimito, and V\u00e4stanfj\u00e4rd merged to form Kimito\u00f6n in 2009. Alastaro and Mellil\u00e4 merged to Loimaa in 2009.",
+          "similarity_score": 0.5742529034614563,
+          "adjusted_similarity_score": 0.5742529034614563,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 36,
+          "end_sentence_index": 39
+        }
+      ],
+      "question": ""
+    },
+    "full": {
+      "claim_id": "72194",
+      "sentence_text": "Mellila is a city.",
+      "reasoning_text_used": "Mellila is a city.",
+      "is_checkable": true,
+      "retrieval_status_seen": "ok",
+      "original_evidence_chunk_count": 5,
+      "verification_label": "insufficient_evidence",
+      "support_score": 0.01073703060491172,
+      "contradiction_score": 0.999221921682763,
+      "neutral_score": 0.943890135683208,
+      "alignment_support_score": 0.24050217277204655,
+      "evidence_strength": "weak",
+      "best_supporting_evidence": {
+        "chunk_id": "Southwest_Finland_18",
+        "page_title": "Southwest Finland",
+        "page_url": "https://en.wikipedia.org/wiki/Southwest_Finland",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Piikki\u00f6 merged to Kaarina in 2009. Dragsfj\u00e4rd, Kimito, and V\u00e4stanfj\u00e4rd merged to form Kimito\u00f6n in 2009. Alastaro and Mellil\u00e4 merged to Loimaa in 2009.",
+        "similarity_score": 0.5742529034614563,
+        "adjusted_similarity_score": 0.5742529034614563,
+        "phase5_usable_score": 0.5742529034614563,
+        "phase5_flags": [],
+        "entailment_score": 0.01073703060491172,
+        "contradiction_score": 0.04537283371188025,
+        "neutral_score": 0.943890135683208,
+        "support_basis_ok": false,
+        "support_basis_reason": "low_core_overlap_for_support:0.00",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.11272347847809187,
+        "alignment_flags": [],
+        "rule_support_ok": false,
+        "rule_support_reason": "usable_score_too_low:0.57",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "no_rule_contradiction_match"
+      },
+      "best_contradicting_evidence": {
+        "chunk_id": "Mellil__0",
+        "page_title": "Mellil\u00e4",
+        "page_url": "https://en.wikipedia.org/wiki/Mellil%C3%A4",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Mellil\u00e4 (Finnish pronunciation: [\u02c8mel\u02d0il\u00e6]) is a former municipality of Finland. It was merged to the town of Loimaa on 1 January 2009. It is located in the province of Western Finland and is part of the Southwest Finland region.",
+        "similarity_score": 0.7657778263092041,
+        "adjusted_similarity_score": 0.7657778263092041,
+        "phase5_usable_score": 0.7657778263092041,
+        "phase5_flags": [],
+        "entailment_score": 0.0002886343088638567,
+        "contradiction_score": 0.999221921682763,
+        "neutral_score": 0.0004894440083732404,
+        "support_basis_ok": false,
+        "support_basis_reason": "low_core_overlap_for_support:0.00",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.21446974554217269,
+        "alignment_flags": [
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "no_rule_support_match:0.00/0.77",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "no_rule_contradiction_match"
+      },
+      "usable_evidence_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "Mellil__0",
+          "page_title": "Mellil\u00e4",
+          "page_url": "https://en.wikipedia.org/wiki/Mellil%C3%A4",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Mellil\u00e4 (Finnish pronunciation: [\u02c8mel\u02d0il\u00e6]) is a former municipality of Finland. It was merged to the town of Loimaa on 1 January 2009. It is located in the province of Western Finland and is part of the Southwest Finland region.",
+          "similarity_score": 0.7657778263092041,
+          "adjusted_similarity_score": 0.7657778263092041,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 0,
+          "end_sentence_index": 3,
+          "phase5_usable_score": 0.7657778263092041
+        },
+        {
+          "rank": 5,
+          "chunk_id": "Southwest_Finland_18",
+          "page_title": "Southwest Finland",
+          "page_url": "https://en.wikipedia.org/wiki/Southwest_Finland",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Piikki\u00f6 merged to Kaarina in 2009. Dragsfj\u00e4rd, Kimito, and V\u00e4stanfj\u00e4rd merged to form Kimito\u00f6n in 2009. Alastaro and Mellil\u00e4 merged to Loimaa in 2009.",
+          "similarity_score": 0.5742529034614563,
+          "adjusted_similarity_score": 0.5742529034614563,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 36,
+          "end_sentence_index": 39,
+          "phase5_usable_score": 0.5742529034614563
+        }
+      ],
+      "chunk_verifications": [
+        {
+          "chunk_id": "Mellil__0",
+          "page_title": "Mellil\u00e4",
+          "page_url": "https://en.wikipedia.org/wiki/Mellil%C3%A4",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Mellil\u00e4 (Finnish pronunciation: [\u02c8mel\u02d0il\u00e6]) is a former municipality of Finland. It was merged to the town of Loimaa on 1 January 2009. It is located in the province of Western Finland and is part of the Southwest Finland region.",
+          "similarity_score": 0.7657778263092041,
+          "adjusted_similarity_score": 0.7657778263092041,
+          "phase5_usable_score": 0.7657778263092041,
+          "phase5_flags": [],
+          "entailment_score": 0.0002886343088638567,
+          "contradiction_score": 0.999221921682763,
+          "neutral_score": 0.0004894440083732404,
+          "support_basis_ok": false,
+          "support_basis_reason": "low_core_overlap_for_support:0.00",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.21446974554217269,
+          "alignment_flags": [
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "no_rule_support_match:0.00/0.77",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "no_rule_contradiction_match"
+        },
+        {
+          "chunk_id": "Southwest_Finland_18",
+          "page_title": "Southwest Finland",
+          "page_url": "https://en.wikipedia.org/wiki/Southwest_Finland",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Piikki\u00f6 merged to Kaarina in 2009. Dragsfj\u00e4rd, Kimito, and V\u00e4stanfj\u00e4rd merged to form Kimito\u00f6n in 2009. Alastaro and Mellil\u00e4 merged to Loimaa in 2009.",
+          "similarity_score": 0.5742529034614563,
+          "adjusted_similarity_score": 0.5742529034614563,
+          "phase5_usable_score": 0.5742529034614563,
+          "phase5_flags": [],
+          "entailment_score": 0.01073703060491172,
+          "contradiction_score": 0.04537283371188025,
+          "neutral_score": 0.943890135683208,
+          "support_basis_ok": false,
+          "support_basis_reason": "low_core_overlap_for_support:0.00",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.11272347847809187,
+          "alignment_flags": [],
+          "rule_support_ok": false,
+          "rule_support_reason": "usable_score_too_low:0.57",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "no_rule_contradiction_match"
+        }
+      ],
+      "decision_flags": [
+        "ignored_irrelevant_nli_contradiction",
+        "low_core_overlap_for_contradiction:0.00",
+        "phase5_evidence_escalation_required",
+        "low_entity_fact_overlap"
+      ],
+      "needs_manual_review": false,
+      "verdict_reason": "NLI predicted contradiction, but the evidence failed relevance/explicit-conflict checks, so contradiction was ignored. Remaining support was not strong enough. Retrieved chunks have low overlap with the claim's core entity/facts.",
+      "evidence_gap_analysis": {
+        "requires_evidence_escalation": true,
+        "gap_type": "low_entity_fact_overlap",
+        "reason": "Retrieved chunks have low overlap with the claim's core entity/facts.",
+        "max_core_overlap": 0.0,
+        "max_alignment_support_score": 0.2145,
+        "generic_explainer_chunk_count": 0,
+        "support_basis_chunk_count": 0,
+        "page_titles_seen": [
+          "Mellil\u00e4",
+          "Southwest Finland"
+        ],
+        "repair_queries": [
+          "Mellila mellila city",
+          "mellila city",
+          "Mellila biography facts"
+        ]
+      },
+      "temporal_decision": {
+        "attempted": false,
+        "label": null,
+        "reason": "not_an_explicit_age_claim",
+        "claimed_age": null,
+        "computed_age": null,
+        "birth_date": null,
+        "reference_date": null,
+        "evidence_chunk_id": null,
+        "evidence_page_title": null,
+        "date_selection_reason": null
+      }
+    },
+    "no_rules": {
+      "claim_id": "72194",
+      "sentence_text": "Mellila is a city.",
+      "reasoning_text_used": "Mellila is a city.",
+      "is_checkable": true,
+      "retrieval_status_seen": "ok",
+      "original_evidence_chunk_count": 5,
+      "verification_label": "insufficient_evidence",
+      "support_score": 0.01073703060491172,
+      "contradiction_score": 0.999221921682763,
+      "neutral_score": 0.943890135683208,
+      "alignment_support_score": 0.24050217277204655,
+      "evidence_strength": "weak",
+      "best_supporting_evidence": {
+        "chunk_id": "Southwest_Finland_18",
+        "page_title": "Southwest Finland",
+        "page_url": "https://en.wikipedia.org/wiki/Southwest_Finland",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Piikki\u00f6 merged to Kaarina in 2009. Dragsfj\u00e4rd, Kimito, and V\u00e4stanfj\u00e4rd merged to form Kimito\u00f6n in 2009. Alastaro and Mellil\u00e4 merged to Loimaa in 2009.",
+        "similarity_score": 0.5742529034614563,
+        "adjusted_similarity_score": 0.5742529034614563,
+        "phase5_usable_score": 0.5742529034614563,
+        "phase5_flags": [],
+        "entailment_score": 0.01073703060491172,
+        "contradiction_score": 0.04537283371188025,
+        "neutral_score": 0.943890135683208,
+        "support_basis_ok": false,
+        "support_basis_reason": "low_core_overlap_for_support:0.00",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.11272347847809187,
+        "alignment_flags": [],
+        "rule_support_ok": false,
+        "rule_support_reason": "rules_disabled",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "rules_disabled"
+      },
+      "best_contradicting_evidence": {
+        "chunk_id": "Mellil__0",
+        "page_title": "Mellil\u00e4",
+        "page_url": "https://en.wikipedia.org/wiki/Mellil%C3%A4",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Mellil\u00e4 (Finnish pronunciation: [\u02c8mel\u02d0il\u00e6]) is a former municipality of Finland. It was merged to the town of Loimaa on 1 January 2009. It is located in the province of Western Finland and is part of the Southwest Finland region.",
+        "similarity_score": 0.7657778263092041,
+        "adjusted_similarity_score": 0.7657778263092041,
+        "phase5_usable_score": 0.7657778263092041,
+        "phase5_flags": [],
+        "entailment_score": 0.0002886343088638567,
+        "contradiction_score": 0.999221921682763,
+        "neutral_score": 0.0004894440083732404,
+        "support_basis_ok": false,
+        "support_basis_reason": "low_core_overlap_for_support:0.00",
+        "contradiction_basis_ok": false,
+        "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.21446974554217269,
+        "alignment_flags": [
+          "nli_contradiction_ignored_for_alignment"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "rules_disabled",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "rules_disabled"
+      },
+      "usable_evidence_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "Mellil__0",
+          "page_title": "Mellil\u00e4",
+          "page_url": "https://en.wikipedia.org/wiki/Mellil%C3%A4",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Mellil\u00e4 (Finnish pronunciation: [\u02c8mel\u02d0il\u00e6]) is a former municipality of Finland. It was merged to the town of Loimaa on 1 January 2009. It is located in the province of Western Finland and is part of the Southwest Finland region.",
+          "similarity_score": 0.7657778263092041,
+          "adjusted_similarity_score": 0.7657778263092041,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 0,
+          "end_sentence_index": 3,
+          "phase5_usable_score": 0.7657778263092041
+        },
+        {
+          "rank": 5,
+          "chunk_id": "Southwest_Finland_18",
+          "page_title": "Southwest Finland",
+          "page_url": "https://en.wikipedia.org/wiki/Southwest_Finland",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Piikki\u00f6 merged to Kaarina in 2009. Dragsfj\u00e4rd, Kimito, and V\u00e4stanfj\u00e4rd merged to form Kimito\u00f6n in 2009. Alastaro and Mellil\u00e4 merged to Loimaa in 2009.",
+          "similarity_score": 0.5742529034614563,
+          "adjusted_similarity_score": 0.5742529034614563,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 36,
+          "end_sentence_index": 39,
+          "phase5_usable_score": 0.5742529034614563
+        }
+      ],
+      "chunk_verifications": [
+        {
+          "chunk_id": "Mellil__0",
+          "page_title": "Mellil\u00e4",
+          "page_url": "https://en.wikipedia.org/wiki/Mellil%C3%A4",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Mellil\u00e4 (Finnish pronunciation: [\u02c8mel\u02d0il\u00e6]) is a former municipality of Finland. It was merged to the town of Loimaa on 1 January 2009. It is located in the province of Western Finland and is part of the Southwest Finland region.",
+          "similarity_score": 0.7657778263092041,
+          "adjusted_similarity_score": 0.7657778263092041,
+          "phase5_usable_score": 0.7657778263092041,
+          "phase5_flags": [],
+          "entailment_score": 0.0002886343088638567,
+          "contradiction_score": 0.999221921682763,
+          "neutral_score": 0.0004894440083732404,
+          "support_basis_ok": false,
+          "support_basis_reason": "low_core_overlap_for_support:0.00",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.21446974554217269,
+          "alignment_flags": [
+            "nli_contradiction_ignored_for_alignment"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        {
+          "chunk_id": "Southwest_Finland_18",
+          "page_title": "Southwest Finland",
+          "page_url": "https://en.wikipedia.org/wiki/Southwest_Finland",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Piikki\u00f6 merged to Kaarina in 2009. Dragsfj\u00e4rd, Kimito, and V\u00e4stanfj\u00e4rd merged to form Kimito\u00f6n in 2009. Alastaro and Mellil\u00e4 merged to Loimaa in 2009.",
+          "similarity_score": 0.5742529034614563,
+          "adjusted_similarity_score": 0.5742529034614563,
+          "phase5_usable_score": 0.5742529034614563,
+          "phase5_flags": [],
+          "entailment_score": 0.01073703060491172,
+          "contradiction_score": 0.04537283371188025,
+          "neutral_score": 0.943890135683208,
+          "support_basis_ok": false,
+          "support_basis_reason": "low_core_overlap_for_support:0.00",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.00",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.11272347847809187,
+          "alignment_flags": [],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        }
+      ],
+      "decision_flags": [
+        "ignored_irrelevant_nli_contradiction",
+        "low_core_overlap_for_contradiction:0.00",
+        "phase5_evidence_escalation_required",
+        "low_entity_fact_overlap"
+      ],
+      "needs_manual_review": false,
+      "verdict_reason": "NLI predicted contradiction, but the evidence failed relevance/explicit-conflict checks, so contradiction was ignored. Remaining support was not strong enough. Retrieved chunks have low overlap with the claim's core entity/facts.",
+      "evidence_gap_analysis": {
+        "requires_evidence_escalation": true,
+        "gap_type": "low_entity_fact_overlap",
+        "reason": "Retrieved chunks have low overlap with the claim's core entity/facts.",
+        "max_core_overlap": 0.0,
+        "max_alignment_support_score": 0.2145,
+        "generic_explainer_chunk_count": 0,
+        "support_basis_chunk_count": 0,
+        "page_titles_seen": [
+          "Mellil\u00e4",
+          "Southwest Finland"
+        ],
+        "repair_queries": [
+          "Mellila mellila city",
+          "mellila city",
+          "Mellila biography facts"
+        ]
+      },
+      "temporal_decision": {
+        "attempted": false,
+        "label": null,
+        "reason": "not_an_explicit_age_claim",
+        "claimed_age": null,
+        "computed_age": null,
+        "birth_date": null,
+        "reference_date": null,
+        "evidence_chunk_id": null,
+        "evidence_page_title": null,
+        "date_selection_reason": null
+      }
+    },
+    "predictions": {
+      "nli_only": "contradicted",
+      "full": "insufficient_evidence",
+      "no_rules": "insufficient_evidence"
+    }
+  },
+  {
+    "id": "26082",
+    "pair_id": null,
+    "question": "",
+    "claim": "Luis Fonsi's given name, which he does not use when performing, is Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero.",
+    "gold_label": "insufficient_evidence",
+    "evidence": {
+      "claim_id": "26082",
+      "sentence_text": "Luis Fonsi's given name, which he does not use when performing, is Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero.",
+      "normalized_text": null,
+      "importance": null,
+      "is_checkable": true,
+      "retrieval_status": "ok",
+      "retrieval_quality_flags": [],
+      "search_queries_used": [
+        "Luis Fonsi's given name which use performing Alfonso Rodr guez pez-Cepero",
+        "Luis Fonsi's given name which use performing Alfonso"
+      ],
+      "ranking_query": "Luis Fonsi's given name which he does not use when performing is Luis Alfonso Rodr guez L pez-Cepero",
+      "source_url_used": "",
+      "retrieval_debug": [
+        {
+          "stage": "wiki_search",
+          "query": "Luis Fonsi's given name which use performing Alfonso Rodr guez pez-Cepero",
+          "result_count": 0
+        },
+        {
+          "stage": "wiki_opensearch",
+          "query": "Luis Fonsi's given name which use performing Alfonso Rodr guez pez-Cepero",
+          "result_count": 0
+        },
+        {
+          "stage": "wiki_search",
+          "query": "Luis Fonsi's given name which use performing Alfonso",
+          "result_count": 3
+        },
+        {
+          "stage": "retrieve_pages_final",
+          "queries": [
+            "Luis Fonsi's given name which use performing Alfonso Rodr guez pez-Cepero",
+            "Luis Fonsi's given name which use performing Alfonso"
+          ],
+          "source_url_present": false,
+          "pages_returned": 3,
+          "page_titles": [
+            "Luis Fonsi",
+            "Nicole Scherzinger",
+            "No Me Quiero Ir de Aqu\u00ed"
+          ],
+          "network_used": true,
+          "claim_429_count": 0
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "page_id": 1881320,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.7921149134635925
+        },
+        {
+          "page_title": "No Me Quiero Ir de Aqu\u00ed",
+          "page_url": "https://en.wikipedia.org/wiki/No_Me_Quiero_Ir_de_Aqu%C3%AD",
+          "page_id": 78876313,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.5207803249359131
+        },
+        {
+          "page_title": "Nicole Scherzinger",
+          "page_url": "https://en.wikipedia.org/wiki/Nicole_Scherzinger",
+          "page_id": 6803715,
+          "retrieval_method": "search",
+          "source_type": "wikipedia",
+          "page_similarity_score": 0.4683007597923279
+        }
+      ],
+      "selected_pages": [
+        {
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "page_id": 1881320,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        },
+        {
+          "page_title": "No Me Quiero Ir de Aqu\u00ed",
+          "page_url": "https://en.wikipedia.org/wiki/No_Me_Quiero_Ir_de_Aqu%C3%AD",
+          "page_id": 78876313,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        },
+        {
+          "page_title": "Nicole Scherzinger",
+          "page_url": "https://en.wikipedia.org/wiki/Nicole_Scherzinger",
+          "page_id": 6803715,
+          "retrieval_method": "search",
+          "source_type": "wikipedia"
+        }
+      ],
+      "evidence_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "Luis_Fonsi_47",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "He is also a supporter of spreading Latin culture around the world. == Discography == Studio albums Comenzar\u00e9 (1998) Eterno (2000) Amor Secreto (2002) Fight the Feeling (2002) Abrazar la vida (2003) Paso a Paso (2005) Palabras del Silencio (2008) Tierra Firme (2011) 8 (2014) Vida (2019) Ley de Gravedad (2022) El Viaje (2024) == Tours == Comenzar\u00e9 Tour (1998\u201399) Eterno Tour (2000\u201301) Amor Secreto Tour (2002) Abrazar La Vida Tour (2003\u201304) Paso a Paso Tour (2005\u201306) Palabras del Silencio Tour (2009\u201310) Tierra Firme Tour (2011\u201313) Somos Uno Tour (2014\u201315) Love + Dance World Tour (2017\u201318) Vida World Tour (2019) Noche Perfecta (2022) == Awards and nominations == == Television == Amantes de Luna Llena (2000); Special appearance Taina (2001); Special appearance Corazones al l\u00edmite (2004); Roy Llena de amor (2010); Special appearance The Voice Chile (2015\u201316); Coach The Tonight Show Starring Jimmy Fallon (2017, 2019); guest performer El hormiguero (2017, 2018, 2018 (La Voz), 2019, 2020, 2021, 2021 (La Voz), 2022, 2022 (La Voz); Guest Performer Lip Sync Battle (2018); Episode: \"Luis Fonsi vs. Joan Smalls\" Drop the Mic (2018); Episode: \"Seth Rogen vs. Joseph Gordon-Levitt / Terry Crews vs.",
+          "similarity_score": 0.6793297529220581,
+          "adjusted_similarity_score": 0.6793297529220581,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 94,
+          "end_sentence_index": 97
+        },
+        {
+          "rank": 2,
+          "chunk_id": "Luis_Fonsi_0",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero (born April 15, 1978), known by his stage name Luis Fonsi (Spanish pronunciation: [\u02c8lwis \u02c8fonsi]), is a Puerto Rican singer. He is known for his soulful and dance oriented songs, most notably 2017's \"Despacito\". Fonsi received his first Latin Grammy Award nominations in the Record of the Year category and won Song of the Year thanks to the song \"Aqu\u00ed Estoy Yo\".",
+          "similarity_score": 0.6118200421333313,
+          "adjusted_similarity_score": 0.6518200421333313,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 0,
+          "end_sentence_index": 3
+        },
+        {
+          "rank": 3,
+          "chunk_id": "Luis_Fonsi_46",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "After Hurricane Maria struck Puerto Rico and the Dominican Republic in 2017, the singer became one of the major helpers to raise the islands from the devastation. For his contribution, he was honored with the Global Gift Philanthropy Award. He is also a supporter of spreading Latin culture around the world. == Discography == Studio albums Comenzar\u00e9 (1998) Eterno (2000) Amor Secreto (2002) Fight the Feeling (2002) Abrazar la vida (2003) Paso a Paso (2005) Palabras del Silencio (2008) Tierra Firme (2011) 8 (2014) Vida (2019) Ley de Gravedad (2022) El Viaje (2024) == Tours == Comenzar\u00e9 Tour (1998\u201399) Eterno Tour (2000\u201301) Amor Secreto Tour (2002) Abrazar La Vida Tour (2003\u201304) Paso a Paso Tour (2005\u201306) Palabras del Silencio Tour (2009\u201310) Tierra Firme Tour (2011\u201313) Somos Uno Tour (2014\u201315) Love + Dance World Tour (2017\u201318) Vida World Tour (2019) Noche Perfecta (2022) == Awards and nominations == == Television == Amantes de Luna Llena (2000); Special appearance Taina (2001); Special appearance Corazones al l\u00edmite (2004); Roy Llena de amor (2010); Special appearance The Voice Chile (2015\u201316); Coach The Tonight Show Starring Jimmy Fallon (2017, 2019); guest performer El hormiguero (2017, 2018, 2018 (La Voz), 2019, 2020, 2021, 2021 (La Voz), 2022, 2022 (La Voz); Guest Performer Lip Sync Battle (2018); Episode: \"Luis Fonsi vs.",
+          "similarity_score": 0.6457741260528564,
+          "adjusted_similarity_score": 0.6457741260528564,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 92,
+          "end_sentence_index": 95
+        },
+        {
+          "rank": 4,
+          "chunk_id": "Luis_Fonsi_13",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "In the same year he debuted his English album \"Fight The Feeling\" trying to do a crossover with the first single \"Secret\" featuring Joey Fatone in the video. In 2003, Luis Fonsi performed to billions of viewers across the globe at Miss World 2003 in China. His fifth CD, Abrazar la vida, sold very well, which opened new markets in Europe.",
+          "similarity_score": 0.5985756516456604,
+          "adjusted_similarity_score": 0.6385756516456604,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 26,
+          "end_sentence_index": 29
+        },
+        {
+          "rank": 5,
+          "chunk_id": "Luis_Fonsi_38",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "In 2019, and again from 2021 to 2024, Fonsi was a coach on La Voz Spain, winning the 2023 season with his artist Elsa Tortonda. In 2024, Fonsi voiced the main character in the Dominican animated film Captain Avispa.He also starred as the lead in the 2024 romantic comedy Say a Little Prayer. In 2026, he debuted as a coach on La Voz Kids Spain. == Personal life == In 2003, Fonsi started to become romantically interested in actress Adamari L\u00f3pez, who, as a Univision artist and fellow Puerto Rican, constantly found herself near Fonsi.",
+          "similarity_score": 0.6259769797325134,
+          "adjusted_similarity_score": 0.6259769797325134,
+          "chunk_quality_flags": [],
+          "start_sentence_index": 76,
+          "end_sentence_index": 79
+        }
+      ],
+      "question": ""
+    },
+    "full": {
+      "claim_id": "26082",
+      "sentence_text": "Luis Fonsi's given name, which he does not use when performing, is Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero.",
+      "reasoning_text_used": "Luis Fonsi's given name, which he does not use when performing, is Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero.",
+      "is_checkable": true,
+      "retrieval_status_seen": "ok",
+      "original_evidence_chunk_count": 5,
+      "verification_label": "contradicted",
+      "support_score": 0.0025381010226800645,
+      "contradiction_score": 0.7928879932269592,
+      "neutral_score": 0.3322835567410003,
+      "alignment_support_score": 0.4878387417929039,
+      "evidence_strength": "strong",
+      "best_supporting_evidence": {
+        "chunk_id": "Luis_Fonsi_0",
+        "page_title": "Luis Fonsi",
+        "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero (born April 15, 1978), known by his stage name Luis Fonsi (Spanish pronunciation: [\u02c8lwis \u02c8fonsi]), is a Puerto Rican singer. He is known for his soulful and dance oriented songs, most notably 2017's \"Despacito\". Fonsi received his first Latin Grammy Award nominations in the Record of the Year category and won Song of the Year thanks to the song \"Aqu\u00ed Estoy Yo\".",
+        "similarity_score": 0.6118200421333313,
+        "adjusted_similarity_score": 0.6518200421333313,
+        "phase5_usable_score": 0.6518200421333313,
+        "phase5_flags": [],
+        "entailment_score": 0.0025381010226800645,
+        "contradiction_score": 0.7928879932269592,
+        "neutral_score": 0.20457390575036064,
+        "support_basis_ok": true,
+        "support_basis_reason": "generic_negated_correction_match:0.62",
+        "contradiction_basis_ok": true,
+        "contradiction_basis_reason": "opposing_negation_with_high_overlap",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.4714280084429537,
+        "alignment_flags": [
+          "generic_negated_correction_match",
+          "support_basis_ok"
+        ],
+        "rule_support_ok": true,
+        "rule_support_reason": "generic_negated_correction_match",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "no_rule_contradiction_match"
+      },
+      "best_contradicting_evidence": {
+        "chunk_id": "Luis_Fonsi_0",
+        "page_title": "Luis Fonsi",
+        "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero (born April 15, 1978), known by his stage name Luis Fonsi (Spanish pronunciation: [\u02c8lwis \u02c8fonsi]), is a Puerto Rican singer. He is known for his soulful and dance oriented songs, most notably 2017's \"Despacito\". Fonsi received his first Latin Grammy Award nominations in the Record of the Year category and won Song of the Year thanks to the song \"Aqu\u00ed Estoy Yo\".",
+        "similarity_score": 0.6118200421333313,
+        "adjusted_similarity_score": 0.6518200421333313,
+        "phase5_usable_score": 0.6518200421333313,
+        "phase5_flags": [],
+        "entailment_score": 0.0025381010226800645,
+        "contradiction_score": 0.7928879932269592,
+        "neutral_score": 0.20457390575036064,
+        "support_basis_ok": true,
+        "support_basis_reason": "generic_negated_correction_match:0.62",
+        "contradiction_basis_ok": true,
+        "contradiction_basis_reason": "opposing_negation_with_high_overlap",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.4714280084429537,
+        "alignment_flags": [
+          "generic_negated_correction_match",
+          "support_basis_ok"
+        ],
+        "rule_support_ok": true,
+        "rule_support_reason": "generic_negated_correction_match",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "no_rule_contradiction_match"
+      },
+      "usable_evidence_chunks": [
+        {
+          "rank": 2,
+          "chunk_id": "Luis_Fonsi_0",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero (born April 15, 1978), known by his stage name Luis Fonsi (Spanish pronunciation: [\u02c8lwis \u02c8fonsi]), is a Puerto Rican singer. He is known for his soulful and dance oriented songs, most notably 2017's \"Despacito\". Fonsi received his first Latin Grammy Award nominations in the Record of the Year category and won Song of the Year thanks to the song \"Aqu\u00ed Estoy Yo\".",
+          "similarity_score": 0.6118200421333313,
+          "adjusted_similarity_score": 0.6518200421333313,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 0,
+          "end_sentence_index": 3,
+          "phase5_usable_score": 0.6518200421333313
+        },
+        {
+          "rank": 4,
+          "chunk_id": "Luis_Fonsi_13",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "In the same year he debuted his English album \"Fight The Feeling\" trying to do a crossover with the first single \"Secret\" featuring Joey Fatone in the video. In 2003, Luis Fonsi performed to billions of viewers across the globe at Miss World 2003 in China. His fifth CD, Abrazar la vida, sold very well, which opened new markets in Europe.",
+          "similarity_score": 0.5985756516456604,
+          "adjusted_similarity_score": 0.6385756516456604,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 26,
+          "end_sentence_index": 29,
+          "phase5_usable_score": 0.6385756516456604
+        }
+      ],
+      "chunk_verifications": [
+        {
+          "chunk_id": "Luis_Fonsi_0",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero (born April 15, 1978), known by his stage name Luis Fonsi (Spanish pronunciation: [\u02c8lwis \u02c8fonsi]), is a Puerto Rican singer. He is known for his soulful and dance oriented songs, most notably 2017's \"Despacito\". Fonsi received his first Latin Grammy Award nominations in the Record of the Year category and won Song of the Year thanks to the song \"Aqu\u00ed Estoy Yo\".",
+          "similarity_score": 0.6118200421333313,
+          "adjusted_similarity_score": 0.6518200421333313,
+          "phase5_usable_score": 0.6518200421333313,
+          "phase5_flags": [],
+          "entailment_score": 0.0025381010226800645,
+          "contradiction_score": 0.7928879932269592,
+          "neutral_score": 0.20457390575036064,
+          "support_basis_ok": true,
+          "support_basis_reason": "generic_negated_correction_match:0.62",
+          "contradiction_basis_ok": true,
+          "contradiction_basis_reason": "opposing_negation_with_high_overlap",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.4714280084429537,
+          "alignment_flags": [
+            "generic_negated_correction_match",
+            "support_basis_ok"
+          ],
+          "rule_support_ok": true,
+          "rule_support_reason": "generic_negated_correction_match",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "no_rule_contradiction_match"
+        },
+        {
+          "chunk_id": "Luis_Fonsi_13",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "In the same year he debuted his English album \"Fight The Feeling\" trying to do a crossover with the first single \"Secret\" featuring Joey Fatone in the video. In 2003, Luis Fonsi performed to billions of viewers across the globe at Miss World 2003 in China. His fifth CD, Abrazar la vida, sold very well, which opened new markets in Europe.",
+          "similarity_score": 0.5985756516456604,
+          "adjusted_similarity_score": 0.6385756516456604,
+          "phase5_usable_score": 0.6385756516456604,
+          "phase5_flags": [],
+          "entailment_score": 0.0008553707354431951,
+          "contradiction_score": 0.6668610725235564,
+          "neutral_score": 0.3322835567410003,
+          "support_basis_ok": false,
+          "support_basis_reason": "low_core_overlap_for_support:0.15",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.15",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.24357053380854934,
+          "alignment_flags": [],
+          "rule_support_ok": false,
+          "rule_support_reason": "no_rule_support_match:0.15/0.64",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "no_rule_contradiction_match"
+        }
+      ],
+      "decision_flags": [],
+      "needs_manual_review": false,
+      "verdict_reason": "A relevant evidence chunk strongly contradicts the claim and passes the contradiction safety gate.",
+      "evidence_gap_analysis": null,
+      "temporal_decision": {
+        "attempted": false,
+        "label": null,
+        "reason": "not_an_explicit_age_claim",
+        "claimed_age": null,
+        "computed_age": null,
+        "birth_date": null,
+        "reference_date": null,
+        "evidence_chunk_id": null,
+        "evidence_page_title": null,
+        "date_selection_reason": null
+      }
+    },
+    "no_rules": {
+      "claim_id": "26082",
+      "sentence_text": "Luis Fonsi's given name, which he does not use when performing, is Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero.",
+      "reasoning_text_used": "Luis Fonsi's given name, which he does not use when performing, is Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero.",
+      "is_checkable": true,
+      "retrieval_status_seen": "ok",
+      "original_evidence_chunk_count": 5,
+      "verification_label": "contradicted",
+      "support_score": 0.0025381010226800645,
+      "contradiction_score": 0.7928879932269592,
+      "neutral_score": 0.3322835567410003,
+      "alignment_support_score": 0.3298858199851842,
+      "evidence_strength": "strong",
+      "best_supporting_evidence": {
+        "chunk_id": "Luis_Fonsi_0",
+        "page_title": "Luis Fonsi",
+        "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero (born April 15, 1978), known by his stage name Luis Fonsi (Spanish pronunciation: [\u02c8lwis \u02c8fonsi]), is a Puerto Rican singer. He is known for his soulful and dance oriented songs, most notably 2017's \"Despacito\". Fonsi received his first Latin Grammy Award nominations in the Record of the Year category and won Song of the Year thanks to the song \"Aqu\u00ed Estoy Yo\".",
+        "similarity_score": 0.6118200421333313,
+        "adjusted_similarity_score": 0.6518200421333313,
+        "phase5_usable_score": 0.6518200421333313,
+        "phase5_flags": [],
+        "entailment_score": 0.0025381010226800645,
+        "contradiction_score": 0.7928879932269592,
+        "neutral_score": 0.20457390575036064,
+        "support_basis_ok": true,
+        "support_basis_reason": "sufficient_core_overlap:0.62",
+        "contradiction_basis_ok": true,
+        "contradiction_basis_reason": "opposing_negation_with_high_overlap",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.22142800844295368,
+        "alignment_flags": [
+          "support_basis_ok"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "rules_disabled",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "rules_disabled"
+      },
+      "best_contradicting_evidence": {
+        "chunk_id": "Luis_Fonsi_0",
+        "page_title": "Luis Fonsi",
+        "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+        "source_type": "wikipedia",
+        "retrieval_method": "search",
+        "text": "Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero (born April 15, 1978), known by his stage name Luis Fonsi (Spanish pronunciation: [\u02c8lwis \u02c8fonsi]), is a Puerto Rican singer. He is known for his soulful and dance oriented songs, most notably 2017's \"Despacito\". Fonsi received his first Latin Grammy Award nominations in the Record of the Year category and won Song of the Year thanks to the song \"Aqu\u00ed Estoy Yo\".",
+        "similarity_score": 0.6118200421333313,
+        "adjusted_similarity_score": 0.6518200421333313,
+        "phase5_usable_score": 0.6518200421333313,
+        "phase5_flags": [],
+        "entailment_score": 0.0025381010226800645,
+        "contradiction_score": 0.7928879932269592,
+        "neutral_score": 0.20457390575036064,
+        "support_basis_ok": true,
+        "support_basis_reason": "sufficient_core_overlap:0.62",
+        "contradiction_basis_ok": true,
+        "contradiction_basis_reason": "opposing_negation_with_high_overlap",
+        "source_reliability_bonus": 0.0,
+        "alignment_support_score": 0.22142800844295368,
+        "alignment_flags": [
+          "support_basis_ok"
+        ],
+        "rule_support_ok": false,
+        "rule_support_reason": "rules_disabled",
+        "rule_contradiction_ok": false,
+        "rule_contradiction_reason": "rules_disabled"
+      },
+      "usable_evidence_chunks": [
+        {
+          "rank": 2,
+          "chunk_id": "Luis_Fonsi_0",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero (born April 15, 1978), known by his stage name Luis Fonsi (Spanish pronunciation: [\u02c8lwis \u02c8fonsi]), is a Puerto Rican singer. He is known for his soulful and dance oriented songs, most notably 2017's \"Despacito\". Fonsi received his first Latin Grammy Award nominations in the Record of the Year category and won Song of the Year thanks to the song \"Aqu\u00ed Estoy Yo\".",
+          "similarity_score": 0.6118200421333313,
+          "adjusted_similarity_score": 0.6518200421333313,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 0,
+          "end_sentence_index": 3,
+          "phase5_usable_score": 0.6518200421333313
+        },
+        {
+          "rank": 4,
+          "chunk_id": "Luis_Fonsi_13",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "In the same year he debuted his English album \"Fight The Feeling\" trying to do a crossover with the first single \"Secret\" featuring Joey Fatone in the video. In 2003, Luis Fonsi performed to billions of viewers across the globe at Miss World 2003 in China. His fifth CD, Abrazar la vida, sold very well, which opened new markets in Europe.",
+          "similarity_score": 0.5985756516456604,
+          "adjusted_similarity_score": 0.6385756516456604,
+          "chunk_quality_flags": [
+            "term_overlap_boost"
+          ],
+          "start_sentence_index": 26,
+          "end_sentence_index": 29,
+          "phase5_usable_score": 0.6385756516456604
+        }
+      ],
+      "chunk_verifications": [
+        {
+          "chunk_id": "Luis_Fonsi_0",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "Luis Alfonso Rodr\u00edguez L\u00f3pez-Cepero (born April 15, 1978), known by his stage name Luis Fonsi (Spanish pronunciation: [\u02c8lwis \u02c8fonsi]), is a Puerto Rican singer. He is known for his soulful and dance oriented songs, most notably 2017's \"Despacito\". Fonsi received his first Latin Grammy Award nominations in the Record of the Year category and won Song of the Year thanks to the song \"Aqu\u00ed Estoy Yo\".",
+          "similarity_score": 0.6118200421333313,
+          "adjusted_similarity_score": 0.6518200421333313,
+          "phase5_usable_score": 0.6518200421333313,
+          "phase5_flags": [],
+          "entailment_score": 0.0025381010226800645,
+          "contradiction_score": 0.7928879932269592,
+          "neutral_score": 0.20457390575036064,
+          "support_basis_ok": true,
+          "support_basis_reason": "sufficient_core_overlap:0.62",
+          "contradiction_basis_ok": true,
+          "contradiction_basis_reason": "opposing_negation_with_high_overlap",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.22142800844295368,
+          "alignment_flags": [
+            "support_basis_ok"
+          ],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        },
+        {
+          "chunk_id": "Luis_Fonsi_13",
+          "page_title": "Luis Fonsi",
+          "page_url": "https://en.wikipedia.org/wiki/Luis_Fonsi",
+          "source_type": "wikipedia",
+          "retrieval_method": "search",
+          "text": "In the same year he debuted his English album \"Fight The Feeling\" trying to do a crossover with the first single \"Secret\" featuring Joey Fatone in the video. In 2003, Luis Fonsi performed to billions of viewers across the globe at Miss World 2003 in China. His fifth CD, Abrazar la vida, sold very well, which opened new markets in Europe.",
+          "similarity_score": 0.5985756516456604,
+          "adjusted_similarity_score": 0.6385756516456604,
+          "phase5_usable_score": 0.6385756516456604,
+          "phase5_flags": [],
+          "entailment_score": 0.0008553707354431951,
+          "contradiction_score": 0.6668610725235564,
+          "neutral_score": 0.3322835567410003,
+          "support_basis_ok": false,
+          "support_basis_reason": "low_core_overlap_for_support:0.15",
+          "contradiction_basis_ok": false,
+          "contradiction_basis_reason": "low_core_overlap_for_contradiction:0.15",
+          "source_reliability_bonus": 0.0,
+          "alignment_support_score": 0.24357053380854934,
+          "alignment_flags": [],
+          "rule_support_ok": false,
+          "rule_support_reason": "rules_disabled",
+          "rule_contradiction_ok": false,
+          "rule_contradiction_reason": "rules_disabled"
+        }
+      ],
+      "decision_flags": [],
+      "needs_manual_review": false,
+      "verdict_reason": "A relevant evidence chunk strongly contradicts the claim and passes the contradiction safety gate.",
+      "evidence_gap_analysis": null,
+      "temporal_decision": {
+        "attempted": false,
+        "label": null,
+        "reason": "not_an_explicit_age_claim",
+        "claimed_age": null,
+        "computed_age": null,
+        "birth_date": null,
+        "reference_date": null,
+        "evidence_chunk_id": null,
+        "evidence_page_title": null,
+        "date_selection_reason": null
+      }
+    },
+    "predictions": {
+      "nli_only": "contradicted",
+      "full": "contradicted",
+      "no_rules": "contradicted"
+    }
+  },
+  {
+    "id": "28324",
+    "pair_id": null,
+    "question": "",
+    "claim": "Muscarinic acetylcholine receptors are actylcholine receptors.",
+    "gold_label": "supported",
+    "evidence": {
+      "claim_id": "28324",
+      "sentence_text": "Muscarinic acetylcholine receptors are actylcholine receptors.",
+      "normalized_text": null,
+      "importance": null,
+      "is_checkable": true,
+      "retrieval_status": "no_evidence_found",
+      "retrieval_quality_flags": [
+        "no_pages_retrieved"
+      ],
+      "search_queries_used": [
+        "Muscarinic acetylcholine receptors actylcholine"
+      ],
+      "ranking_query": "Muscarinic acetylcholine receptors are actylcholine receptors",
+      "source_url_used": "",
+      "retrieval_debug": [
+        {
+          "stage": "http_429_backoff",
+          "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&list=search&srsearch=Muscarinic+acetylcholine+receptors+actylcholine&srlimit=3&utf8=1",
+          "attempt": 1,
+          "wait_seconds": 37.24,
+          "retry_after": "37"
+        },
+        {
+          "stage": "wiki_search",
+          "query": "Muscarinic acetylcholine receptors actylcholine",
+          "result_count": 0
+        },
+        {
+          "stage": "wiki_opensearch",
+          "query": "Muscarinic acetylcholine receptors actylcholine",
+          "result_count": 0
+        },
+        {
+          "stage": "retrieve_pages_final",
+          "queries": [
+            "Muscarinic acetylcholine receptors actylcholine"
+          ],
+          "source_url_present": false,
+          "pages_returned": 0,
+          "page_titles": [],
+          "network_used": true,
+          "claim_429_count": 1
+        }
+      ],
+      "retrieved_pages": [],
+      "selected_pages": [],
+      "evidence_chunks": [],
+      "question": ""
+    },
+    "full": {
+      "claim_id": "28324",
+      "sentence_text": "Muscarinic acetylcholine receptors are actylcholine receptors.",
+      "reasoning_text_used": "Muscarinic acetylcholine receptors are actylcholine receptors.",
+      "is_checkable": true,
+      "retrieval_status_seen": "no_evidence_found",
+      "original_evidence_chunk_count": 0,
+      "verification_label": "insufficient_evidence",
+      "support_score": 0.0,
+      "contradiction_score": 0.0,
+      "neutral_score": 0.0,
+      "alignment_support_score": 0.0,
+      "evidence_strength": "none",
+      "best_supporting_evidence": null,
+      "best_contradicting_evidence": null,
+      "usable_evidence_chunks": [],
+      "chunk_verifications": [],
+      "decision_flags": [],
+      "needs_manual_review": false,
+      "verdict_reason": "No evidence chunks were present in the Phase 4 input. This is a Phase 4/input issue, not an NLI decision.",
+      "evidence_gap_analysis": null
+    },
+    "no_rules": {
+      "claim_id": "28324",
+      "sentence_text": "Muscarinic acetylcholine receptors are actylcholine receptors.",
+      "reasoning_text_used": "Muscarinic acetylcholine receptors are actylcholine receptors.",
+      "is_checkable": true,
+      "retrieval_status_seen": "no_evidence_found",
+      "original_evidence_chunk_count": 0,
+      "verification_label": "insufficient_evidence",
+      "support_score": 0.0,
+      "contradiction_score": 0.0,
+      "neutral_score": 0.0,
+      "alignment_support_score": 0.0,
+      "evidence_strength": "none",
+      "best_supporting_evidence": null,
+      "best_contradicting_evidence": null,
+      "usable_evidence_chunks": [],
+      "chunk_verifications": [],
+      "decision_flags": [],
+      "needs_manual_review": false,
+      "verdict_reason": "No evidence chunks were present in the Phase 4 input. This is a Phase 4/input issue, not an NLI decision.",
+      "evidence_gap_analysis": null
+    },
+    "predictions": {
+      "nli_only": "insufficient_evidence",
+      "full": "insufficient_evidence",
+      "no_rules": "insufficient_evidence"
+    }
+  }
+]

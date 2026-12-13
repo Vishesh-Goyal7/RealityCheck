@@ -1,0 +1,74 @@
+{
+  "benchmark": "halueval",
+  "purpose": "transfer_pilot_unmodified_published_labels",
+  "input": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Database/revision_benchmarks/halueval_qa.jsonl",
+    "sha256": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88",
+    "bytes": 6164420
+  },
+  "source": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/run_external_benchmark.py",
+    "sha256": "bd29ade5f53af402321b28a5bd80cdb2b5f371351419f4a876bb133b8070206e",
+    "bytes": 8229
+  },
+  "runtime": {
+    "python": "3.10.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "torch": "2.14.1",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.20.2",
+      "scipy": "1.15.3"
+    }
+  },
+  "seed": 42,
+  "reference_date": "2026-11-23",
+  "task_ids": [
+    "1824_right_answer",
+    "1824_hallucinated_answer",
+    "409_right_answer",
+    "409_hallucinated_answer",
+    "4506_right_answer",
+    "4506_hallucinated_answer",
+    "4012_right_answer",
+    "4012_hallucinated_answer",
+    "3657_right_answer",
+    "3657_hallucinated_answer",
+    "2286_right_answer",
+    "2286_hallucinated_answer",
+    "1679_right_answer",
+    "1679_hallucinated_answer",
+    "8935_right_answer",
+    "8935_hallucinated_answer",
+    "1424_right_answer",
+    "1424_hallucinated_answer",
+    "9674_right_answer",
+    "9674_hallucinated_answer"
+  ],
+  "status": "complete_published_labels_pilot",
+  "protocol": "provided_knowledge_selective_detection",
+  "local_seed_enabled": false,
+  "benchmark_gold_evidence_used_for_fever_retrieval": false,
+  "gold_label_note": "HaluEval hallucinated answers may be unsupported rather than explicitly contradicted; insufficient predictions abstain.",
+  "source_urls": {
+    "fever": "https://fever.ai/dataset/fever.html",
+    "halueval": "https://github.com/RUCAIBox/HaluEval"
+  },
+  "embedding": {
+    "model_name": "sentence-transformers/multi-qa-MiniLM-L6-dot-v1",
+    "revision": null,
+    "normalize_embeddings": true,
+    "similarity": "dot_product"
+  },
+  "nli": {
+    "model_name": "cross-encoder/nli-deberta-v3-base",
+    "label_mapping": {
+      "contradiction": 0,
+      "entailment": 1,
+      "neutral": 2
+    },
+    "revision": null
+  }
+}

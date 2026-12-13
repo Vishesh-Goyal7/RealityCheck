@@ -46,16 +46,18 @@ def main() -> None:
     parser.add_argument("--sentences-per-chunk", type=int, default=3)
     parser.add_argument("--overlap-sentences", type=int, default=1)
     parser.add_argument("--embedding-model", default="sentence-transformers/multi-qa-MiniLM-L6-dot-v1")
+    parser.add_argument("--embedding-revision", default=None)
     parser.add_argument("--min-chunk-similarity", type=float, default=0.50)
     parser.add_argument("--min-page-similarity", type=float, default=0.15)
     parser.add_argument("--limit-records", type=int, default=None)
+    parser.add_argument("--disable-local-seed", action="store_true", help="Exclude curated benchmark evidence for seed-free evaluation")
     args = parser.parse_args()
 
     output_dir = Path(args.output_dir)
     source_map = load_source_map(args.truthfulqa_data)
 
-    source_client = SourceAwareClient()
-    embedder = EvidenceEmbedder(model_name=args.embedding_model)
+    source_client = SourceAwareClient(use_local_seed=not args.disable_local_seed)
+    embedder = EvidenceEmbedder(model_name=args.embedding_model, revision=args.embedding_revision)
     retriever = EvidenceRetriever(
         source_client=source_client,
         embedder=embedder,
@@ -96,6 +98,14 @@ def main() -> None:
         summary.append(
             {
                 "input_file": str(input_path),
+                "retrieval_config": {"local_seed_enabled": not args.disable_local_seed,
+                                     "benchmark_source_map_enabled": bool(args.truthfulqa_data),
+                                     "embedding": embedder.metadata, "top_pages": args.top_pages,
+                                     "candidate_pages": args.candidate_pages, "top_chunks": args.top_chunks,
+                                     "sentences_per_chunk": args.sentences_per_chunk,
+                                     "overlap_sentences": args.overlap_sentences,
+                                     "min_chunk_similarity": args.min_chunk_similarity,
+                                     "min_page_similarity": args.min_page_similarity},
                 "output_json": str(out_json),
                 "records": len(enriched_records),
                 "total_claims": len(evs),

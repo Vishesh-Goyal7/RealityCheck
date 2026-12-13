@@ -1,0 +1,19 @@
+[
+  {
+    "input_file": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_full/phase5/mistral_with_verification.json",
+    "output_json": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/mistral/seed_free_full/phase6/mistral_with_corrected_answers.json",
+    "records": 2,
+    "answers_changed": 2,
+    "answer_status_counts": {
+      "insufficient_evidence": 1,
+      "needs_manual_review": 1
+    },
+    "aggregate_claim_counts": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient_evidence": 2,
+      "skipped_non_checkable": 0,
+      "total": 3
+    }
+  }
+]

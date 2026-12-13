@@ -1,0 +1,33 @@
+{
+  "method": "factorized_cove_short_answer_adaptation",
+  "verification_questions": 2,
+  "paper": "https://aclanthology.org/2024.findings-acl.212/",
+  "input": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/experiments/smoke_20261123_repaired/llama/phase2/llama.json",
+    "sha256": "0a347dd2830809b9de75ae8b913852ed4868433d00ae872899fcc4016be67588",
+    "bytes": 5929
+  },
+  "runtime": {
+    "python": "3.10.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "torch": "2.14.1",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.20.2",
+      "scipy": "1.15.3"
+    }
+  },
+  "source": {
+    "path": "/Users/visheshgoyal/RealityCheck/codebase/Evaluation/src/run_cove_baseline.py",
+    "sha256": "3f02f2005e81a443df5c8e7c39614a828301372a606449bd5bd562662d1f6ef3",
+    "bytes": 4708
+  },
+  "generation": {
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "max_completion_tokens": 80
+  },
+  "status": "complete_unannotated"
+}

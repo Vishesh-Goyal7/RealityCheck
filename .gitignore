@@ -1,0 +1,21 @@
+# Retired temporary evaluation-review workflow (closed 2026-12-13).
+# Experiment outputs, source hashes and result provenance remain publishable.
+**/answer_review/
+**/claim_review/
+**/correction_review/
+**/*_annotation_tasks.csv
+**/*PRIVATE*
+codebase/Evaluation/revision_audit/ai_pilot_*/
+codebase/Evaluation/revision_audit/source_validation_20261213/
+codebase/Evaluation/revision_audit/source_validation_fixes_20261213/benchmark_review_flags.json
+codebase/Evaluation/src/export_*_annotations.py
+codebase/Evaluation/src/evaluate_annotations.py
+codebase/Evaluation/src/evaluate_claim_annotations.py
+codebase/Evaluation/src/evaluate_corrections.py
+codebase/Evaluation/src/annotation_agreement.py
+codebase/Evaluation/src/analyze_adjudicated_runs.py
+codebase/Evaluation/src/build_error_analysis.py
+output/pdf/pilot_outputs_author_review_blank.pdf
+output/pdf/pilot_outputs_source_findings.pdf
+**/__pycache__/
+*.pyc
